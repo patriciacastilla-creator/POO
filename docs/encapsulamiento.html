@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · Encapsulamiento: proteger los datos · POO en Python</title>
+<meta name="description" content="Curso de Programación Orientada a Objetos en Python para secundaria: teoría con ejemplos que se ejecutan en la página, actividades y prácticas.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="cabecera-interior">
+<a class="marca" href="index.html">POO en Python</a>
+<nav class="principal" aria-label="Principal"><a href="index.html">Inicio</a><a href="clases.html">1 · Clases</a><a href="encapsulamiento.html" aria-current="page">2 · Encapsulamiento</a><a href="herencia.html">3 · Herencia</a><a href="abstraccion.html">4 · Abstracción</a><a href="proyecto.html">5 · Proyecto</a><a href="practica-dinamica.html">Práctica dinámica</a><a href="practica-estatica.html">Práctica estática</a></nav>
+</div></header>
+<div class="contenedor">
+<aside class="indice" aria-label="Índice de la página"><h2>En esta página</h2><ol><li><a href="#problema">El problema: datos sin protección</a></li><li><a href="#convenciones">Atributos privados: una convención</a></li><li><a href="#metodos-acceso">Métodos para leer y modificar con control</a></li><li><a href="#property">@property: validación sin perder comodidad</a></li><li><a href="#metodos-privados">Métodos internos: ocultar el «cómo»</a></li><li><a href="#cierre-encap">Para cerrar el tema</a></li></ol></aside>
+<main id="contenido">
+<h1>2 · Encapsulamiento: proteger los datos</h1><p class="bajada">Aprendé a esconder los detalles internos de un objeto y a controlar cómo se modifican sus datos, para que nadie lo deje en un estado absurdo.</p>
+<p>El encapsulamiento es el <strong>primer pilar</strong> de la POO. La idea es simple: un objeto debe <strong>cuidar sus propios datos</strong> y ofrecer métodos para usarlo de forma segura, en lugar de dejar que cualquiera los cambie a su antojo.</p>
+<section aria-labelledby="h-problema"><h2 id="problema"><span id="h-problema">El problema: datos sin protección</span></h2><p>Con lo que hicimos hasta ahora, cualquiera puede cambiar los atributos de un objeto desde afuera. Mirá lo que pasa:</p><div class="ej" id="ej-sin_proteccion" data-id="sin_proteccion" data-codigo="class Personaje:
+    def __init__(self, nombre, vida):
+        self.nombre = nombre
+        self.vida = vida
+
+luna = Personaje(&quot;Luna&quot;, 100)
+
+luna.vida = -500           # ¡vida negativa!
+luna.vida = &quot;muchísima&quot;    # ¡ni siquiera es un número!
+print(luna.nombre, &quot;tiene&quot;, luna.vida, &quot;de vida&quot;)" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Un personaje en un estado imposible</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">)</span>
+
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-o">-</span><span class="t-mi">500</span>           <span class="t-c1"># ¡vida negativa!</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-s2">"muchísima"</span>    <span class="t-c1"># ¡ni siquiera es un número!</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-s2">"tiene"</span><span class="t-p">,</span> <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">,</span> <span class="t-s2">"de vida"</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><p>Python no se queja, pero nuestro juego quedó roto: ¿cómo se resta daño a una vida que es un texto? Queremos que el personaje <strong>no acepte</strong> valores sin sentido.</p><div class="analogia"><span class="etq-analogia">Una analogía</span>Pensá en el <strong>cajero automático</strong>. Vos no abrís la bóveda para sacar plata: usás los botones y el cajero <em>verifica</em> tu clave y tu saldo antes de entregarte dinero. Los botones son la <strong>interfaz</strong> (lo que se puede usar) y la bóveda queda <strong>protegida</strong> adentro. Un objeto bien diseñado funciona igual.</div><div class="definicion"><strong>Encapsulamiento.</strong> Esconder los datos internos de un objeto y permitir modificarlos <strong>solo a través de sus métodos</strong>, que pueden validar y proteger.</div></section>
+<section aria-labelledby="h-convenciones"><h2 id="convenciones"><span id="h-convenciones">Atributos privados: una convención</span></h2><p>Python usa una convención con guiones bajos para marcar qué es «interno»:</p><div class="tabla-wrap"><table><thead><tr><th>Nombre</th><th>Significado</th><th>¿Qué pasa si lo usás desde afuera?</th></tr></thead><tbody><tr><td><code>vida</code></td><td>Público: se puede usar libremente</td><td>Funciona</td></tr><tr><td><code>_vida</code></td><td>«Protegido»: es interno, <strong>por favor no lo toques</strong></td><td>Funciona, pero rompés el acuerdo entre programadores</td></tr><tr><td><code>__vida</code></td><td>«Privado»: Python le cambia el nombre para esconderlo</td><td>Da <code>AttributeError</code> (es difícil de alcanzar)</td></tr></tbody></table></div><div class="ej" id="ej-privado" data-id="privado" data-codigo="class Cuenta:
+    def __init__(self, saldo):
+        self.__saldo = saldo        # doble guion bajo: privado
+
+    def ver_saldo(self):
+        return self.__saldo
+
+c = Cuenta(100)
+print(&quot;Saldo:&quot;, c.ver_saldo())      # así sí
+
+try:
+    print(c.__saldo)                # desde afuera: no existe con ese nombre
+except AttributeError:
+    print(&quot;Error: el atributo __saldo no se puede usar desde afuera&quot;)
+
+print(c._Cuenta__saldo)             # Python lo renombró así. Se puede, pero NO se debe" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Un atributo con doble guion bajo</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Cuenta</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">saldo</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">__saldo</span> <span class="t-o">=</span> <span class="t-n">saldo</span>        <span class="t-c1"># doble guion bajo: privado</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">ver_saldo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">__saldo</span>
+
+<span class="t-n">c</span> <span class="t-o">=</span> <span class="t-n">Cuenta</span><span class="t-p">(</span><span class="t-mi">100</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Saldo:"</span><span class="t-p">,</span> <span class="t-n">c</span><span class="t-o">.</span><span class="t-n">ver_saldo</span><span class="t-p">())</span>      <span class="t-c1"># así sí</span>
+
+<span class="t-k">try</span><span class="t-p">:</span>
+    <span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">c</span><span class="t-o">.</span><span class="t-n">__saldo</span><span class="t-p">)</span>                <span class="t-c1"># desde afuera: no existe con ese nombre</span>
+<span class="t-k">except</span> <span class="t-ne">AttributeError</span><span class="t-p">:</span>
+    <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Error: el atributo __saldo no se puede usar desde afuera"</span><span class="t-p">)</span>
+
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">c</span><span class="t-o">.</span><span class="t-n">_Cuenta__saldo</span><span class="t-p">)</span>             <span class="t-c1"># Python lo renombró así. Se puede, pero NO se debe</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="nota"><strong>¿Es privado de verdad?.</strong> En Python <strong>nada es realmente secreto</strong>: la filosofía es «somos adultos que nos ponemos de acuerdo». El guion bajo es una señal para otros programadores (y para vos dentro de seis meses) de que ese dato <em>no se toca desde afuera</em>.</div></section>
+<section aria-labelledby="h-metodos-acceso"><h2 id="metodos-acceso"><span id="h-metodos-acceso">Métodos para leer y modificar con control</span></h2><p>Ahora que el atributo es interno (<code>_vida</code>), ofrecemos métodos públicos para leerlo y cambiarlo. El método que modifica puede <strong>validar</strong> y rechazar valores inválidos levantando un error con <code>raise</code>:</p><div class="ej" id="ej-getters_setters" data-id="getters_setters" data-codigo="class Personaje:
+    def __init__(self, nombre, vida):
+        self._nombre = nombre
+        self._vida = vida
+
+    def obtener_vida(self):
+        return self._vida
+
+    def cambiar_vida(self, nueva):
+        if not isinstance(nueva, int):
+            raise TypeError(&quot;La vida tiene que ser un número entero&quot;)
+        if nueva &lt; 0:
+            raise ValueError(&quot;La vida no puede ser negativa&quot;)
+        self._vida = nueva
+
+luna = Personaje(&quot;Luna&quot;, 100)
+luna.cambiar_vida(80)
+print(&quot;Vida:&quot;, luna.obtener_vida())
+
+try:
+    luna.cambiar_vida(-500)
+except ValueError as error:
+    print(&quot;No se pudo:&quot;, error)
+
+try:
+    luna.cambiar_vida(&quot;mucha&quot;)
+except TypeError as error:
+    print(&quot;No se pudo:&quot;, error)
+
+print(&quot;Vida final:&quot;, luna.obtener_vida())" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Validar antes de cambiar</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">obtener_vida</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">cambiar_vida</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nueva</span><span class="t-p">):</span>
+        <span class="t-k">if</span> <span class="t-ow">not</span> <span class="t-nb">isinstance</span><span class="t-p">(</span><span class="t-n">nueva</span><span class="t-p">,</span> <span class="t-nb">int</span><span class="t-p">):</span>
+            <span class="t-k">raise</span> <span class="t-ne">TypeError</span><span class="t-p">(</span><span class="t-s2">"La vida tiene que ser un número entero"</span><span class="t-p">)</span>
+        <span class="t-k">if</span> <span class="t-n">nueva</span> <span class="t-o">&lt;</span> <span class="t-mi">0</span><span class="t-p">:</span>
+            <span class="t-k">raise</span> <span class="t-ne">ValueError</span><span class="t-p">(</span><span class="t-s2">"La vida no puede ser negativa"</span><span class="t-p">)</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span> <span class="t-o">=</span> <span class="t-n">nueva</span>
+
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">)</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">cambiar_vida</span><span class="t-p">(</span><span class="t-mi">80</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Vida:"</span><span class="t-p">,</span> <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">obtener_vida</span><span class="t-p">())</span>
+
+<span class="t-k">try</span><span class="t-p">:</span>
+    <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">cambiar_vida</span><span class="t-p">(</span><span class="t-o">-</span><span class="t-mi">500</span><span class="t-p">)</span>
+<span class="t-k">except</span> <span class="t-ne">ValueError</span> <span class="t-k">as</span> <span class="t-n">error</span><span class="t-p">:</span>
+    <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"No se pudo:"</span><span class="t-p">,</span> <span class="t-n">error</span><span class="t-p">)</span>
+
+<span class="t-k">try</span><span class="t-p">:</span>
+    <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">cambiar_vida</span><span class="t-p">(</span><span class="t-s2">"mucha"</span><span class="t-p">)</span>
+<span class="t-k">except</span> <span class="t-ne">TypeError</span> <span class="t-k">as</span> <span class="t-n">error</span><span class="t-p">:</span>
+    <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"No se pudo:"</span><span class="t-p">,</span> <span class="t-n">error</span><span class="t-p">)</span>
+
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Vida final:"</span><span class="t-p">,</span> <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">obtener_vida</span><span class="t-p">())</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><p>Este esquema se llama <strong>getter</strong> (método que obtiene un dato) y <strong>setter</strong> (método que lo cambia). Funciona, pero escribir <code>luna.cambiar_vida(80)</code> es más incómodo que <code>luna.vida = 80</code>. Python tiene una herramienta para tener las dos cosas: la validación <em>y</em> la comodidad.</p></section>
+<section aria-labelledby="h-property"><h2 id="property"><span id="h-property">@property: validación sin perder comodidad</span></h2><p>Con el <strong>decorador</strong> <code>@property</code> un método se usa <em>como si fuera un atributo</em>, sin paréntesis. Con <code>@nombre.setter</code> definís qué pasa cuando alguien le asigna un valor:</p><div class="ej" id="ej-property_vida" data-id="property_vida" data-codigo="class Personaje:
+    VIDA_MAXIMA = 100
+
+    def __init__(self, nombre, vida=100):
+        self._nombre = nombre
+        self._vida = 0
+        self.vida = vida              # usa el setter: también valida al crear
+
+    @property
+    def nombre(self):                 # solo lectura: no hay setter
+        return self._nombre
+
+    @property
+    def vida(self):                   # getter
+        return self._vida
+
+    @vida.setter
+    def vida(self, valor):            # setter con validación
+        if not isinstance(valor, int):
+            raise TypeError(&quot;La vida tiene que ser un número entero&quot;)
+        self._vida = max(0, min(valor, Personaje.VIDA_MAXIMA))   # entre 0 y 100
+
+    @property
+    def esta_vivo(self):              # un dato calculado, que se lee como atributo
+        return self._vida &gt; 0
+
+luna = Personaje(&quot;Luna&quot;, 70)
+print(luna.nombre, luna.vida)
+
+luna.vida = 999                       # parece una asignación común...
+print(&quot;Después de ponerle 999:&quot;, luna.vida)
+luna.vida = -500
+print(&quot;Después de ponerle -500:&quot;, luna.vida, &quot;- ¿vive?&quot;, luna.esta_vivo)
+
+try:
+    luna.nombre = &quot;Otra&quot;              # no tiene setter: es de solo lectura
+except AttributeError:
+    print(&quot;El nombre no se puede cambiar&quot;)
+
+try:
+    luna.vida = &quot;mucha&quot;
+except TypeError as error:
+    print(&quot;Error:&quot;, error)" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Personaje encapsulado con @property</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-n">VIDA_MAXIMA</span> <span class="t-o">=</span> <span class="t-mi">100</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">100</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span> <span class="t-o">=</span> <span class="t-mi">0</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>              <span class="t-c1"># usa el setter: también valida al crear</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">nombre</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>                 <span class="t-c1"># solo lectura: no hay setter</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_nombre</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">vida</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>                   <span class="t-c1"># getter</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span>
+
+    <span class="t-nd">@vida</span><span class="t-o">.</span><span class="t-n">setter</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">vida</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">valor</span><span class="t-p">):</span>            <span class="t-c1"># setter con validación</span>
+        <span class="t-k">if</span> <span class="t-ow">not</span> <span class="t-nb">isinstance</span><span class="t-p">(</span><span class="t-n">valor</span><span class="t-p">,</span> <span class="t-nb">int</span><span class="t-p">):</span>
+            <span class="t-k">raise</span> <span class="t-ne">TypeError</span><span class="t-p">(</span><span class="t-s2">"La vida tiene que ser un número entero"</span><span class="t-p">)</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span> <span class="t-o">=</span> <span class="t-nb">max</span><span class="t-p">(</span><span class="t-mi">0</span><span class="t-p">,</span> <span class="t-nb">min</span><span class="t-p">(</span><span class="t-n">valor</span><span class="t-p">,</span> <span class="t-n">Personaje</span><span class="t-o">.</span><span class="t-n">VIDA_MAXIMA</span><span class="t-p">))</span>   <span class="t-c1"># entre 0 y 100</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">esta_vivo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>              <span class="t-c1"># un dato calculado, que se lee como atributo</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span> <span class="t-o">&gt;</span> <span class="t-mi">0</span>
+
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">,</span> <span class="t-mi">70</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">)</span>
+
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-mi">999</span>                       <span class="t-c1"># parece una asignación común...</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Después de ponerle 999:"</span><span class="t-p">,</span> <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">)</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-o">-</span><span class="t-mi">500</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Después de ponerle -500:"</span><span class="t-p">,</span> <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">,</span> <span class="t-s2">"- ¿vive?"</span><span class="t-p">,</span> <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">esta_vivo</span><span class="t-p">)</span>
+
+<span class="t-k">try</span><span class="t-p">:</span>
+    <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-s2">"Otra"</span>              <span class="t-c1"># no tiene setter: es de solo lectura</span>
+<span class="t-k">except</span> <span class="t-ne">AttributeError</span><span class="t-p">:</span>
+    <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"El nombre no se puede cambiar"</span><span class="t-p">)</span>
+
+<span class="t-k">try</span><span class="t-p">:</span>
+    <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-s2">"mucha"</span>
+<span class="t-k">except</span> <span class="t-ne">TypeError</span> <span class="t-k">as</span> <span class="t-n">error</span><span class="t-p">:</span>
+    <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Error:"</span><span class="t-p">,</span> <span class="t-n">error</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><p>Desde afuera se sigue escribiendo <code>luna.vida = 999</code>, pero por detrás Python ejecuta el <strong>setter</strong>, que corrige el valor. La clase que usa a <code>Personaje</code> no necesita saber que hay una validación.</p><div class="hilo"><span class="etq-hilo">En nuestro videojuego</span>Ahora nuestro personaje <strong>no puede tener vida negativa ni mayor que 100</strong>, y su nombre queda fijo. Si más adelante queremos agregar una regla nueva, la agregamos en un solo lugar: el setter.</div><div class="actividad act-predeci"><span class="etq-act">🔮 Predecí</span>En el ejemplo anterior, ¿qué imprime la línea <code>print("Después de ponerle 999:", luna.vida)</code>? ¿Y la siguiente? Pensalo mirando la línea del <code>max(0, min(valor, ...))</code>.<details class="resp"><summary>Ver respuesta</summary><div><p>Imprime <strong>100</strong> (el máximo permitido) y luego <strong>0</strong> con <code>¿vive? False</code>. <code>min(999, 100)</code> da 100 y <code>max(0, min(-500, 100))</code> da 0.</p></div></details></div><div class="actividad act-modifica"><span class="etq-act">✏️ Modificá</span>Agregá un atributo <code>_energia</code> con su <code>@property</code> y un setter que la mantenga siempre entre 0 y 50. Probalo asignando <code>luna.energia = 80</code>.<details class="resp"><summary>Ver respuesta</summary><div><div class="ej" id="ej-sol_energia" data-id="sol_energia" data-codigo="class Personaje:
+    def __init__(self, nombre):
+        self._nombre = nombre
+        self._energia = 0
+        self.energia = 50
+
+    @property
+    def energia(self):
+        return self._energia
+
+    @energia.setter
+    def energia(self, valor):
+        self._energia = max(0, min(valor, 50))
+
+luna = Personaje(&quot;Luna&quot;)
+luna.energia = 80
+print(luna.energia)" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Una solución posible</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_energia</span> <span class="t-o">=</span> <span class="t-mi">0</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">energia</span> <span class="t-o">=</span> <span class="t-mi">50</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">energia</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_energia</span>
+
+    <span class="t-nd">@energia</span><span class="t-o">.</span><span class="t-n">setter</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">energia</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">valor</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_energia</span> <span class="t-o">=</span> <span class="t-nb">max</span><span class="t-p">(</span><span class="t-mi">0</span><span class="t-p">,</span> <span class="t-nb">min</span><span class="t-p">(</span><span class="t-n">valor</span><span class="t-p">,</span> <span class="t-mi">50</span><span class="t-p">))</span>
+
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">)</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">energia</span> <span class="t-o">=</span> <span class="t-mi">80</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">energia</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div></div></details></div><div class="errores"><strong>Errores comunes</strong><ul><li>Que el setter se llame igual que el atributo guardado: si guardás en <code>self.vida</code> dentro del setter de <code>vida</code>, el método se llama a sí mismo sin parar (<code>RecursionError</code>). Por eso el dato real se guarda como <code>_vida</code>.</li><li>Ponerle paréntesis a una propiedad: <code>luna.vida()</code> da <code>TypeError</code> porque <code>luna.vida</code> ya es el número.</li><li>Definir el setter sin haber definido antes el getter con <code>@property</code> (y con el mismo nombre).</li></ul></div></section>
+<section aria-labelledby="h-metodos-privados"><h2 id="metodos-privados"><span id="h-metodos-privados">Métodos internos: ocultar el «cómo»</span></h2><p>El encapsulamiento no es solo para datos. Los métodos de ayuda que <em>solo usa la propia clase</em> también se marcan con <code>_</code>. Quien usa la clase solo necesita conocer los métodos públicos:</p><div class="ej" id="ej-metodo_privado" data-id="metodo_privado" data-codigo="class Personaje:
+    def __init__(self, nombre, vida, ataque, defensa):
+        self.nombre = nombre
+        self.vida = vida
+        self.ataque = ataque
+        self.defensa = defensa
+
+    def _calcular_dano(self, otro):          # interno: el &quot;cómo&quot; se calcula el daño
+        return max(1, self.ataque - otro.defensa)
+
+    def atacar(self, otro):                  # público: lo que usa el resto del programa
+        dano = self._calcular_dano(otro)
+        otro.vida = max(0, otro.vida - dano)
+        print(f&quot;{self.nombre} ataca a {otro.nombre}: -{dano} (le quedan {otro.vida})&quot;)
+
+luna = Personaje(&quot;Luna&quot;, 100, 20, 5)
+orco = Personaje(&quot;Orco&quot;, 50, 12, 8)
+luna.atacar(orco)
+orco.atacar(luna)" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Método público que usa un método interno</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-p">,</span> <span class="t-n">defensa</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">=</span> <span class="t-n">ataque</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">defensa</span> <span class="t-o">=</span> <span class="t-n">defensa</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">_calcular_dano</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-p">):</span>          <span class="t-c1"># interno: el "cómo" se calcula el daño</span>
+        <span class="t-k">return</span> <span class="t-nb">max</span><span class="t-p">(</span><span class="t-mi">1</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">-</span> <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">defensa</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">atacar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-p">):</span>                  <span class="t-c1"># público: lo que usa el resto del programa</span>
+        <span class="t-n">dano</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_calcular_dano</span><span class="t-p">(</span><span class="t-n">otro</span><span class="t-p">)</span>
+        <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-nb">max</span><span class="t-p">(</span><span class="t-mi">0</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">-</span> <span class="t-n">dano</span><span class="t-p">)</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> ataca a </span><span class="t-si">{</span><span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2">: -</span><span class="t-si">{</span><span class="t-n">dano</span><span class="t-si">}</span><span class="t-s2"> (le quedan </span><span class="t-si">{</span><span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-si">}</span><span class="t-s2">)"</span><span class="t-p">)</span>
+
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">,</span> <span class="t-mi">20</span><span class="t-p">,</span> <span class="t-mi">5</span><span class="t-p">)</span>
+<span class="t-n">orco</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Orco"</span><span class="t-p">,</span> <span class="t-mi">50</span><span class="t-p">,</span> <span class="t-mi">12</span><span class="t-p">,</span> <span class="t-mi">8</span><span class="t-p">)</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">orco</span><span class="t-p">)</span>
+<span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><p>Si mañana cambiamos la <em>fórmula</em> del daño, modificamos solo <code>_calcular_dano</code>; todo el que llama a <code>atacar</code> sigue funcionando igual. Esa es la gran ventaja del encapsulamiento.</p><div class="errores"><strong>Errores comunes</strong><ul><li>Creer que <code>__</code> «protege» de verdad: es una ayuda contra errores accidentales, no seguridad.</li><li>Usar atributos privados pero igual cambiar <code>_vida</code> desde afuera «porque es más rápido»: se pierden todas las validaciones.</li><li>Hacer <code>privado</code> todo sin pensar: lo que <em>sí</em> necesita el resto del programa debe quedar público.</li></ul></div></section>
+<section aria-labelledby="h-cierre-encap"><h2 id="cierre-encap"><span id="h-cierre-encap">Para cerrar el tema</span></h2><div class="chequeo"><strong>Chequeá lo que entendiste</strong><ol><li>¿Qué problema resuelve el encapsulamiento?<details class="resp"><summary>Ver respuesta</summary><div>Evita que los datos de un objeto queden en estados inválidos (como vida negativa) obligando a usar métodos que validan.</div></details></li><li>¿Qué diferencia hay entre <code>_vida</code> y <code>__vida</code>?<details class="resp"><summary>Ver respuesta</summary><div><code>_vida</code> es solo una convención («no lo toques»). <code>__vida</code> hace que Python cambie el nombre internamente, así que no se puede usar con ese nombre desde afuera.</div></details></li><li>¿Para qué sirve el <code>@vida.setter</code>?<details class="resp"><summary>Ver respuesta</summary><div>Para ejecutar código (por ejemplo, validar) cada vez que alguien hace <code>objeto.vida = valor</code>.</div></details></li><li>Si una propiedad tiene getter pero no setter, ¿qué pasa al asignarle un valor?<details class="resp"><summary>Ver respuesta</summary><div>Da <code>AttributeError</code>: es de solo lectura.</div></details></li></ol></div><div class="resumen-tema"><strong>En resumen</strong><ul><li><strong>Encapsulamiento</strong> = ocultar los datos internos y exponer métodos seguros.</li><li><code>_x</code> es una convención de «uso interno»; <code>__x</code> lo esconde un poco más.</li><li><code>@property</code> + <code>@x.setter</code> permiten validar sin cambiar la forma de usar el atributo.</li><li>Si una regla cambia, se modifica en un solo lugar: la clase.</li></ul></div><p><strong>Siguiente paso:</strong> en <a href="herencia.html">3 · Herencia</a> vas a crear guerreros y magos <em>sin repetir código</em>.</p></section>
+<p class="anterior-siguiente" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem"><a href="clases.html">← 1 · Clases</a> <a href="herencia.html">3 · Herencia →</a></p>
+</main>
+</div>
+<footer class="pie">Material de estudio · los ejemplos de la teoría se ejecutan de verdad al generar el sitio y también podés correrlos y modificarlos en cada página.</footer>
+<script src="assets/editor.js"></script>
+</body>
+</html>

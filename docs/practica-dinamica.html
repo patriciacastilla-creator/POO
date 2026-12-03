@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica dinámica · POO en Python</title>
+<meta name="description" content="Curso de Programación Orientada a Objetos en Python para secundaria: teoría con ejemplos que se ejecutan en la página, actividades y prácticas.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="cabecera-interior">
+<a class="marca" href="index.html">POO en Python</a>
+<nav class="principal" aria-label="Principal"><a href="index.html">Inicio</a><a href="clases.html">1 · Clases</a><a href="encapsulamiento.html">2 · Encapsulamiento</a><a href="herencia.html">3 · Herencia</a><a href="abstraccion.html">4 · Abstracción</a><a href="proyecto.html">5 · Proyecto</a><a href="practica-dinamica.html" aria-current="page">Práctica dinámica</a><a href="practica-estatica.html">Práctica estática</a></nav>
+</div></header>
+<div class="contenedor una-columna">
+
+<main id="contenido">
+<h1>Práctica dinámica</h1>
+<p class="bajada">Respondé las preguntas y, al terminar, la página te muestra en qué te equivocaste y cuál era la respuesta correcta. Si lo intentás de nuevo, las preguntas son otras.</p>
+
+<div class="bloque-intro">
+<p><strong>Cómo funciona.</strong> Elegí el tema, el nivel y la cantidad de preguntas. Algunas son conceptuales y otras te piden predecir <em>qué imprime un programa</em>: en esas, cada intento trae nombres y números distintos. Los niveles repiten los mismos temas con dificultad creciente: <span class="etiqueta nivel1">Nivel 1 · conceptos</span> <span class="etiqueta nivel2">Nivel 2 · aplicar</span> <span class="etiqueta nivel3">Nivel 3 · analizar</span></p>
+<p>En las preguntas de <em>«¿qué imprime?»</em> escribí <strong>cada línea de la salida en una línea distinta</strong> (con Enter). Si el programa termina con un error, escribí solo el nombre del error, por ejemplo <code>TypeError</code>. ¿Dudás? Copiá el código en el editor de la página de teoría y ejecutalo.</p>
+</div>
+
+<section id="config" class="panel" aria-label="Configuración">
+<div class="config">
+<div><label class="campo" for="sel-tema">Tema</label>
+<select id="sel-tema"><option value="0">Todos los temas</option><option value="1">Clases, objetos y __init__</option><option value="2">Encapsulamiento</option><option value="3">Herencia y polimorfismo</option><option value="4">Abstracción y composición</option><option value="5">Métodos especiales y atributos de clase</option></select></div>
+<div><label class="campo" for="sel-nivel">Nivel</label>
+<select id="sel-nivel">
+<option value="0">Progresivo (de fácil a difícil)</option>
+<option value="1">Solo nivel 1 · conceptos</option>
+<option value="2">Solo nivel 2 · aplicar</option>
+<option value="3">Solo nivel 3 · analizar</option>
+</select></div>
+<div><label class="campo" for="sel-cant">Cantidad de preguntas</label>
+<select id="sel-cant"><option>10</option><option selected>15</option><option>20</option></select></div>
+</div>
+<div class="acciones"><button type="button" id="btn-empezar">Empezar práctica</button></div>
+<p class="progreso" id="msg-config" aria-live="polite"></p>
+</section>
+
+<section id="zona-preguntas" hidden aria-label="Preguntas">
+<p class="progreso" id="progreso" aria-live="polite"></p>
+<form id="form-quiz" autocomplete="off" novalidate>
+<div id="lista-preguntas"></div>
+<div class="acciones">
+<button type="submit" id="btn-corregir">Corregir mis respuestas</button>
+<button type="button" class="secundario" id="btn-cancelar">Cambiar configuración</button>
+</div>
+</form>
+</section>
+
+<section id="zona-resultados" hidden aria-label="Resultados" tabindex="-1">
+<div class="panel">
+<div class="puntaje" id="puntaje"></div>
+<div class="barra" aria-hidden="true"><span id="barra-ok" style="width:0%"></span></div>
+<p id="texto-nota"></p>
+<div id="temas-fallo"></div>
+<div class="acciones">
+<button type="button" id="btn-reintentar">Intentar de nuevo con otras preguntas</button>
+<button type="button" class="secundario" id="btn-config2">Cambiar configuración</button>
+</div>
+</div>
+<h2>Revisión de cada pregunta</h2>
+<div id="lista-resultados"></div>
+</section>
+
+<noscript><p class="nota">Esta página necesita JavaScript para generar las preguntas.</p></noscript>
+
+<p class="anterior-siguiente" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem"><a href="proyecto.html">← 5 · Proyecto</a> <a href="practica-estatica.html">Práctica estática →</a></p>
+</main>
+</div>
+<footer class="pie">Material de estudio · los ejemplos de la teoría se ejecutan de verdad al generar el sitio y también podés correrlos y modificarlos en cada página.</footer>
+<script src="assets/banco.js"></script><script src="assets/quiz.js"></script>
+</body>
+</html>

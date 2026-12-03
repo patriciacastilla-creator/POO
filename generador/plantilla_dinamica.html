@@ -1,0 +1,53 @@
+<h1>Práctica dinámica</h1>
+<p class="bajada">Respondé las preguntas y, al terminar, la página te muestra en qué te equivocaste y cuál era la respuesta correcta. Si lo intentás de nuevo, las preguntas son otras.</p>
+
+<div class="bloque-intro">
+<p><strong>Cómo funciona.</strong> Elegí el tema, el nivel y la cantidad de preguntas. Algunas son conceptuales y otras te piden predecir <em>qué imprime un programa</em>: en esas, cada intento trae nombres y números distintos. Los niveles repiten los mismos temas con dificultad creciente: <span class="etiqueta nivel1">Nivel 1 · conceptos</span> <span class="etiqueta nivel2">Nivel 2 · aplicar</span> <span class="etiqueta nivel3">Nivel 3 · analizar</span></p>
+<p>En las preguntas de <em>«¿qué imprime?»</em> escribí <strong>cada línea de la salida en una línea distinta</strong> (con Enter). Si el programa termina con un error, escribí solo el nombre del error, por ejemplo <code>TypeError</code>. ¿Dudás? Copiá el código en el editor de la página de teoría y ejecutalo.</p>
+</div>
+
+<section id="config" class="panel" aria-label="Configuración">
+<div class="config">
+<div><label class="campo" for="sel-tema">Tema</label>
+<select id="sel-tema"><option value="0">Todos los temas</option>{{TEMAS}}</select></div>
+<div><label class="campo" for="sel-nivel">Nivel</label>
+<select id="sel-nivel">
+<option value="0">Progresivo (de fácil a difícil)</option>
+<option value="1">Solo nivel 1 · conceptos</option>
+<option value="2">Solo nivel 2 · aplicar</option>
+<option value="3">Solo nivel 3 · analizar</option>
+</select></div>
+<div><label class="campo" for="sel-cant">Cantidad de preguntas</label>
+<select id="sel-cant"><option>10</option><option selected>15</option><option>20</option></select></div>
+</div>
+<div class="acciones"><button type="button" id="btn-empezar">Empezar práctica</button></div>
+<p class="progreso" id="msg-config" aria-live="polite"></p>
+</section>
+
+<section id="zona-preguntas" hidden aria-label="Preguntas">
+<p class="progreso" id="progreso" aria-live="polite"></p>
+<form id="form-quiz" autocomplete="off" novalidate>
+<div id="lista-preguntas"></div>
+<div class="acciones">
+<button type="submit" id="btn-corregir">Corregir mis respuestas</button>
+<button type="button" class="secundario" id="btn-cancelar">Cambiar configuración</button>
+</div>
+</form>
+</section>
+
+<section id="zona-resultados" hidden aria-label="Resultados" tabindex="-1">
+<div class="panel">
+<div class="puntaje" id="puntaje"></div>
+<div class="barra" aria-hidden="true"><span id="barra-ok" style="width:0%"></span></div>
+<p id="texto-nota"></p>
+<div id="temas-fallo"></div>
+<div class="acciones">
+<button type="button" id="btn-reintentar">Intentar de nuevo con otras preguntas</button>
+<button type="button" class="secundario" id="btn-config2">Cambiar configuración</button>
+</div>
+</div>
+<h2>Revisión de cada pregunta</h2>
+<div id="lista-resultados"></div>
+</section>
+
+<noscript><p class="nota">Esta página necesita JavaScript para generar las preguntas.</p></noscript>

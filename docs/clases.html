@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 · Clases y objetos en Python · POO en Python</title>
+<meta name="description" content="Curso de Programación Orientada a Objetos en Python para secundaria: teoría con ejemplos que se ejecutan en la página, actividades y prácticas.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="cabecera-interior">
+<a class="marca" href="index.html">POO en Python</a>
+<nav class="principal" aria-label="Principal"><a href="index.html">Inicio</a><a href="clases.html" aria-current="page">1 · Clases</a><a href="encapsulamiento.html">2 · Encapsulamiento</a><a href="herencia.html">3 · Herencia</a><a href="abstraccion.html">4 · Abstracción</a><a href="proyecto.html">5 · Proyecto</a><a href="practica-dinamica.html">Práctica dinámica</a><a href="practica-estatica.html">Práctica estática</a></nav>
+</div></header>
+<div class="contenedor">
+<aside class="indice" aria-label="Índice de la página"><h2>En esta página</h2><ol><li><a href="#primera-clase">Tu primera clase</a></li><li><a href="#init-self">El constructor __init__ y la palabra self</a></li><li><a href="#metodos">Métodos: lo que sabe hacer un objeto</a></li><li><a href="#varios-objetos">Muchos objetos, cada uno con lo suyo</a></li><li><a href="#atributos-clase">Atributos de instancia y atributos de clase</a></li><li><a href="#str-repr">Que los objetos se presenten solos: __str__ y __repr__</a></li><li><a href="#cierre-clases">Para cerrar el tema</a></li></ol></aside>
+<main id="contenido">
+<h1>1 · Clases y objetos en Python</h1><p class="bajada">Escribí tu primera clase, entendé qué hacen <code>__init__</code> y <code>self</code> y creá objetos independientes con sus atributos y métodos.</p>
+<p>En el tema anterior viste <em>qué</em> es una clase. Ahora vas a ver <em>cómo se escribe</em>. Vamos de a poco: primero una clase vacía, después le damos datos, y por último le enseñamos a hacer cosas.</p>
+<section aria-labelledby="h-primera-clase"><h2 id="primera-clase"><span id="h-primera-clase">Tu primera clase</span></h2><p>Una clase se declara con la palabra <code>class</code>, el nombre con mayúscula inicial, dos puntos y el cuerpo con sangría (4 espacios). Para crear un objeto, <strong>llamás a la clase como si fuera una función</strong>:</p><div class="ej" id="ej-clase_vacia" data-id="clase_vacia" data-codigo="class Personaje:
+    pass            # &quot;pass&quot; significa: todavía no hay nada acá
+
+luna = Personaje()      # creamos un objeto (instanciamos la clase)
+orco = Personaje()      # otro objeto, independiente del primero
+
+luna.nombre = &quot;Luna&quot;    # le agregamos atributos con el punto
+luna.vida = 100
+orco.nombre = &quot;Orco&quot;
+
+print(luna.nombre, luna.vida)
+print(orco.nombre)
+print(type(luna))" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Una clase vacía y dos objetos</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">pass</span>            <span class="t-c1"># "pass" significa: todavía no hay nada acá</span>
+
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">()</span>      <span class="t-c1"># creamos un objeto (instanciamos la clase)</span>
+<span class="t-n">orco</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">()</span>      <span class="t-c1"># otro objeto, independiente del primero</span>
+
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-s2">"Luna"</span>    <span class="t-c1"># le agregamos atributos con el punto</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-mi">100</span>
+<span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-s2">"Orco"</span>
+
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-nb">type</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-p">))</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><p>Funciona, pero tiene un problema: nada nos obliga a darle atributos a cada objeto. Mirá qué pasa si nos olvidamos de la vida del orco:</p><div class="ej" id="ej-atributo_faltante" data-id="atributo_faltante" data-codigo="class Personaje:
+    pass
+
+orco = Personaje()
+orco.nombre = &quot;Orco&quot;
+print(orco.nombre)
+print(orco.vida)      # ¡nunca le dimos vida!" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Un error muy común</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">pass</span>
+
+<span class="t-n">orco</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">()</span>
+<span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-s2">"Orco"</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">)</span>      <span class="t-c1"># ¡nunca le dimos vida!</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="actividad act-ejecuta"><span class="etq-act">▶ Ejecutá</span>Ejecutá el ejemplo anterior y leé el mensaje de error. ¿Qué tipo de error es (<code>AttributeError</code>, <code>NameError</code>…)? ¿En qué línea ocurre? Arreglalo agregando la línea que falta.<details class="resp"><summary>Ver respuesta</summary><div><p>Es un <code>AttributeError</code>: el objeto no tiene el atributo <code>vida</code>. Ocurre en la última línea. Se arregla agregando <code>orco.vida = 80</code> antes del <code>print</code>.</p><p>La solución más prolija es que <strong>la clase se asegure de que todos los objetos nazcan con sus atributos</strong>. Eso lo hace <code>__init__</code>.</p></div></details></div></section>
+<section aria-labelledby="h-init-self"><h2 id="init-self"><span id="h-init-self">El constructor __init__ y la palabra self</span></h2><p>El método especial <code>__init__</code> (dos guiones bajos, <em>init</em>, dos guiones bajos) se ejecuta <strong>automáticamente cada vez que se crea un objeto</strong>. Se lo llama <strong>constructor</strong> y sirve para darle a cada objeto sus atributos iniciales.</p><div class="ej" id="ej-init_basico" data-id="init_basico" data-codigo="class Personaje:
+    def __init__(self, nombre, vida, ataque):
+        self.nombre = nombre      # guardamos el dato en el objeto
+        self.vida = vida
+        self.ataque = ataque
+
+luna = Personaje(&quot;Luna&quot;, 100, 12)
+orco = Personaje(&quot;Orco&quot;, 80, 15)
+
+print(luna.nombre, luna.vida, luna.ataque)
+print(orco.nombre, orco.vida, orco.ataque)" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Personaje con constructor</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>      <span class="t-c1"># guardamos el dato en el objeto</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">=</span> <span class="t-n">ataque</span>
+
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">,</span> <span class="t-mi">12</span><span class="t-p">)</span>
+<span class="t-n">orco</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Orco"</span><span class="t-p">,</span> <span class="t-mi">80</span><span class="t-p">,</span> <span class="t-mi">15</span><span class="t-p">)</span>
+
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">,</span> <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">,</span> <span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><p>Cuando escribís <code>Personaje("Luna", 100, 12)</code> pasan tres cosas:</p><ol><li>Python <strong>crea un objeto vacío</strong>.</li><li>Llama a <code>__init__</code> pasándole ese objeto como primer parámetro (<code>self</code>) y después tus tres datos.</li><li>Dentro de <code>__init__</code>, <code>self.nombre = nombre</code> <strong>guarda</strong> el dato dentro del objeto. Al final Python te devuelve el objeto ya armado.</li></ol><div class="analogia"><span class="etq-analogia">Una analogía</span><code>self</code> significa <strong>«yo»</strong>, el objeto que está ejecutando el método. Cuando Luna dice «mi vida es 100», dice <code>self.vida</code>; cuando el Orco dice «mi vida es 80», también dice <code>self.vida</code>, pero se refiere a <em>su</em> vida. Es la misma frase, y cada uno la lee como propia.</div><div class="ej" id="ej-self_es_el_objeto" data-id="self_es_el_objeto" data-codigo="class Demo:
+    def presentarse(self):
+        print(&quot;Yo soy&quot;, self.nombre)
+
+a = Demo()
+a.nombre = &quot;A&quot;
+b = Demo()
+b.nombre = &quot;B&quot;
+
+a.presentarse()         # self es a
+b.presentarse()         # self es b
+Demo.presentarse(a)     # es lo mismo que a.presentarse()" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">self es el objeto que llama al método</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Demo</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">presentarse</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Yo soy"</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">)</span>
+
+<span class="t-n">a</span> <span class="t-o">=</span> <span class="t-n">Demo</span><span class="t-p">()</span>
+<span class="t-n">a</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-s2">"A"</span>
+<span class="t-n">b</span> <span class="t-o">=</span> <span class="t-n">Demo</span><span class="t-p">()</span>
+<span class="t-n">b</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-s2">"B"</span>
+
+<span class="t-n">a</span><span class="t-o">.</span><span class="t-n">presentarse</span><span class="t-p">()</span>         <span class="t-c1"># self es a</span>
+<span class="t-n">b</span><span class="t-o">.</span><span class="t-n">presentarse</span><span class="t-p">()</span>         <span class="t-c1"># self es b</span>
+<span class="t-n">Demo</span><span class="t-o">.</span><span class="t-n">presentarse</span><span class="t-p">(</span><span class="t-n">a</span><span class="t-p">)</span>     <span class="t-c1"># es lo mismo que a.presentarse()</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="nota"><strong>Muy importante.</strong> Al <strong>definir</strong> un método escribís <code>self</code> como primer parámetro, pero al <strong>llamarlo</strong> no lo escribís: Python lo pasa solo. Por eso <code>def atacar(self, otro)</code> se usa como <code>luna.atacar(orco)</code> (un solo argumento).</div><p>Los parámetros del constructor pueden tener <strong>valores por defecto</strong>, igual que cualquier función:</p><div class="ej" id="ej-init_defecto" data-id="init_defecto" data-codigo="class Personaje:
+    def __init__(self, nombre, vida=100, ataque=10):
+        self.nombre = nombre
+        self.vida = vida
+        self.ataque = ataque
+
+a = Personaje(&quot;Luna&quot;)                  # usa vida=100 y ataque=10
+b = Personaje(&quot;Orco&quot;, 80, 15)          # todos los datos
+c = Personaje(&quot;Hada&quot;, ataque=20)       # solo cambia el ataque
+
+print(a.nombre, a.vida, a.ataque)
+print(b.nombre, b.vida, b.ataque)
+print(c.nombre, c.vida, c.ataque)" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Valores por defecto</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">100</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">10</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">=</span> <span class="t-n">ataque</span>
+
+<span class="t-n">a</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">)</span>                  <span class="t-c1"># usa vida=100 y ataque=10</span>
+<span class="t-n">b</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Orco"</span><span class="t-p">,</span> <span class="t-mi">80</span><span class="t-p">,</span> <span class="t-mi">15</span><span class="t-p">)</span>          <span class="t-c1"># todos los datos</span>
+<span class="t-n">c</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Hada"</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">20</span><span class="t-p">)</span>       <span class="t-c1"># solo cambia el ataque</span>
+
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">a</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">a</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">,</span> <span class="t-n">a</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">b</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">b</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">,</span> <span class="t-n">b</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">c</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">c</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">,</span> <span class="t-n">c</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="actividad act-predeci"><span class="etq-act">🔮 Predecí</span>Antes de ejecutar el ejemplo anterior, escribí en tu cuaderno qué tres líneas va a imprimir. Después ejecutalo y comprobá.<details class="resp"><summary>Ver respuesta</summary><div><p>Debería imprimir: <code>Luna 100 10</code>, <code>Orco 80 15</code> y <code>Hada 100 20</code>. Si te equivocaste, fijate en cómo se usan los argumentos con nombre (<code>ataque=20</code>) para saltear la vida.</p></div></details></div><div class="errores"><strong>Errores comunes</strong><ul><li>Olvidarte de <code>self</code> como primer parámetro: <code>def atacar(otro)</code> da <code>TypeError</code>.</li><li>Escribir <code>nombre = nombre</code> en lugar de <code>self.nombre = nombre</code>: el dato se guarda en una variable local que desaparece al terminar el constructor.</li><li>Escribir mal el constructor (<code>__innit__</code>, <code>_init_</code>): Python no se queja, pero nunca lo ejecuta. Son <strong>dos</strong> guiones bajos de cada lado.</li><li>Llamar a la clase sin los argumentos que pide el constructor: <code>Personaje()</code> da <code>TypeError</code>.</li></ul></div></section>
+<section aria-labelledby="h-metodos"><h2 id="metodos"><span id="h-metodos">Métodos: lo que sabe hacer un objeto</span></h2><p>Un <strong>método</strong> es una función escrita <em>dentro</em> de la clase, con <code>self</code> como primer parámetro. Dentro del método, <code>self</code> te da acceso a los atributos del objeto. Armemos el Personaje completo de nuestro juego:</p><div class="ej" id="ej-personaje_completo" data-id="personaje_completo" data-codigo="class Personaje:
+    def __init__(self, nombre, vida=100, ataque=10):
+        self.nombre = nombre
+        self.vida = vida
+        self.ataque = ataque
+
+    def esta_vivo(self):
+        return self.vida &gt; 0
+
+    def recibir_dano(self, cantidad):
+        self.vida = self.vida - cantidad
+        if self.vida &lt; 0:
+            self.vida = 0          # la vida nunca baja de cero
+
+    def atacar(self, otro):
+        print(self.nombre, &quot;ataca a&quot;, otro.nombre, &quot;y le saca&quot;, self.ataque)
+        otro.recibir_dano(self.ataque)
+
+    def curarse(self, cantidad):
+        self.vida = self.vida + cantidad
+        print(self.nombre, &quot;se cura y ahora tiene&quot;, self.vida, &quot;de vida&quot;)
+
+    def mostrar_estado(self):
+        print(self.nombre, &quot;- vida:&quot;, self.vida, &quot;- ataque:&quot;, self.ataque)
+
+luna = Personaje(&quot;Luna&quot;, 100, 12)
+orco = Personaje(&quot;Orco&quot;, 30, 15)
+
+luna.mostrar_estado()
+orco.mostrar_estado()
+luna.atacar(orco)
+luna.atacar(orco)
+luna.atacar(orco)
+orco.mostrar_estado()
+print(&quot;¿El orco sigue vivo?&quot;, orco.esta_vivo())" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">La clase Personaje con sus métodos</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">100</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">10</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">=</span> <span class="t-n">ataque</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">esta_vivo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">&gt;</span> <span class="t-mi">0</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">recibir_dano</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">cantidad</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">-</span> <span class="t-n">cantidad</span>
+        <span class="t-k">if</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">&lt;</span> <span class="t-mi">0</span><span class="t-p">:</span>
+            <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-mi">0</span>          <span class="t-c1"># la vida nunca baja de cero</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">atacar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-p">):</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-s2">"ataca a"</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-s2">"y le saca"</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-p">)</span>
+        <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">recibir_dano</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">curarse</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">cantidad</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">+</span> <span class="t-n">cantidad</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-s2">"se cura y ahora tiene"</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">,</span> <span class="t-s2">"de vida"</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">mostrar_estado</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-s2">"- vida:"</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">,</span> <span class="t-s2">"- ataque:"</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-p">)</span>
+
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">,</span> <span class="t-mi">12</span><span class="t-p">)</span>
+<span class="t-n">orco</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Orco"</span><span class="t-p">,</span> <span class="t-mi">30</span><span class="t-p">,</span> <span class="t-mi">15</span><span class="t-p">)</span>
+
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">mostrar_estado</span><span class="t-p">()</span>
+<span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">mostrar_estado</span><span class="t-p">()</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">orco</span><span class="t-p">)</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">orco</span><span class="t-p">)</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">orco</span><span class="t-p">)</span>
+<span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">mostrar_estado</span><span class="t-p">()</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"¿El orco sigue vivo?"</span><span class="t-p">,</span> <span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">esta_vivo</span><span class="t-p">())</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="hilo"><span class="etq-hilo">En nuestro videojuego</span>Fijate que <code>atacar</code> usa a otro método (<code>recibir_dano</code>) del otro personaje. Los objetos <strong>colaboran</strong> entre sí pidiéndose cosas mediante sus métodos.</div><p>Dos tipos de métodos que conviene distinguir:</p><div class="tabla-wrap"><table><thead><tr><th>Tipo</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Los que <strong>hacen algo</strong> (cambian el estado o muestran)</td><td>Modifican atributos o imprimen. Suelen no devolver nada.</td><td><code>recibir_dano(10)</code>, <code>mostrar_estado()</code></td></tr><tr><td>Los que <strong>responden una pregunta</strong></td><td>Devuelven un valor con <code>return</code>.</td><td><code>esta_vivo()</code> → <code>True</code> / <code>False</code></td></tr></tbody></table></div><div class="actividad act-modifica"><span class="etq-act">✏️ Modificá</span>En el editor del ejemplo, agregá a la clase un método <code>subir_nivel(self)</code> que le sume 5 al ataque y 20 a la vida, e imprima un mensaje. Luego hacé que <code>luna</code> suba de nivel y mostrá su estado.<details class="resp"><summary>Ver respuesta</summary><div><div class="ej" id="ej-sol_subir_nivel" data-id="sol_subir_nivel" data-codigo="class Personaje:
+    def __init__(self, nombre, vida=100, ataque=10):
+        self.nombre = nombre
+        self.vida = vida
+        self.ataque = ataque
+
+    def subir_nivel(self):
+        self.ataque += 5
+        self.vida += 20
+        print(self.nombre, &quot;subió de nivel&quot;)
+
+    def mostrar_estado(self):
+        print(self.nombre, &quot;- vida:&quot;, self.vida, &quot;- ataque:&quot;, self.ataque)
+
+    def atacar(self, otro):
+        print(self.nombre, &quot;ataca&quot;)
+
+luna = Personaje(&quot;Luna&quot;, 100, 12)
+luna.subir_nivel()
+luna.mostrar_estado()" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Una solución posible</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">100</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">10</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">=</span> <span class="t-n">ataque</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">subir_nivel</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">+=</span> <span class="t-mi">5</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">+=</span> <span class="t-mi">20</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-s2">"subió de nivel"</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">mostrar_estado</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-s2">"- vida:"</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">,</span> <span class="t-s2">"- ataque:"</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">atacar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-p">):</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-s2">"ataca"</span><span class="t-p">)</span>
+
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">,</span> <span class="t-mi">12</span><span class="t-p">)</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">subir_nivel</span><span class="t-p">()</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">mostrar_estado</span><span class="t-p">()</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div></div></details></div><div class="errores"><strong>Errores comunes</strong><ul><li>Escribir <code>vida</code> en lugar de <code>self.vida</code> dentro de un método: Python busca una variable local y da <code>NameError</code>.</li><li>Llamar a un método sin paréntesis: <code>orco.esta_vivo</code> no ejecuta nada (devuelve el método). Tiene que ser <code>orco.esta_vivo()</code>.</li><li>Imprimir con <code>print</code> dentro de un método que debería <em>devolver</em> un valor: así no podés usar el resultado después (por ejemplo, en un <code>if</code>).</li></ul></div></section>
+<section aria-labelledby="h-varios-objetos"><h2 id="varios-objetos"><span id="h-varios-objetos">Muchos objetos, cada uno con lo suyo</span></h2><p>Cada objeto tiene <strong>sus propios</strong> atributos: cambiar la vida de uno no afecta a los demás. Además, como son objetos como cualquier otro, los podés guardar en listas, pasar a funciones y recorrer con <code>for</code>.</p><div class="ej" id="ej-lista_objetos" data-id="lista_objetos" data-codigo="luna = Personaje(&quot;Luna&quot;, 100, 12)
+orco = Personaje(&quot;Orco&quot;, 80, 15)
+hada = Personaje(&quot;Hada&quot;, 60, 20)
+
+equipo = [luna, orco, hada]          # una lista de objetos
+
+orco.recibir_dano(50)                # solo cambia la vida del orco
+
+for personaje in equipo:
+    personaje.mostrar_estado()
+
+mas_fuerte = max(equipo, key=lambda x: x.ataque)
+print(&quot;El más fuerte es&quot;, mas_fuerte.nombre)" data-previos="[&quot;class Personaje:\n    def __init__(self, nombre, vida=100, ataque=10):\n        self.nombre = nombre\n        self.vida = vida\n        self.ataque = ataque\n\n    def esta_vivo(self):\n        return self.vida &gt; 0\n\n    def recibir_dano(self, cantidad):\n        self.vida = self.vida - cantidad\n        if self.vida &lt; 0:\n            self.vida = 0          # la vida nunca baja de cero\n\n    def atacar(self, otro):\n        print(self.nombre, \&quot;ataca a\&quot;, otro.nombre, \&quot;y le saca\&quot;, self.ataque)\n        otro.recibir_dano(self.ataque)\n\n    def curarse(self, cantidad):\n        self.vida = self.vida + cantidad\n        print(self.nombre, \&quot;se cura y ahora tiene\&quot;, self.vida, \&quot;de vida\&quot;)\n\n    def mostrar_estado(self):\n        print(self.nombre, \&quot;- vida:\&quot;, self.vida, \&quot;- ataque:\&quot;, self.ataque)\n\nluna = Personaje(\&quot;Luna\&quot;, 100, 12)\norco = Personaje(\&quot;Orco\&quot;, 30, 15)\n\nluna.mostrar_estado()\norco.mostrar_estado()\nluna.atacar(orco)\nluna.atacar(orco)\nluna.atacar(orco)\norco.mostrar_estado()\nprint(\&quot;¿El orco sigue vivo?\&quot;, orco.esta_vivo())&quot;]"><div class="ej-barra"><span class="ej-titulo">Una lista de personajes</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">,</span> <span class="t-mi">12</span><span class="t-p">)</span>
+<span class="t-n">orco</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Orco"</span><span class="t-p">,</span> <span class="t-mi">80</span><span class="t-p">,</span> <span class="t-mi">15</span><span class="t-p">)</span>
+<span class="t-n">hada</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Hada"</span><span class="t-p">,</span> <span class="t-mi">60</span><span class="t-p">,</span> <span class="t-mi">20</span><span class="t-p">)</span>
+
+<span class="t-n">equipo</span> <span class="t-o">=</span> <span class="t-p">[</span><span class="t-n">luna</span><span class="t-p">,</span> <span class="t-n">orco</span><span class="t-p">,</span> <span class="t-n">hada</span><span class="t-p">]</span>          <span class="t-c1"># una lista de objetos</span>
+
+<span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">recibir_dano</span><span class="t-p">(</span><span class="t-mi">50</span><span class="t-p">)</span>                <span class="t-c1"># solo cambia la vida del orco</span>
+
+<span class="t-k">for</span> <span class="t-n">personaje</span> <span class="t-ow">in</span> <span class="t-n">equipo</span><span class="t-p">:</span>
+    <span class="t-n">personaje</span><span class="t-o">.</span><span class="t-n">mostrar_estado</span><span class="t-p">()</span>
+
+<span class="t-n">mas_fuerte</span> <span class="t-o">=</span> <span class="t-nb">max</span><span class="t-p">(</span><span class="t-n">equipo</span><span class="t-p">,</span> <span class="t-n">key</span><span class="t-o">=</span><span class="t-k">lambda</span> <span class="t-n">x</span><span class="t-p">:</span> <span class="t-n">x</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"El más fuerte es"</span><span class="t-p">,</span> <span class="t-n">mas_fuerte</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><p>Un detalle muy importante: <strong>asignar un objeto no lo copia</strong>. Las variables guardan una <em>referencia</em> (como un control remoto) al mismo objeto:</p><div class="ej" id="ej-alias" data-id="alias" data-codigo="a = Personaje(&quot;Luna&quot;, 100, 12)
+b = a                       # b apunta AL MISMO objeto, no hace una copia
+b.vida = 50
+print(&quot;vida de a:&quot;, a.vida)
+
+c = Personaje(&quot;Luna&quot;, 100, 12)   # un objeto nuevo, con los mismos datos
+print(&quot;¿a y b son el mismo objeto?&quot;, a is b)
+print(&quot;¿a y c son el mismo objeto?&quot;, a is c)" data-previos="[&quot;class Personaje:\n    def __init__(self, nombre, vida=100, ataque=10):\n        self.nombre = nombre\n        self.vida = vida\n        self.ataque = ataque\n\n    def esta_vivo(self):\n        return self.vida &gt; 0\n\n    def recibir_dano(self, cantidad):\n        self.vida = self.vida - cantidad\n        if self.vida &lt; 0:\n            self.vida = 0          # la vida nunca baja de cero\n\n    def atacar(self, otro):\n        print(self.nombre, \&quot;ataca a\&quot;, otro.nombre, \&quot;y le saca\&quot;, self.ataque)\n        otro.recibir_dano(self.ataque)\n\n    def curarse(self, cantidad):\n        self.vida = self.vida + cantidad\n        print(self.nombre, \&quot;se cura y ahora tiene\&quot;, self.vida, \&quot;de vida\&quot;)\n\n    def mostrar_estado(self):\n        print(self.nombre, \&quot;- vida:\&quot;, self.vida, \&quot;- ataque:\&quot;, self.ataque)\n\nluna = Personaje(\&quot;Luna\&quot;, 100, 12)\norco = Personaje(\&quot;Orco\&quot;, 30, 15)\n\nluna.mostrar_estado()\norco.mostrar_estado()\nluna.atacar(orco)\nluna.atacar(orco)\nluna.atacar(orco)\norco.mostrar_estado()\nprint(\&quot;¿El orco sigue vivo?\&quot;, orco.esta_vivo())&quot;]"><div class="ej-barra"><span class="ej-titulo">Dos variables, un solo objeto</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-n">a</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">,</span> <span class="t-mi">12</span><span class="t-p">)</span>
+<span class="t-n">b</span> <span class="t-o">=</span> <span class="t-n">a</span>                       <span class="t-c1"># b apunta AL MISMO objeto, no hace una copia</span>
+<span class="t-n">b</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-mi">50</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"vida de a:"</span><span class="t-p">,</span> <span class="t-n">a</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">)</span>
+
+<span class="t-n">c</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">,</span> <span class="t-mi">12</span><span class="t-p">)</span>   <span class="t-c1"># un objeto nuevo, con los mismos datos</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"¿a y b son el mismo objeto?"</span><span class="t-p">,</span> <span class="t-n">a</span> <span class="t-ow">is</span> <span class="t-n">b</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"¿a y c son el mismo objeto?"</span><span class="t-p">,</span> <span class="t-n">a</span> <span class="t-ow">is</span> <span class="t-n">c</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="analogia"><span class="etq-analogia">Una analogía</span>Pensá en un control remoto: si dos personas tienen control remoto de <em>la misma tele</em>, lo que hace una lo ve la otra. <code>b = a</code> le da a <code>b</code> otro control remoto <em>del mismo objeto</em>. Para tener un objeto distinto hay que <strong>crearlo</strong> de nuevo (<code>Personaje(...)</code>).</div><div class="actividad act-predeci"><span class="etq-act">🔮 Predecí</span>En el ejemplo de la lista, <code>orco.recibir_dano(50)</code> se ejecuta antes del <code>for</code>. ¿Qué vida va a mostrar el orco? ¿Y las demás? Predecilo y ejecutá para comprobarlo.<details class="resp"><summary>Ver respuesta</summary><div><p>El orco muestra <strong>30</strong> (80 − 50) y los otros dos no cambian (100 y 60). Cada objeto tiene su propia <code>vida</code>.</p></div></details></div></section>
+<section aria-labelledby="h-atributos-clase"><h2 id="atributos-clase"><span id="h-atributos-clase">Atributos de instancia y atributos de clase</span></h2><p>Hasta ahora, cada atributo (<code>self.vida</code>) pertenece a <strong>un objeto</strong>. También existen atributos que pertenecen a <strong>la clase entera</strong> y que comparten todos los objetos: se escriben dentro de la clase, <em>fuera</em> de los métodos.</p><div class="ej" id="ej-atributo_clase" data-id="atributo_clase" data-codigo="class Personaje:
+    total = 0                     # atributo de CLASE: uno solo para todos
+    VIDA_MAXIMA = 100             # una constante (se escribe en mayúsculas por convención)
+
+    def __init__(self, nombre):
+        self.nombre = nombre      # atributo de INSTANCIA: uno por objeto
+        self.vida = Personaje.VIDA_MAXIMA
+        Personaje.total += 1      # cada objeto nuevo suma 1 al contador de la clase
+
+a = Personaje(&quot;Luna&quot;)
+b = Personaje(&quot;Orco&quot;)
+c = Personaje(&quot;Hada&quot;)
+print(&quot;Personajes creados:&quot;, Personaje.total)
+print(&quot;También se puede leer desde un objeto:&quot;, a.total)
+print(&quot;Vida máxima:&quot;, Personaje.VIDA_MAXIMA)" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Contar cuántos personajes se crearon</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-n">total</span> <span class="t-o">=</span> <span class="t-mi">0</span>                     <span class="t-c1"># atributo de CLASE: uno solo para todos</span>
+    <span class="t-n">VIDA_MAXIMA</span> <span class="t-o">=</span> <span class="t-mi">100</span>             <span class="t-c1"># una constante (se escribe en mayúsculas por convención)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>      <span class="t-c1"># atributo de INSTANCIA: uno por objeto</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-o">.</span><span class="t-n">VIDA_MAXIMA</span>
+        <span class="t-n">Personaje</span><span class="t-o">.</span><span class="t-n">total</span> <span class="t-o">+=</span> <span class="t-mi">1</span>      <span class="t-c1"># cada objeto nuevo suma 1 al contador de la clase</span>
+
+<span class="t-n">a</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">)</span>
+<span class="t-n">b</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Orco"</span><span class="t-p">)</span>
+<span class="t-n">c</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Hada"</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Personajes creados:"</span><span class="t-p">,</span> <span class="t-n">Personaje</span><span class="t-o">.</span><span class="t-n">total</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"También se puede leer desde un objeto:"</span><span class="t-p">,</span> <span class="t-n">a</span><span class="t-o">.</span><span class="t-n">total</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Vida máxima:"</span><span class="t-p">,</span> <span class="t-n">Personaje</span><span class="t-o">.</span><span class="t-n">VIDA_MAXIMA</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="tabla-wrap"><table><thead><tr><th></th><th>Atributo de instancia</th><th>Atributo de clase</th></tr></thead><tbody><tr><td>¿Dónde se declara?</td><td>Dentro de <code>__init__</code>, con <code>self.</code></td><td>En el cuerpo de la clase, fuera de los métodos</td></tr><tr><td>¿Cuántas copias hay?</td><td>Una por cada objeto</td><td>Una sola, compartida</td></tr><tr><td>¿Cómo se accede?</td><td><code>objeto.atributo</code></td><td><code>Clase.atributo</code> (o desde un objeto)</td></tr><tr><td>Sirve para</td><td>Datos propios (nombre, vida)</td><td>Constantes y contadores generales</td></tr></tbody></table></div><div class="nota"><strong>Trampa clásica.</strong> <strong>Cuidado con las listas en atributos de clase.</strong> Si el atributo de clase es una lista (mutable), <em>todos</em> los objetos comparten la misma lista. Probalo:</div><div class="ej" id="ej-lista_compartida" data-id="lista_compartida" data-codigo="class MochilaMala:
+    items = []                    # ¡una sola lista para todas las mochilas!
+
+    def guardar(self, cosa):
+        self.items.append(cosa)
+
+class MochilaBuena:
+    def __init__(self):
+        self.items = []           # una lista propia para cada mochila
+
+    def guardar(self, cosa):
+        self.items.append(cosa)
+
+m1 = MochilaMala()
+m2 = MochilaMala()
+m1.guardar(&quot;espada&quot;)
+print(&quot;Mochila mala 2:&quot;, m2.items)      # ¡apareció la espada en la otra mochila!
+
+b1 = MochilaBuena()
+b2 = MochilaBuena()
+b1.guardar(&quot;espada&quot;)
+print(&quot;Mochila buena 2:&quot;, b2.items)" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">El error de la lista compartida</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">MochilaMala</span><span class="t-p">:</span>
+    <span class="t-n">items</span> <span class="t-o">=</span> <span class="t-p">[]</span>                    <span class="t-c1"># ¡una sola lista para todas las mochilas!</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">guardar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">cosa</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">items</span><span class="t-o">.</span><span class="t-n">append</span><span class="t-p">(</span><span class="t-n">cosa</span><span class="t-p">)</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">MochilaBuena</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">items</span> <span class="t-o">=</span> <span class="t-p">[]</span>           <span class="t-c1"># una lista propia para cada mochila</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">guardar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">cosa</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">items</span><span class="t-o">.</span><span class="t-n">append</span><span class="t-p">(</span><span class="t-n">cosa</span><span class="t-p">)</span>
+
+<span class="t-n">m1</span> <span class="t-o">=</span> <span class="t-n">MochilaMala</span><span class="t-p">()</span>
+<span class="t-n">m2</span> <span class="t-o">=</span> <span class="t-n">MochilaMala</span><span class="t-p">()</span>
+<span class="t-n">m1</span><span class="t-o">.</span><span class="t-n">guardar</span><span class="t-p">(</span><span class="t-s2">"espada"</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Mochila mala 2:"</span><span class="t-p">,</span> <span class="t-n">m2</span><span class="t-o">.</span><span class="t-n">items</span><span class="t-p">)</span>      <span class="t-c1"># ¡apareció la espada en la otra mochila!</span>
+
+<span class="t-n">b1</span> <span class="t-o">=</span> <span class="t-n">MochilaBuena</span><span class="t-p">()</span>
+<span class="t-n">b2</span> <span class="t-o">=</span> <span class="t-n">MochilaBuena</span><span class="t-p">()</span>
+<span class="t-n">b1</span><span class="t-o">.</span><span class="t-n">guardar</span><span class="t-p">(</span><span class="t-s2">"espada"</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Mochila buena 2:"</span><span class="t-p">,</span> <span class="t-n">b2</span><span class="t-o">.</span><span class="t-n">items</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><p><strong>Regla práctica:</strong> los datos que son <em>propios de cada objeto</em> (sobre todo listas y diccionarios) se crean dentro de <code>__init__</code> con <code>self.</code></p></section>
+<section aria-labelledby="h-str-repr"><h2 id="str-repr"><span id="h-str-repr">Que los objetos se presenten solos: __str__ y __repr__</span></h2><p>Si hacés <code>print(luna)</code> con una clase nueva, Python muestra algo poco amigable como <code>&lt;__main__.Personaje object at 0x7f...&gt;</code>. Podés decidir cómo se muestra un objeto definiendo el método especial <code>__str__</code> (para <em>personas</em>), que tiene que <strong>devolver un texto</strong>.</p><div class="ej" id="ej-str_repr" data-id="str_repr" data-codigo="class Personaje:
+    def __init__(self, nombre, vida=100, ataque=10):
+        self.nombre = nombre
+        self.vida = vida
+        self.ataque = ataque
+
+    def __str__(self):                       # lo usa print() y str()
+        return f&quot;{self.nombre} (vida: {self.vida}, ataque: {self.ataque})&quot;
+
+    def __repr__(self):                      # lo usa Python al mostrar listas y en la consola
+        return f&quot;Personaje({self.nombre!r}, {self.vida}, {self.ataque})&quot;
+
+luna = Personaje(&quot;Luna&quot;, 100, 12)
+orco = Personaje(&quot;Orco&quot;, 80, 15)
+
+print(luna)                 # usa __str__
+print([luna, orco])         # una lista muestra cada elemento con __repr__
+mensaje = &quot;Jugador: &quot; + str(luna)
+print(mensaje)" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Objetos que se muestran bien</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">100</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">10</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">=</span> <span class="t-n">ataque</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__str__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>                       <span class="t-c1"># lo usa print() y str()</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> (vida: </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-si">}</span><span class="t-s2">, ataque: </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-si">}</span><span class="t-s2">)"</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__repr__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>                      <span class="t-c1"># lo usa Python al mostrar listas y en la consola</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"Personaje(</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">!r}</span><span class="t-s2">, </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-si">}</span><span class="t-s2">, </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-si">}</span><span class="t-s2">)"</span>
+
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">,</span> <span class="t-mi">12</span><span class="t-p">)</span>
+<span class="t-n">orco</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Orco"</span><span class="t-p">,</span> <span class="t-mi">80</span><span class="t-p">,</span> <span class="t-mi">15</span><span class="t-p">)</span>
+
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-p">)</span>                 <span class="t-c1"># usa __str__</span>
+<span class="t-nb">print</span><span class="t-p">([</span><span class="t-n">luna</span><span class="t-p">,</span> <span class="t-n">orco</span><span class="t-p">])</span>         <span class="t-c1"># una lista muestra cada elemento con __repr__</span>
+<span class="t-n">mensaje</span> <span class="t-o">=</span> <span class="t-s2">"Jugador: "</span> <span class="t-o">+</span> <span class="t-nb">str</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">mensaje</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="tabla-wrap"><table><thead><tr><th>Método</th><th>Para quién</th><th>Se usa en</th></tr></thead><tbody><tr><td><code>__str__</code></td><td>El usuario (texto lindo y legible)</td><td><code>print(obj)</code>, <code>str(obj)</code>, f-strings</td></tr><tr><td><code>__repr__</code></td><td>El programador (texto preciso, para depurar)</td><td>Mostrar listas de objetos, la consola, <code>repr(obj)</code></td></tr></tbody></table></div><div class="actividad act-modifica"><span class="etq-act">✏️ Modificá</span>Cambiá el <code>__str__</code> para que muestre el nombre en mayúsculas y la vida con el texto «HP». Por ejemplo: <code>LUNA - 100 HP</code>. Ejecutá y comprobá que cambió el resultado de <code>print(luna)</code> pero no el de la lista.<details class="resp"><summary>Ver respuesta</summary><div><p>Se escribe <code>return f"{self.nombre.upper()} - {self.vida} HP"</code>. La lista no cambia porque usa <code>__repr__</code>, que no tocaste.</p></div></details></div><div class="errores"><strong>Errores comunes</strong><ul><li>Hacer <code>print</code> dentro de <code>__str__</code> en lugar de <code>return</code>: el método tiene que <em>devolver</em> el texto.</li><li>Intentar unir un número al texto sin convertir: <code>"vida: " + self.vida</code> da <code>TypeError</code>. Usá f-strings o <code>str(self.vida)</code>.</li></ul></div></section>
+<section aria-labelledby="h-cierre-clases"><h2 id="cierre-clases"><span id="h-cierre-clases">Para cerrar el tema</span></h2><div class="chequeo"><strong>Chequeá lo que entendiste</strong><ol><li>¿Qué diferencia hay entre <code>nombre</code> y <code>self.nombre</code> dentro de <code>__init__</code>?<details class="resp"><summary>Ver respuesta</summary><div><code>nombre</code> es el parámetro (una variable local que desaparece al terminar). <code>self.nombre</code> es el atributo guardado <em>en el objeto</em>, que sigue existiendo.</div></details></li><li>Si defino <code>def saludar(self, otro)</code>, ¿cuántos argumentos paso al llamarlo con <code>luna.saludar(orco)</code>?<details class="resp"><summary>Ver respuesta</summary><div>Uno solo (<code>orco</code>). El <code>self</code> lo pasa Python automáticamente: es <code>luna</code>.</div></details></li><li>¿Para qué sirve <code>__init__</code> y cuándo se ejecuta?<details class="resp"><summary>Ver respuesta</summary><div>Para dar los valores iniciales a los atributos. Se ejecuta automáticamente cada vez que se crea un objeto.</div></details></li><li><code>b = a</code> donde <code>a</code> es un objeto: ¿se crea una copia?<details class="resp"><summary>Ver respuesta</summary><div>No. <code>a</code> y <code>b</code> apuntan al <strong>mismo</strong> objeto.</div></details></li></ol></div><div class="resumen-tema"><strong>En resumen</strong><ul><li>Se declara con <code>class Nombre:</code> y se crean objetos con <code>Nombre(...)</code>.</li><li><code>__init__(self, ...)</code> es el constructor: guarda los datos con <code>self.atributo = valor</code>.</li><li>Los métodos son funciones dentro de la clase y siempre reciben <code>self</code> como primer parámetro.</li><li>Cada objeto tiene sus propios atributos; los atributos de clase se comparten.</li><li><code>__str__</code> y <code>__repr__</code> definen cómo se muestra un objeto.</li></ul></div><p><strong>Siguiente paso:</strong> en <a href="encapsulamiento.html">2 · Encapsulamiento</a> vas a evitar que alguien le ponga a un personaje <em>-500 de vida</em>.</p></section>
+<p class="anterior-siguiente" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem"><a href="index.html">← Inicio</a> <a href="encapsulamiento.html">2 · Encapsulamiento →</a></p>
+</main>
+</div>
+<footer class="pie">Material de estudio · los ejemplos de la teoría se ejecutan de verdad al generar el sitio y también podés correrlos y modificarlos en cada página.</footer>
+<script src="assets/editor.js"></script>
+</body>
+</html>

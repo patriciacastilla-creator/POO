@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 · Proyecto integrador: La Arena de los Bytes · POO en Python</title>
+<meta name="description" content="Curso de Programación Orientada a Objetos en Python para secundaria: teoría con ejemplos que se ejecutan en la página, actividades y prácticas.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="cabecera-interior">
+<a class="marca" href="index.html">POO en Python</a>
+<nav class="principal" aria-label="Principal"><a href="index.html">Inicio</a><a href="clases.html">1 · Clases</a><a href="encapsulamiento.html">2 · Encapsulamiento</a><a href="herencia.html">3 · Herencia</a><a href="abstraccion.html">4 · Abstracción</a><a href="proyecto.html" aria-current="page">5 · Proyecto</a><a href="practica-dinamica.html">Práctica dinámica</a><a href="practica-estatica.html">Práctica estática</a></nav>
+</div></header>
+<div class="contenedor">
+<aside class="indice" aria-label="Índice de la página"><h2>En esta página</h2><ol><li><a href="#plan">Paso 0: el plan (antes de escribir código)</a></li><li><a href="#paso-1">Paso 1: las piezas pequeñas (Pocion e Inventario)</a></li><li><a href="#paso-2">Paso 2: el Personaje</a></li><li><a href="#paso-3">Paso 3: héroes y enemigos con herencia</a></li><li><a href="#paso-4">Paso 4: la Arena y el combate</a></li><li><a href="#completo">El programa completo</a></li><li><a href="#desafios">Desafíos para ampliar tu juego</a></li><li><a href="#rubrica">Rúbrica de evaluación (para docentes y para autoevaluarse)</a></li></ol></aside>
+<main id="contenido">
+<h1>5 · Proyecto integrador: La Arena de los Bytes</h1><p class="bajada">Un juego de combate por turnos donde héroes y enemigos pelean hasta que un bando cae. Lo armamos paso a paso usando todo lo que aprendiste.</p>
+<p>Llegó el momento de juntar todo. Vas a construir <strong>La Arena de los Bytes</strong>, un juego de consola donde un equipo de héroes se enfrenta a un grupo de enemigos. Cada paso agrega una pieza y termina con un programa que <strong>funciona</strong>, así que siempre podés ejecutar lo que llevás hecho.</p>
+<section aria-labelledby="h-plan"><h2 id="plan"><span id="h-plan">Paso 0: el plan (antes de escribir código)</span></h2><p>Los programadores profesionales <strong>diseñan antes de programar</strong>. Vamos a necesitar estas clases:</p><figure><svg class="dibujo" viewBox="0 0 590 280" role="img" aria-label="Jerarquía de personajes" xmlns="http://www.w3.org/2000/svg"><title>Jerarquía de personajes</title><rect class="uml-r" x="176" y="10" width="237" height="114" rx="6"/><line class="uml-l" x1="176" y1="36" x2="414" y2="36"/><text class="uml-t uml-tn" x="295" y="28" text-anchor="middle">Personaje</text><text class="uml-t" x="295" y="54" text-anchor="middle">nombre, vida (propiedades)</text><text class="uml-t" x="295" y="74" text-anchor="middle">ataque, inventario</text><text class="uml-t" x="295" y="94" text-anchor="middle">atacar(otro)</text><text class="uml-t" x="295" y="114" text-anchor="middle">usar_pocion()</text><path class="uml-flecha" d="M79 194 L79 166 L295 138 M287 148 L295 132 L303 148" fill="none"/><rect class="uml-r" x="10" y="194" width="138" height="74" rx="6"/><line class="uml-l" x1="10" y1="220" x2="148" y2="220"/><text class="uml-t uml-tn" x="79" y="212" text-anchor="middle">Guerrero</text><text class="uml-t" x="79" y="238" text-anchor="middle">armadura</text><text class="uml-t" x="79" y="258" text-anchor="middle">recibir_dano()</text><path class="uml-flecha" d="M232 194 L232 166 L295 138 M287 148 L295 132 L303 148" fill="none"/><rect class="uml-r" x="172" y="194" width="120" height="74" rx="6"/><line class="uml-l" x1="172" y1="220" x2="292" y2="220"/><text class="uml-t uml-tn" x="232" y="212" text-anchor="middle">Mago</text><text class="uml-t" x="232" y="238" text-anchor="middle">mana</text><text class="uml-t" x="232" y="258" text-anchor="middle">atacar()</text><path class="uml-flecha" d="M376 194 L376 166 L295 138 M287 148 L295 132 L303 148" fill="none"/><rect class="uml-r" x="316" y="194" width="120" height="34" rx="6"/><line class="uml-l" x1="316" y1="220" x2="436" y2="220"/><text class="uml-t uml-tn" x="376" y="212" text-anchor="middle">Orco</text><path class="uml-flecha" d="M520 194 L520 166 L295 138 M287 148 L295 132 L303 148" fill="none"/><rect class="uml-r" x="460" y="194" width="120" height="34" rx="6"/><line class="uml-l" x1="460" y1="220" x2="580" y2="220"/><text class="uml-t uml-tn" x="520" y="212" text-anchor="middle">Dragon</text></svg><figcaption>Herencia: todos son personajes. Guerrero y Mago cambian su comportamiento; Orco y Dragón solo fijan sus valores.</figcaption></figure><figure><div class="uml-fila"><div class="uml-clase"><div class="uml-nombre">Arena</div><ul class="uml-attr"><li>heroes</li><li>enemigos</li><li>turno</li></ul><ul class="uml-met"><li>pelear()</li><li>jugar_turno()</li></ul></div><div class="molde-flecha">tiene muchos ➜</div><div class="uml-clase"><div class="uml-nombre">Personaje</div><ul class="uml-attr"><li>inventario</li></ul><ul class="uml-met"><li>atacar()</li></ul></div><div class="molde-flecha">tiene un ➜</div><div class="uml-clase"><div class="uml-nombre">Inventario</div><ul class="uml-attr"><li>capacidad</li></ul><ul class="uml-met"><li>guardar()</li><li>sacar()</li></ul></div><div class="molde-flecha">guarda ➜</div><div class="uml-clase"><div class="uml-nombre">Pocion</div><ul class="uml-attr"><li>nombre</li><li>curacion</li></ul><ul class="uml-met"><li class="vacio">&nbsp;</li></ul></div></div><figcaption>Composición: la Arena tiene personajes, cada personaje tiene un Inventario y el Inventario guarda Pociones.</figcaption></figure><div class="tabla-wrap"><table><thead><tr><th>Concepto</th><th>Dónde aparece en el proyecto</th></tr></thead><tbody><tr><td>Clases y objetos</td><td>Pocion, Inventario, Personaje, Arena…</td></tr><tr><td>Encapsulamiento</td><td>La vida de un personaje es una propiedad (siempre entre 0 y 100); el inventario esconde su lista</td></tr><tr><td>Herencia</td><td>Guerrero, Mago, Orco y Dragón heredan de Personaje</td></tr><tr><td>Polimorfismo</td><td>La Arena ordena <code>atacar()</code> a todos sin saber de qué clase son</td></tr><tr><td>Composición</td><td>Personaje tiene un Inventario; Inventario guarda Pociones</td></tr><tr><td>Métodos especiales</td><td><code>__str__</code>, <code>__len__</code></td></tr><tr><td>Propiedades y métodos estáticos</td><td><code>@property</code> en vida, <code>@staticmethod</code> en Arena.primero_vivo</td></tr></tbody></table></div><div class="nota"><strong>Cómo seguir.</strong> Cada paso se apoya en el anterior. Si ejecutás un paso, la página corre también el código de los pasos previos, así que no hace falta copiar nada.</div></section>
+<section aria-labelledby="h-paso-1"><h2 id="paso-1"><span id="h-paso-1">Paso 1: las piezas pequeñas (Pocion e Inventario)</span></h2><p>Empezamos por lo más simple: una <code>Pocion</code> y un <code>Inventario</code> que la guarda. El inventario <strong>encapsula</strong> su lista y avisa cuando no hay lugar.</p><div class="ej" id="ej-proy_piezas" data-id="proy_piezas" data-codigo="class Pocion:
+    def __init__(self, nombre, curacion):
+        self.nombre = nombre
+        self.curacion = curacion
+
+    def __str__(self):
+        return f&quot;{self.nombre} (+{self.curacion})&quot;
+
+
+class Inventario:
+    def __init__(self, capacidad=3):
+        self.capacidad = capacidad
+        self._pociones = []
+
+    def guardar(self, pocion):
+        if len(self._pociones) &gt;= self.capacidad:
+            return False                 # no hay lugar
+        self._pociones.append(pocion)
+        return True
+
+    def sacar(self):
+        &quot;&quot;&quot;Devuelve la primera poción guardada, o None si no hay ninguna.&quot;&quot;&quot;
+        if self._pociones:
+            return self._pociones.pop(0)
+        return None
+
+    def __len__(self):
+        return len(self._pociones)
+
+# Prueba de las piezas
+mochila = Inventario(2)
+print(mochila.guardar(Pocion(&quot;Poción chica&quot;, 30)))
+print(mochila.guardar(Pocion(&quot;Poción grande&quot;, 50)))
+print(mochila.guardar(Pocion(&quot;Poción extra&quot;, 80)))     # no entra: la capacidad es 2
+print(&quot;Pociones guardadas:&quot;, len(mochila))
+print(&quot;Sale primero:&quot;, mochila.sacar())" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Paso 1 · Pocion e Inventario</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Pocion</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">curacion</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">curacion</span> <span class="t-o">=</span> <span class="t-n">curacion</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__str__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> (+</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">curacion</span><span class="t-si">}</span><span class="t-s2">)"</span>
+
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Inventario</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">capacidad</span><span class="t-o">=</span><span class="t-mi">3</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">capacidad</span> <span class="t-o">=</span> <span class="t-n">capacidad</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_pociones</span> <span class="t-o">=</span> <span class="t-p">[]</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">guardar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">pocion</span><span class="t-p">):</span>
+        <span class="t-k">if</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_pociones</span><span class="t-p">)</span> <span class="t-o">&gt;=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">capacidad</span><span class="t-p">:</span>
+            <span class="t-k">return</span> <span class="t-kc">False</span>                 <span class="t-c1"># no hay lugar</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_pociones</span><span class="t-o">.</span><span class="t-n">append</span><span class="t-p">(</span><span class="t-n">pocion</span><span class="t-p">)</span>
+        <span class="t-k">return</span> <span class="t-kc">True</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">sacar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+<span class="t-w">        </span><span class="t-sd">"""Devuelve la primera poción guardada, o None si no hay ninguna."""</span>
+        <span class="t-k">if</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_pociones</span><span class="t-p">:</span>
+            <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_pociones</span><span class="t-o">.</span><span class="t-n">pop</span><span class="t-p">(</span><span class="t-mi">0</span><span class="t-p">)</span>
+        <span class="t-k">return</span> <span class="t-kc">None</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__len__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_pociones</span><span class="t-p">)</span>
+
+<span class="t-c1"># Prueba de las piezas</span>
+<span class="t-n">mochila</span> <span class="t-o">=</span> <span class="t-n">Inventario</span><span class="t-p">(</span><span class="t-mi">2</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">mochila</span><span class="t-o">.</span><span class="t-n">guardar</span><span class="t-p">(</span><span class="t-n">Pocion</span><span class="t-p">(</span><span class="t-s2">"Poción chica"</span><span class="t-p">,</span> <span class="t-mi">30</span><span class="t-p">)))</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">mochila</span><span class="t-o">.</span><span class="t-n">guardar</span><span class="t-p">(</span><span class="t-n">Pocion</span><span class="t-p">(</span><span class="t-s2">"Poción grande"</span><span class="t-p">,</span> <span class="t-mi">50</span><span class="t-p">)))</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">mochila</span><span class="t-o">.</span><span class="t-n">guardar</span><span class="t-p">(</span><span class="t-n">Pocion</span><span class="t-p">(</span><span class="t-s2">"Poción extra"</span><span class="t-p">,</span> <span class="t-mi">80</span><span class="t-p">)))</span>     <span class="t-c1"># no entra: la capacidad es 2</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Pociones guardadas:"</span><span class="t-p">,</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-n">mochila</span><span class="t-p">))</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Sale primero:"</span><span class="t-p">,</span> <span class="t-n">mochila</span><span class="t-o">.</span><span class="t-n">sacar</span><span class="t-p">())</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="actividad act-predeci"><span class="etq-act">🔮 Predecí</span>Mirá la prueba del final: ¿qué imprimen las cinco líneas? Prestá atención a la tercera poción.<details class="resp"><summary>Ver respuesta</summary><div><p><code>True</code>, <code>True</code>, <code>False</code> (la capacidad es 2, no entra), <code>Pociones guardadas: 2</code> y <code>Sale primero: Poción chica (+30)</code> (el método <code>__str__</code> de la poción).</p></div></details></div></section>
+<section aria-labelledby="h-paso-2"><h2 id="paso-2"><span id="h-paso-2">Paso 2: el Personaje</span></h2><p>Ahora la clase base. Usamos <strong>encapsulamiento</strong> (la vida se controla con un setter) y <strong>composición</strong> (cada personaje tiene su Inventario).</p><div class="ej" id="ej-proy_personaje" data-id="proy_personaje" data-codigo="class Personaje:
+    &quot;&quot;&quot;Cualquier combatiente del juego.&quot;&quot;&quot;
+    VIDA_MAXIMA = 100
+
+    def __init__(self, nombre, vida, ataque):
+        self._nombre = nombre
+        self._vida = 0
+        self.vida = vida                    # pasa por el setter: queda entre 0 y el máximo
+        self.ataque = ataque
+        self.inventario = Inventario()      # composición: todo personaje TIENE un inventario
+
+    @property
+    def nombre(self):
+        return self._nombre
+
+    @property
+    def vida(self):
+        return self._vida
+
+    @vida.setter
+    def vida(self, valor):
+        self._vida = max(0, min(valor, self.VIDA_MAXIMA))
+
+    @property
+    def esta_vivo(self):
+        return self._vida &gt; 0
+
+    def recibir_dano(self, cantidad):
+        self.vida = self.vida - cantidad
+
+    def atacar(self, otro):
+        print(f&quot;{self.nombre} ataca a {otro.nombre} (-{self.ataque})&quot;)
+        otro.recibir_dano(self.ataque)
+
+    def usar_pocion(self):
+        pocion = self.inventario.sacar()
+        if pocion is None:
+            print(f&quot;{self.nombre} no tiene pociones&quot;)
+            return False
+        self.vida = self.vida + pocion.curacion
+        print(f&quot;{self.nombre} usa {pocion.nombre} y recupera {pocion.curacion} de vida&quot;)
+        return True
+
+    def __str__(self):
+        return f&quot;{self.nombre} [vida {self.vida}/{self.VIDA_MAXIMA}]&quot;
+
+# Prueba de Personaje
+luna = Personaje(&quot;Luna&quot;, 100, 12)
+orco = Personaje(&quot;Orco&quot;, 60, 15)
+luna.inventario.guardar(Pocion(&quot;Poción chica&quot;, 30))
+
+orco.atacar(luna)
+orco.atacar(luna)
+print(luna)
+luna.usar_pocion()
+print(luna)
+luna.usar_pocion()             # ya no quedan" data-previos="[&quot;class Pocion:\n    def __init__(self, nombre, curacion):\n        self.nombre = nombre\n        self.curacion = curacion\n\n    def __str__(self):\n        return f\&quot;{self.nombre} (+{self.curacion})\&quot;\n\n\nclass Inventario:\n    def __init__(self, capacidad=3):\n        self.capacidad = capacidad\n        self._pociones = []\n\n    def guardar(self, pocion):\n        if len(self._pociones) &gt;= self.capacidad:\n            return False                 # no hay lugar\n        self._pociones.append(pocion)\n        return True\n\n    def sacar(self):\n        \&quot;\&quot;\&quot;Devuelve la primera poción guardada, o None si no hay ninguna.\&quot;\&quot;\&quot;\n        if self._pociones:\n            return self._pociones.pop(0)\n        return None\n\n    def __len__(self):\n        return len(self._pociones)\n\n# Prueba de las piezas\nmochila = Inventario(2)\nprint(mochila.guardar(Pocion(\&quot;Poción chica\&quot;, 30)))\nprint(mochila.guardar(Pocion(\&quot;Poción grande\&quot;, 50)))\nprint(mochila.guardar(Pocion(\&quot;Poción extra\&quot;, 80)))     # no entra: la capacidad es 2\nprint(\&quot;Pociones guardadas:\&quot;, len(mochila))\nprint(\&quot;Sale primero:\&quot;, mochila.sacar())&quot;]"><div class="ej-barra"><span class="ej-titulo">Paso 2 · La clase Personaje</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+<span class="t-w">    </span><span class="t-sd">"""Cualquier combatiente del juego."""</span>
+    <span class="t-n">VIDA_MAXIMA</span> <span class="t-o">=</span> <span class="t-mi">100</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span> <span class="t-o">=</span> <span class="t-mi">0</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>                    <span class="t-c1"># pasa por el setter: queda entre 0 y el máximo</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">=</span> <span class="t-n">ataque</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">inventario</span> <span class="t-o">=</span> <span class="t-n">Inventario</span><span class="t-p">()</span>      <span class="t-c1"># composición: todo personaje TIENE un inventario</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">nombre</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_nombre</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">vida</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span>
+
+    <span class="t-nd">@vida</span><span class="t-o">.</span><span class="t-n">setter</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">vida</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">valor</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span> <span class="t-o">=</span> <span class="t-nb">max</span><span class="t-p">(</span><span class="t-mi">0</span><span class="t-p">,</span> <span class="t-nb">min</span><span class="t-p">(</span><span class="t-n">valor</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">VIDA_MAXIMA</span><span class="t-p">))</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">esta_vivo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span> <span class="t-o">&gt;</span> <span class="t-mi">0</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">recibir_dano</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">cantidad</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">-</span> <span class="t-n">cantidad</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">atacar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-p">):</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> ataca a </span><span class="t-si">{</span><span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> (-</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-si">}</span><span class="t-s2">)"</span><span class="t-p">)</span>
+        <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">recibir_dano</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">usar_pocion</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-n">pocion</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-o">.</span><span class="t-n">sacar</span><span class="t-p">()</span>
+        <span class="t-k">if</span> <span class="t-n">pocion</span> <span class="t-ow">is</span> <span class="t-kc">None</span><span class="t-p">:</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> no tiene pociones"</span><span class="t-p">)</span>
+            <span class="t-k">return</span> <span class="t-kc">False</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">+</span> <span class="t-n">pocion</span><span class="t-o">.</span><span class="t-n">curacion</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> usa </span><span class="t-si">{</span><span class="t-n">pocion</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> y recupera </span><span class="t-si">{</span><span class="t-n">pocion</span><span class="t-o">.</span><span class="t-n">curacion</span><span class="t-si">}</span><span class="t-s2"> de vida"</span><span class="t-p">)</span>
+        <span class="t-k">return</span> <span class="t-kc">True</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__str__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> [vida </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-si">}</span><span class="t-s2">/</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">VIDA_MAXIMA</span><span class="t-si">}</span><span class="t-s2">]"</span>
+
+<span class="t-c1"># Prueba de Personaje</span>
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">,</span> <span class="t-mi">12</span><span class="t-p">)</span>
+<span class="t-n">orco</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Orco"</span><span class="t-p">,</span> <span class="t-mi">60</span><span class="t-p">,</span> <span class="t-mi">15</span><span class="t-p">)</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-o">.</span><span class="t-n">guardar</span><span class="t-p">(</span><span class="t-n">Pocion</span><span class="t-p">(</span><span class="t-s2">"Poción chica"</span><span class="t-p">,</span> <span class="t-mi">30</span><span class="t-p">))</span>
+
+<span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-p">)</span>
+<span class="t-n">orco</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-p">)</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">usar_pocion</span><span class="t-p">()</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-p">)</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">usar_pocion</span><span class="t-p">()</span>             <span class="t-c1"># ya no quedan</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="actividad act-investiga"><span class="etq-act">🔍 Investigá</span>Ejecutá el paso 2. ¿Por qué después de usar la poción la vida de Luna es 100 y no 130? ¿Qué parte del código lo asegura?<details class="resp"><summary>Ver respuesta</summary><div><p>Luna tenía 70 y la poción cura 30: 70 + 30 = 100. Y aunque la poción curara más, el <strong>setter</strong> de <code>vida</code> usa <code>min(valor, self.VIDA_MAXIMA)</code> y nunca deja pasar de 100. Probalo: guardá una <code>Pocion("Gigante", 500)</code>.</p></div></details></div></section>
+<section aria-labelledby="h-paso-3"><h2 id="paso-3"><span id="h-paso-3">Paso 3: héroes y enemigos con herencia</span></h2><p>Con <strong>herencia</strong> creamos los distintos tipos de combatientes. Cada uno <strong>sobrescribe</strong> solo lo que lo hace especial.</p><div class="ej" id="ej-proy_subclases" data-id="proy_subclases" data-codigo="class Guerrero(Personaje):
+    def __init__(self, nombre):
+        super().__init__(nombre, vida=100, ataque=14)
+        self.armadura = 4
+
+    def recibir_dano(self, cantidad):           # la armadura reduce el daño
+        super().recibir_dano(max(1, cantidad - self.armadura))
+
+
+class Mago(Personaje):
+    def __init__(self, nombre):
+        super().__init__(nombre, vida=70, ataque=8)
+        self.mana = 20
+
+    def atacar(self, otro):                     # hechizo si tiene maná; si no, ataque común
+        if self.mana &gt;= 10:
+            self.mana -= 10
+            dano = self.ataque * 3
+            print(f&quot;{self.nombre} lanza una bola de fuego a {otro.nombre} (-{dano})&quot;)
+            otro.recibir_dano(dano)
+        else:
+            super().atacar(otro)
+
+
+class Orco(Personaje):
+    def __init__(self):
+        super().__init__(&quot;Orco&quot;, vida=60, ataque=12)
+
+
+class Dragon(Personaje):
+    def __init__(self):
+        super().__init__(&quot;Dragón&quot;, vida=100, ataque=18)
+
+# Prueba de las subclases: la misma orden, distintos resultados
+thor = Guerrero(&quot;Thor&quot;)
+merlina = Mago(&quot;Merlina&quot;)
+dragon = Dragon()
+for heroe in [thor, merlina]:
+    heroe.atacar(dragon)
+dragon.atacar(thor)
+print(thor)
+print(dragon)" data-previos="[&quot;class Pocion:\n    def __init__(self, nombre, curacion):\n        self.nombre = nombre\n        self.curacion = curacion\n\n    def __str__(self):\n        return f\&quot;{self.nombre} (+{self.curacion})\&quot;\n\n\nclass Inventario:\n    def __init__(self, capacidad=3):\n        self.capacidad = capacidad\n        self._pociones = []\n\n    def guardar(self, pocion):\n        if len(self._pociones) &gt;= self.capacidad:\n            return False                 # no hay lugar\n        self._pociones.append(pocion)\n        return True\n\n    def sacar(self):\n        \&quot;\&quot;\&quot;Devuelve la primera poción guardada, o None si no hay ninguna.\&quot;\&quot;\&quot;\n        if self._pociones:\n            return self._pociones.pop(0)\n        return None\n\n    def __len__(self):\n        return len(self._pociones)\n\n# Prueba de las piezas\nmochila = Inventario(2)\nprint(mochila.guardar(Pocion(\&quot;Poción chica\&quot;, 30)))\nprint(mochila.guardar(Pocion(\&quot;Poción grande\&quot;, 50)))\nprint(mochila.guardar(Pocion(\&quot;Poción extra\&quot;, 80)))     # no entra: la capacidad es 2\nprint(\&quot;Pociones guardadas:\&quot;, len(mochila))\nprint(\&quot;Sale primero:\&quot;, mochila.sacar())&quot;, &quot;class Personaje:\n    \&quot;\&quot;\&quot;Cualquier combatiente del juego.\&quot;\&quot;\&quot;\n    VIDA_MAXIMA = 100\n\n    def __init__(self, nombre, vida, ataque):\n        self._nombre = nombre\n        self._vida = 0\n        self.vida = vida                    # pasa por el setter: queda entre 0 y el máximo\n        self.ataque = ataque\n        self.inventario = Inventario()      # composición: todo personaje TIENE un inventario\n\n    @property\n    def nombre(self):\n        return self._nombre\n\n    @property\n    def vida(self):\n        return self._vida\n\n    @vida.setter\n    def vida(self, valor):\n        self._vida = max(0, min(valor, self.VIDA_MAXIMA))\n\n    @property\n    def esta_vivo(self):\n        return self._vida &gt; 0\n\n    def recibir_dano(self, cantidad):\n        self.vida = self.vida - cantidad\n\n    def atacar(self, otro):\n        print(f\&quot;{self.nombre} ataca a {otro.nombre} (-{self.ataque})\&quot;)\n        otro.recibir_dano(self.ataque)\n\n    def usar_pocion(self):\n        pocion = self.inventario.sacar()\n        if pocion is None:\n            print(f\&quot;{self.nombre} no tiene pociones\&quot;)\n            return False\n        self.vida = self.vida + pocion.curacion\n        print(f\&quot;{self.nombre} usa {pocion.nombre} y recupera {pocion.curacion} de vida\&quot;)\n        return True\n\n    def __str__(self):\n        return f\&quot;{self.nombre} [vida {self.vida}/{self.VIDA_MAXIMA}]\&quot;\n\n# Prueba de Personaje\nluna = Personaje(\&quot;Luna\&quot;, 100, 12)\norco = Personaje(\&quot;Orco\&quot;, 60, 15)\nluna.inventario.guardar(Pocion(\&quot;Poción chica\&quot;, 30))\n\norco.atacar(luna)\norco.atacar(luna)\nprint(luna)\nluna.usar_pocion()\nprint(luna)\nluna.usar_pocion()             # ya no quedan&quot;]"><div class="ej-barra"><span class="ej-titulo">Paso 3 · Guerrero, Mago, Orco y Dragón</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Guerrero</span><span class="t-p">(</span><span class="t-n">Personaje</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">100</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">14</span><span class="t-p">)</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">armadura</span> <span class="t-o">=</span> <span class="t-mi">4</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">recibir_dano</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">cantidad</span><span class="t-p">):</span>           <span class="t-c1"># la armadura reduce el daño</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-n">recibir_dano</span><span class="t-p">(</span><span class="t-nb">max</span><span class="t-p">(</span><span class="t-mi">1</span><span class="t-p">,</span> <span class="t-n">cantidad</span> <span class="t-o">-</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">armadura</span><span class="t-p">))</span>
+
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Mago</span><span class="t-p">(</span><span class="t-n">Personaje</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">70</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">8</span><span class="t-p">)</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">mana</span> <span class="t-o">=</span> <span class="t-mi">20</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">atacar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-p">):</span>                     <span class="t-c1"># hechizo si tiene maná; si no, ataque común</span>
+        <span class="t-k">if</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">mana</span> <span class="t-o">&gt;=</span> <span class="t-mi">10</span><span class="t-p">:</span>
+            <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">mana</span> <span class="t-o">-=</span> <span class="t-mi">10</span>
+            <span class="t-n">dano</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">*</span> <span class="t-mi">3</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> lanza una bola de fuego a </span><span class="t-si">{</span><span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> (-</span><span class="t-si">{</span><span class="t-n">dano</span><span class="t-si">}</span><span class="t-s2">)"</span><span class="t-p">)</span>
+            <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">recibir_dano</span><span class="t-p">(</span><span class="t-n">dano</span><span class="t-p">)</span>
+        <span class="t-k">else</span><span class="t-p">:</span>
+            <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">otro</span><span class="t-p">)</span>
+
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Orco</span><span class="t-p">(</span><span class="t-n">Personaje</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-s2">"Orco"</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">60</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">12</span><span class="t-p">)</span>
+
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Dragon</span><span class="t-p">(</span><span class="t-n">Personaje</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-s2">"Dragón"</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">100</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">18</span><span class="t-p">)</span>
+
+<span class="t-c1"># Prueba de las subclases: la misma orden, distintos resultados</span>
+<span class="t-n">thor</span> <span class="t-o">=</span> <span class="t-n">Guerrero</span><span class="t-p">(</span><span class="t-s2">"Thor"</span><span class="t-p">)</span>
+<span class="t-n">merlina</span> <span class="t-o">=</span> <span class="t-n">Mago</span><span class="t-p">(</span><span class="t-s2">"Merlina"</span><span class="t-p">)</span>
+<span class="t-n">dragon</span> <span class="t-o">=</span> <span class="t-n">Dragon</span><span class="t-p">()</span>
+<span class="t-k">for</span> <span class="t-n">heroe</span> <span class="t-ow">in</span> <span class="t-p">[</span><span class="t-n">thor</span><span class="t-p">,</span> <span class="t-n">merlina</span><span class="t-p">]:</span>
+    <span class="t-n">heroe</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">dragon</span><span class="t-p">)</span>
+<span class="t-n">dragon</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">thor</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">thor</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">dragon</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="actividad act-modifica"><span class="etq-act">✏️ Modificá</span>Agregá una clase <code>Arquero</code> que herede de <code>Personaje</code> (vida 80, ataque 11) con un atributo <code>flechas = 3</code>. Cuando ataca con flechas debe hacer el doble de daño y gastar una; sin flechas, ataca normal. Probala en la prueba del paso 3.<details class="resp"><summary>Ver respuesta</summary><div><p>Es casi idéntica a <code>Mago</code>: <code>super().__init__(nombre, vida=80, ataque=11)</code>, <code>self.flechas = 3</code>, y en <code>atacar</code> si <code>self.flechas &gt; 0</code> restás una flecha y llamás a <code>otro.recibir_dano(self.ataque * 2)</code>; si no, <code>super().atacar(otro)</code>.</p></div></details></div></section>
+<section aria-labelledby="h-paso-4"><h2 id="paso-4"><span id="h-paso-4">Paso 4: la Arena y el combate</span></h2><p>La clase <code>Arena</code> organiza los turnos. Fijate que <strong>no le importa de qué clase es cada combatiente</strong>: solo le dice <code>atacar()</code> y cada uno responde a su manera (<strong>polimorfismo</strong>).</p><div class="ej" id="ej-proy_arena" data-id="proy_arena" data-codigo="class Arena:
+    def __init__(self, heroes, enemigos):
+        self.heroes = heroes
+        self.enemigos = enemigos
+        self.turno = 0
+
+    @staticmethod
+    def primero_vivo(grupo):
+        for personaje in grupo:
+            if personaje.esta_vivo:
+                return personaje
+        return None
+
+    def terminado(self):
+        return self.primero_vivo(self.heroes) is None or self.primero_vivo(self.enemigos) is None
+
+    def jugar_turno(self, atacantes, defensores):
+        for atacante in atacantes:
+            if not atacante.esta_vivo:
+                continue
+            objetivo = self.primero_vivo(defensores)
+            if objetivo is None:
+                return
+            if atacante.vida &lt; 30 and len(atacante.inventario) &gt; 0:
+                atacante.usar_pocion()
+            else:
+                atacante.atacar(objetivo)
+                if not objetivo.esta_vivo:
+                    print(f&quot;  {objetivo.nombre} quedó fuera de combate&quot;)
+
+    def pelear(self, max_turnos=20):
+        print(&quot;=== ¡Comienza la Arena de los Bytes! ===&quot;)
+        while not self.terminado() and self.turno &lt; max_turnos:
+            self.turno += 1
+            print(f&quot;--- Turno {self.turno} ---&quot;)
+            self.jugar_turno(self.heroes, self.enemigos)
+            self.jugar_turno(self.enemigos, self.heroes)
+        if self.primero_vivo(self.enemigos) is None:
+            print(&quot;=== Ganan los héroes ===&quot;)
+        elif self.primero_vivo(self.heroes) is None:
+            print(&quot;=== Ganan los enemigos ===&quot;)
+        else:
+            print(&quot;=== Se acabó el tiempo: empate ===&quot;)
+
+# --- Programa principal ---
+thor = Guerrero(&quot;Thor&quot;)
+merlina = Mago(&quot;Merlina&quot;)
+thor.inventario.guardar(Pocion(&quot;Poción grande&quot;, 50))
+merlina.inventario.guardar(Pocion(&quot;Poción chica&quot;, 30))
+
+arena = Arena([thor, merlina], [Orco(), Dragon()])
+arena.pelear()
+
+print()
+for personaje in arena.heroes + arena.enemigos:
+    print(personaje)" data-previos="[&quot;class Pocion:\n    def __init__(self, nombre, curacion):\n        self.nombre = nombre\n        self.curacion = curacion\n\n    def __str__(self):\n        return f\&quot;{self.nombre} (+{self.curacion})\&quot;\n\n\nclass Inventario:\n    def __init__(self, capacidad=3):\n        self.capacidad = capacidad\n        self._pociones = []\n\n    def guardar(self, pocion):\n        if len(self._pociones) &gt;= self.capacidad:\n            return False                 # no hay lugar\n        self._pociones.append(pocion)\n        return True\n\n    def sacar(self):\n        \&quot;\&quot;\&quot;Devuelve la primera poción guardada, o None si no hay ninguna.\&quot;\&quot;\&quot;\n        if self._pociones:\n            return self._pociones.pop(0)\n        return None\n\n    def __len__(self):\n        return len(self._pociones)\n\n# Prueba de las piezas\nmochila = Inventario(2)\nprint(mochila.guardar(Pocion(\&quot;Poción chica\&quot;, 30)))\nprint(mochila.guardar(Pocion(\&quot;Poción grande\&quot;, 50)))\nprint(mochila.guardar(Pocion(\&quot;Poción extra\&quot;, 80)))     # no entra: la capacidad es 2\nprint(\&quot;Pociones guardadas:\&quot;, len(mochila))\nprint(\&quot;Sale primero:\&quot;, mochila.sacar())&quot;, &quot;class Personaje:\n    \&quot;\&quot;\&quot;Cualquier combatiente del juego.\&quot;\&quot;\&quot;\n    VIDA_MAXIMA = 100\n\n    def __init__(self, nombre, vida, ataque):\n        self._nombre = nombre\n        self._vida = 0\n        self.vida = vida                    # pasa por el setter: queda entre 0 y el máximo\n        self.ataque = ataque\n        self.inventario = Inventario()      # composición: todo personaje TIENE un inventario\n\n    @property\n    def nombre(self):\n        return self._nombre\n\n    @property\n    def vida(self):\n        return self._vida\n\n    @vida.setter\n    def vida(self, valor):\n        self._vida = max(0, min(valor, self.VIDA_MAXIMA))\n\n    @property\n    def esta_vivo(self):\n        return self._vida &gt; 0\n\n    def recibir_dano(self, cantidad):\n        self.vida = self.vida - cantidad\n\n    def atacar(self, otro):\n        print(f\&quot;{self.nombre} ataca a {otro.nombre} (-{self.ataque})\&quot;)\n        otro.recibir_dano(self.ataque)\n\n    def usar_pocion(self):\n        pocion = self.inventario.sacar()\n        if pocion is None:\n            print(f\&quot;{self.nombre} no tiene pociones\&quot;)\n            return False\n        self.vida = self.vida + pocion.curacion\n        print(f\&quot;{self.nombre} usa {pocion.nombre} y recupera {pocion.curacion} de vida\&quot;)\n        return True\n\n    def __str__(self):\n        return f\&quot;{self.nombre} [vida {self.vida}/{self.VIDA_MAXIMA}]\&quot;\n\n# Prueba de Personaje\nluna = Personaje(\&quot;Luna\&quot;, 100, 12)\norco = Personaje(\&quot;Orco\&quot;, 60, 15)\nluna.inventario.guardar(Pocion(\&quot;Poción chica\&quot;, 30))\n\norco.atacar(luna)\norco.atacar(luna)\nprint(luna)\nluna.usar_pocion()\nprint(luna)\nluna.usar_pocion()             # ya no quedan&quot;, &quot;class Guerrero(Personaje):\n    def __init__(self, nombre):\n        super().__init__(nombre, vida=100, ataque=14)\n        self.armadura = 4\n\n    def recibir_dano(self, cantidad):           # la armadura reduce el daño\n        super().recibir_dano(max(1, cantidad - self.armadura))\n\n\nclass Mago(Personaje):\n    def __init__(self, nombre):\n        super().__init__(nombre, vida=70, ataque=8)\n        self.mana = 20\n\n    def atacar(self, otro):                     # hechizo si tiene maná; si no, ataque común\n        if self.mana &gt;= 10:\n            self.mana -= 10\n            dano = self.ataque * 3\n            print(f\&quot;{self.nombre} lanza una bola de fuego a {otro.nombre} (-{dano})\&quot;)\n            otro.recibir_dano(dano)\n        else:\n            super().atacar(otro)\n\n\nclass Orco(Personaje):\n    def __init__(self):\n        super().__init__(\&quot;Orco\&quot;, vida=60, ataque=12)\n\n\nclass Dragon(Personaje):\n    def __init__(self):\n        super().__init__(\&quot;Dragón\&quot;, vida=100, ataque=18)\n\n# Prueba de las subclases: la misma orden, distintos resultados\nthor = Guerrero(\&quot;Thor\&quot;)\nmerlina = Mago(\&quot;Merlina\&quot;)\ndragon = Dragon()\nfor heroe in [thor, merlina]:\n    heroe.atacar(dragon)\ndragon.atacar(thor)\nprint(thor)\nprint(dragon)&quot;]"><div class="ej-barra"><span class="ej-titulo">Paso 4 · ¡A pelear!</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Arena</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">heroes</span><span class="t-p">,</span> <span class="t-n">enemigos</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">heroes</span> <span class="t-o">=</span> <span class="t-n">heroes</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">enemigos</span> <span class="t-o">=</span> <span class="t-n">enemigos</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">turno</span> <span class="t-o">=</span> <span class="t-mi">0</span>
+
+    <span class="t-nd">@staticmethod</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">primero_vivo</span><span class="t-p">(</span><span class="t-n">grupo</span><span class="t-p">):</span>
+        <span class="t-k">for</span> <span class="t-n">personaje</span> <span class="t-ow">in</span> <span class="t-n">grupo</span><span class="t-p">:</span>
+            <span class="t-k">if</span> <span class="t-n">personaje</span><span class="t-o">.</span><span class="t-n">esta_vivo</span><span class="t-p">:</span>
+                <span class="t-k">return</span> <span class="t-n">personaje</span>
+        <span class="t-k">return</span> <span class="t-kc">None</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">terminado</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">primero_vivo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">heroes</span><span class="t-p">)</span> <span class="t-ow">is</span> <span class="t-kc">None</span> <span class="t-ow">or</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">primero_vivo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">enemigos</span><span class="t-p">)</span> <span class="t-ow">is</span> <span class="t-kc">None</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">jugar_turno</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">atacantes</span><span class="t-p">,</span> <span class="t-n">defensores</span><span class="t-p">):</span>
+        <span class="t-k">for</span> <span class="t-n">atacante</span> <span class="t-ow">in</span> <span class="t-n">atacantes</span><span class="t-p">:</span>
+            <span class="t-k">if</span> <span class="t-ow">not</span> <span class="t-n">atacante</span><span class="t-o">.</span><span class="t-n">esta_vivo</span><span class="t-p">:</span>
+                <span class="t-k">continue</span>
+            <span class="t-n">objetivo</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">primero_vivo</span><span class="t-p">(</span><span class="t-n">defensores</span><span class="t-p">)</span>
+            <span class="t-k">if</span> <span class="t-n">objetivo</span> <span class="t-ow">is</span> <span class="t-kc">None</span><span class="t-p">:</span>
+                <span class="t-k">return</span>
+            <span class="t-k">if</span> <span class="t-n">atacante</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">&lt;</span> <span class="t-mi">30</span> <span class="t-ow">and</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-n">atacante</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-p">)</span> <span class="t-o">&gt;</span> <span class="t-mi">0</span><span class="t-p">:</span>
+                <span class="t-n">atacante</span><span class="t-o">.</span><span class="t-n">usar_pocion</span><span class="t-p">()</span>
+            <span class="t-k">else</span><span class="t-p">:</span>
+                <span class="t-n">atacante</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">objetivo</span><span class="t-p">)</span>
+                <span class="t-k">if</span> <span class="t-ow">not</span> <span class="t-n">objetivo</span><span class="t-o">.</span><span class="t-n">esta_vivo</span><span class="t-p">:</span>
+                    <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"  </span><span class="t-si">{</span><span class="t-n">objetivo</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> quedó fuera de combate"</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">pelear</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">max_turnos</span><span class="t-o">=</span><span class="t-mi">20</span><span class="t-p">):</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"=== ¡Comienza la Arena de los Bytes! ==="</span><span class="t-p">)</span>
+        <span class="t-k">while</span> <span class="t-ow">not</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">terminado</span><span class="t-p">()</span> <span class="t-ow">and</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">turno</span> <span class="t-o">&lt;</span> <span class="t-n">max_turnos</span><span class="t-p">:</span>
+            <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">turno</span> <span class="t-o">+=</span> <span class="t-mi">1</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"--- Turno </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">turno</span><span class="t-si">}</span><span class="t-s2"> ---"</span><span class="t-p">)</span>
+            <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">jugar_turno</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">heroes</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">enemigos</span><span class="t-p">)</span>
+            <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">jugar_turno</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">enemigos</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">heroes</span><span class="t-p">)</span>
+        <span class="t-k">if</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">primero_vivo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">enemigos</span><span class="t-p">)</span> <span class="t-ow">is</span> <span class="t-kc">None</span><span class="t-p">:</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"=== Ganan los héroes ==="</span><span class="t-p">)</span>
+        <span class="t-k">elif</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">primero_vivo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">heroes</span><span class="t-p">)</span> <span class="t-ow">is</span> <span class="t-kc">None</span><span class="t-p">:</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"=== Ganan los enemigos ==="</span><span class="t-p">)</span>
+        <span class="t-k">else</span><span class="t-p">:</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"=== Se acabó el tiempo: empate ==="</span><span class="t-p">)</span>
+
+<span class="t-c1"># --- Programa principal ---</span>
+<span class="t-n">thor</span> <span class="t-o">=</span> <span class="t-n">Guerrero</span><span class="t-p">(</span><span class="t-s2">"Thor"</span><span class="t-p">)</span>
+<span class="t-n">merlina</span> <span class="t-o">=</span> <span class="t-n">Mago</span><span class="t-p">(</span><span class="t-s2">"Merlina"</span><span class="t-p">)</span>
+<span class="t-n">thor</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-o">.</span><span class="t-n">guardar</span><span class="t-p">(</span><span class="t-n">Pocion</span><span class="t-p">(</span><span class="t-s2">"Poción grande"</span><span class="t-p">,</span> <span class="t-mi">50</span><span class="t-p">))</span>
+<span class="t-n">merlina</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-o">.</span><span class="t-n">guardar</span><span class="t-p">(</span><span class="t-n">Pocion</span><span class="t-p">(</span><span class="t-s2">"Poción chica"</span><span class="t-p">,</span> <span class="t-mi">30</span><span class="t-p">))</span>
+
+<span class="t-n">arena</span> <span class="t-o">=</span> <span class="t-n">Arena</span><span class="t-p">([</span><span class="t-n">thor</span><span class="t-p">,</span> <span class="t-n">merlina</span><span class="t-p">],</span> <span class="t-p">[</span><span class="t-n">Orco</span><span class="t-p">(),</span> <span class="t-n">Dragon</span><span class="t-p">()])</span>
+<span class="t-n">arena</span><span class="t-o">.</span><span class="t-n">pelear</span><span class="t-p">()</span>
+
+<span class="t-nb">print</span><span class="t-p">()</span>
+<span class="t-k">for</span> <span class="t-n">personaje</span> <span class="t-ow">in</span> <span class="t-n">arena</span><span class="t-o">.</span><span class="t-n">heroes</span> <span class="t-o">+</span> <span class="t-n">arena</span><span class="t-o">.</span><span class="t-n">enemigos</span><span class="t-p">:</span>
+    <span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">personaje</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="actividad act-predeci"><span class="etq-act">🔮 Predecí</span>Antes de ejecutar: ¿quién creés que va a ganar, los héroes o los enemigos? Ejecutá y comprobá. Después cambiá la vida inicial de Thor o la cantidad de pociones y fijate si cambia el resultado.<details class="resp"><summary>Ver respuesta</summary><div><p>No hay una respuesta única: depende de los números que elijas. Es justamente lo que hacen los diseñadores de juegos: <strong>ajustar el equilibrio</strong>. Todo el combate lo decide el código que escribiste, no la suerte.</p></div></details></div><div class="errores"><strong>Errores comunes</strong><ul><li>Olvidarse de que <code>esta_vivo</code> es una <strong>propiedad</strong> (sin paréntesis): <code>personaje.esta_vivo()</code> da <code>TypeError</code>.</li><li>Que la lista de pociones o de héroes sea un atributo de clase y se comparta entre todos.</li><li>Modificar la vida directamente con un número fuera de rango: usá <code>recibir_dano</code> o el setter para que se aplique la validación.</li></ul></div></section>
+<section aria-labelledby="h-completo"><h2 id="completo"><span id="h-completo">El programa completo</span></h2><p>Este es el proyecto entero en un solo bloque. Ejecutalo, leelo de arriba abajo e identificá en el código <strong>cada concepto</strong> de la tabla del Paso 0.</p><div class="ej" id="ej-proy_completo" data-id="proy_completo" data-codigo="class Pocion:
+    def __init__(self, nombre, curacion):
+        self.nombre = nombre
+        self.curacion = curacion
+
+    def __str__(self):
+        return f&quot;{self.nombre} (+{self.curacion})&quot;
+
+
+class Inventario:
+    def __init__(self, capacidad=3):
+        self.capacidad = capacidad
+        self._pociones = []
+
+    def guardar(self, pocion):
+        if len(self._pociones) &gt;= self.capacidad:
+            return False                 # no hay lugar
+        self._pociones.append(pocion)
+        return True
+
+    def sacar(self):
+        &quot;&quot;&quot;Devuelve la primera poción guardada, o None si no hay ninguna.&quot;&quot;&quot;
+        if self._pociones:
+            return self._pociones.pop(0)
+        return None
+
+    def __len__(self):
+        return len(self._pociones)
+
+
+class Personaje:
+    &quot;&quot;&quot;Cualquier combatiente del juego.&quot;&quot;&quot;
+    VIDA_MAXIMA = 100
+
+    def __init__(self, nombre, vida, ataque):
+        self._nombre = nombre
+        self._vida = 0
+        self.vida = vida                    # pasa por el setter: queda entre 0 y el máximo
+        self.ataque = ataque
+        self.inventario = Inventario()      # composición: todo personaje TIENE un inventario
+
+    @property
+    def nombre(self):
+        return self._nombre
+
+    @property
+    def vida(self):
+        return self._vida
+
+    @vida.setter
+    def vida(self, valor):
+        self._vida = max(0, min(valor, self.VIDA_MAXIMA))
+
+    @property
+    def esta_vivo(self):
+        return self._vida &gt; 0
+
+    def recibir_dano(self, cantidad):
+        self.vida = self.vida - cantidad
+
+    def atacar(self, otro):
+        print(f&quot;{self.nombre} ataca a {otro.nombre} (-{self.ataque})&quot;)
+        otro.recibir_dano(self.ataque)
+
+    def usar_pocion(self):
+        pocion = self.inventario.sacar()
+        if pocion is None:
+            print(f&quot;{self.nombre} no tiene pociones&quot;)
+            return False
+        self.vida = self.vida + pocion.curacion
+        print(f&quot;{self.nombre} usa {pocion.nombre} y recupera {pocion.curacion} de vida&quot;)
+        return True
+
+    def __str__(self):
+        return f&quot;{self.nombre} [vida {self.vida}/{self.VIDA_MAXIMA}]&quot;
+
+
+class Guerrero(Personaje):
+    def __init__(self, nombre):
+        super().__init__(nombre, vida=100, ataque=14)
+        self.armadura = 4
+
+    def recibir_dano(self, cantidad):           # la armadura reduce el daño
+        super().recibir_dano(max(1, cantidad - self.armadura))
+
+
+class Mago(Personaje):
+    def __init__(self, nombre):
+        super().__init__(nombre, vida=70, ataque=8)
+        self.mana = 20
+
+    def atacar(self, otro):                     # hechizo si tiene maná; si no, ataque común
+        if self.mana &gt;= 10:
+            self.mana -= 10
+            dano = self.ataque * 3
+            print(f&quot;{self.nombre} lanza una bola de fuego a {otro.nombre} (-{dano})&quot;)
+            otro.recibir_dano(dano)
+        else:
+            super().atacar(otro)
+
+
+class Orco(Personaje):
+    def __init__(self):
+        super().__init__(&quot;Orco&quot;, vida=60, ataque=12)
+
+
+class Dragon(Personaje):
+    def __init__(self):
+        super().__init__(&quot;Dragón&quot;, vida=100, ataque=18)
+
+
+class Arena:
+    def __init__(self, heroes, enemigos):
+        self.heroes = heroes
+        self.enemigos = enemigos
+        self.turno = 0
+
+    @staticmethod
+    def primero_vivo(grupo):
+        for personaje in grupo:
+            if personaje.esta_vivo:
+                return personaje
+        return None
+
+    def terminado(self):
+        return self.primero_vivo(self.heroes) is None or self.primero_vivo(self.enemigos) is None
+
+    def jugar_turno(self, atacantes, defensores):
+        for atacante in atacantes:
+            if not atacante.esta_vivo:
+                continue
+            objetivo = self.primero_vivo(defensores)
+            if objetivo is None:
+                return
+            if atacante.vida &lt; 30 and len(atacante.inventario) &gt; 0:
+                atacante.usar_pocion()
+            else:
+                atacante.atacar(objetivo)
+                if not objetivo.esta_vivo:
+                    print(f&quot;  {objetivo.nombre} quedó fuera de combate&quot;)
+
+    def pelear(self, max_turnos=20):
+        print(&quot;=== ¡Comienza la Arena de los Bytes! ===&quot;)
+        while not self.terminado() and self.turno &lt; max_turnos:
+            self.turno += 1
+            print(f&quot;--- Turno {self.turno} ---&quot;)
+            self.jugar_turno(self.heroes, self.enemigos)
+            self.jugar_turno(self.enemigos, self.heroes)
+        if self.primero_vivo(self.enemigos) is None:
+            print(&quot;=== Ganan los héroes ===&quot;)
+        elif self.primero_vivo(self.heroes) is None:
+            print(&quot;=== Ganan los enemigos ===&quot;)
+        else:
+            print(&quot;=== Se acabó el tiempo: empate ===&quot;)
+
+
+# --- Programa principal ---
+thor = Guerrero(&quot;Thor&quot;)
+merlina = Mago(&quot;Merlina&quot;)
+thor.inventario.guardar(Pocion(&quot;Poción grande&quot;, 50))
+merlina.inventario.guardar(Pocion(&quot;Poción chica&quot;, 30))
+
+arena = Arena([thor, merlina], [Orco(), Dragon()])
+arena.pelear()
+
+print()
+for personaje in arena.heroes + arena.enemigos:
+    print(personaje)" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">La Arena de los Bytes (programa completo)</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Pocion</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">curacion</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">curacion</span> <span class="t-o">=</span> <span class="t-n">curacion</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__str__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> (+</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">curacion</span><span class="t-si">}</span><span class="t-s2">)"</span>
+
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Inventario</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">capacidad</span><span class="t-o">=</span><span class="t-mi">3</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">capacidad</span> <span class="t-o">=</span> <span class="t-n">capacidad</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_pociones</span> <span class="t-o">=</span> <span class="t-p">[]</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">guardar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">pocion</span><span class="t-p">):</span>
+        <span class="t-k">if</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_pociones</span><span class="t-p">)</span> <span class="t-o">&gt;=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">capacidad</span><span class="t-p">:</span>
+            <span class="t-k">return</span> <span class="t-kc">False</span>                 <span class="t-c1"># no hay lugar</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_pociones</span><span class="t-o">.</span><span class="t-n">append</span><span class="t-p">(</span><span class="t-n">pocion</span><span class="t-p">)</span>
+        <span class="t-k">return</span> <span class="t-kc">True</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">sacar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+<span class="t-w">        </span><span class="t-sd">"""Devuelve la primera poción guardada, o None si no hay ninguna."""</span>
+        <span class="t-k">if</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_pociones</span><span class="t-p">:</span>
+            <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_pociones</span><span class="t-o">.</span><span class="t-n">pop</span><span class="t-p">(</span><span class="t-mi">0</span><span class="t-p">)</span>
+        <span class="t-k">return</span> <span class="t-kc">None</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__len__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_pociones</span><span class="t-p">)</span>
+
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+<span class="t-w">    </span><span class="t-sd">"""Cualquier combatiente del juego."""</span>
+    <span class="t-n">VIDA_MAXIMA</span> <span class="t-o">=</span> <span class="t-mi">100</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span> <span class="t-o">=</span> <span class="t-mi">0</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>                    <span class="t-c1"># pasa por el setter: queda entre 0 y el máximo</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">=</span> <span class="t-n">ataque</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">inventario</span> <span class="t-o">=</span> <span class="t-n">Inventario</span><span class="t-p">()</span>      <span class="t-c1"># composición: todo personaje TIENE un inventario</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">nombre</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_nombre</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">vida</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span>
+
+    <span class="t-nd">@vida</span><span class="t-o">.</span><span class="t-n">setter</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">vida</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">valor</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span> <span class="t-o">=</span> <span class="t-nb">max</span><span class="t-p">(</span><span class="t-mi">0</span><span class="t-p">,</span> <span class="t-nb">min</span><span class="t-p">(</span><span class="t-n">valor</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">VIDA_MAXIMA</span><span class="t-p">))</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">esta_vivo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_vida</span> <span class="t-o">&gt;</span> <span class="t-mi">0</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">recibir_dano</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">cantidad</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">-</span> <span class="t-n">cantidad</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">atacar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-p">):</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> ataca a </span><span class="t-si">{</span><span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> (-</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-si">}</span><span class="t-s2">)"</span><span class="t-p">)</span>
+        <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">recibir_dano</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">usar_pocion</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-n">pocion</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-o">.</span><span class="t-n">sacar</span><span class="t-p">()</span>
+        <span class="t-k">if</span> <span class="t-n">pocion</span> <span class="t-ow">is</span> <span class="t-kc">None</span><span class="t-p">:</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> no tiene pociones"</span><span class="t-p">)</span>
+            <span class="t-k">return</span> <span class="t-kc">False</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">+</span> <span class="t-n">pocion</span><span class="t-o">.</span><span class="t-n">curacion</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> usa </span><span class="t-si">{</span><span class="t-n">pocion</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> y recupera </span><span class="t-si">{</span><span class="t-n">pocion</span><span class="t-o">.</span><span class="t-n">curacion</span><span class="t-si">}</span><span class="t-s2"> de vida"</span><span class="t-p">)</span>
+        <span class="t-k">return</span> <span class="t-kc">True</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__str__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> [vida </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-si">}</span><span class="t-s2">/</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">VIDA_MAXIMA</span><span class="t-si">}</span><span class="t-s2">]"</span>
+
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Guerrero</span><span class="t-p">(</span><span class="t-n">Personaje</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">100</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">14</span><span class="t-p">)</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">armadura</span> <span class="t-o">=</span> <span class="t-mi">4</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">recibir_dano</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">cantidad</span><span class="t-p">):</span>           <span class="t-c1"># la armadura reduce el daño</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-n">recibir_dano</span><span class="t-p">(</span><span class="t-nb">max</span><span class="t-p">(</span><span class="t-mi">1</span><span class="t-p">,</span> <span class="t-n">cantidad</span> <span class="t-o">-</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">armadura</span><span class="t-p">))</span>
+
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Mago</span><span class="t-p">(</span><span class="t-n">Personaje</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">70</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">8</span><span class="t-p">)</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">mana</span> <span class="t-o">=</span> <span class="t-mi">20</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">atacar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-p">):</span>                     <span class="t-c1"># hechizo si tiene maná; si no, ataque común</span>
+        <span class="t-k">if</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">mana</span> <span class="t-o">&gt;=</span> <span class="t-mi">10</span><span class="t-p">:</span>
+            <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">mana</span> <span class="t-o">-=</span> <span class="t-mi">10</span>
+            <span class="t-n">dano</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">*</span> <span class="t-mi">3</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> lanza una bola de fuego a </span><span class="t-si">{</span><span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> (-</span><span class="t-si">{</span><span class="t-n">dano</span><span class="t-si">}</span><span class="t-s2">)"</span><span class="t-p">)</span>
+            <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">recibir_dano</span><span class="t-p">(</span><span class="t-n">dano</span><span class="t-p">)</span>
+        <span class="t-k">else</span><span class="t-p">:</span>
+            <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">otro</span><span class="t-p">)</span>
+
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Orco</span><span class="t-p">(</span><span class="t-n">Personaje</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-s2">"Orco"</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">60</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">12</span><span class="t-p">)</span>
+
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Dragon</span><span class="t-p">(</span><span class="t-n">Personaje</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-s2">"Dragón"</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">100</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-o">=</span><span class="t-mi">18</span><span class="t-p">)</span>
+
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Arena</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">heroes</span><span class="t-p">,</span> <span class="t-n">enemigos</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">heroes</span> <span class="t-o">=</span> <span class="t-n">heroes</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">enemigos</span> <span class="t-o">=</span> <span class="t-n">enemigos</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">turno</span> <span class="t-o">=</span> <span class="t-mi">0</span>
+
+    <span class="t-nd">@staticmethod</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">primero_vivo</span><span class="t-p">(</span><span class="t-n">grupo</span><span class="t-p">):</span>
+        <span class="t-k">for</span> <span class="t-n">personaje</span> <span class="t-ow">in</span> <span class="t-n">grupo</span><span class="t-p">:</span>
+            <span class="t-k">if</span> <span class="t-n">personaje</span><span class="t-o">.</span><span class="t-n">esta_vivo</span><span class="t-p">:</span>
+                <span class="t-k">return</span> <span class="t-n">personaje</span>
+        <span class="t-k">return</span> <span class="t-kc">None</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">terminado</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">primero_vivo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">heroes</span><span class="t-p">)</span> <span class="t-ow">is</span> <span class="t-kc">None</span> <span class="t-ow">or</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">primero_vivo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">enemigos</span><span class="t-p">)</span> <span class="t-ow">is</span> <span class="t-kc">None</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">jugar_turno</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">atacantes</span><span class="t-p">,</span> <span class="t-n">defensores</span><span class="t-p">):</span>
+        <span class="t-k">for</span> <span class="t-n">atacante</span> <span class="t-ow">in</span> <span class="t-n">atacantes</span><span class="t-p">:</span>
+            <span class="t-k">if</span> <span class="t-ow">not</span> <span class="t-n">atacante</span><span class="t-o">.</span><span class="t-n">esta_vivo</span><span class="t-p">:</span>
+                <span class="t-k">continue</span>
+            <span class="t-n">objetivo</span> <span class="t-o">=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">primero_vivo</span><span class="t-p">(</span><span class="t-n">defensores</span><span class="t-p">)</span>
+            <span class="t-k">if</span> <span class="t-n">objetivo</span> <span class="t-ow">is</span> <span class="t-kc">None</span><span class="t-p">:</span>
+                <span class="t-k">return</span>
+            <span class="t-k">if</span> <span class="t-n">atacante</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">&lt;</span> <span class="t-mi">30</span> <span class="t-ow">and</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-n">atacante</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-p">)</span> <span class="t-o">&gt;</span> <span class="t-mi">0</span><span class="t-p">:</span>
+                <span class="t-n">atacante</span><span class="t-o">.</span><span class="t-n">usar_pocion</span><span class="t-p">()</span>
+            <span class="t-k">else</span><span class="t-p">:</span>
+                <span class="t-n">atacante</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">(</span><span class="t-n">objetivo</span><span class="t-p">)</span>
+                <span class="t-k">if</span> <span class="t-ow">not</span> <span class="t-n">objetivo</span><span class="t-o">.</span><span class="t-n">esta_vivo</span><span class="t-p">:</span>
+                    <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"  </span><span class="t-si">{</span><span class="t-n">objetivo</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> quedó fuera de combate"</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">pelear</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">max_turnos</span><span class="t-o">=</span><span class="t-mi">20</span><span class="t-p">):</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"=== ¡Comienza la Arena de los Bytes! ==="</span><span class="t-p">)</span>
+        <span class="t-k">while</span> <span class="t-ow">not</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">terminado</span><span class="t-p">()</span> <span class="t-ow">and</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">turno</span> <span class="t-o">&lt;</span> <span class="t-n">max_turnos</span><span class="t-p">:</span>
+            <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">turno</span> <span class="t-o">+=</span> <span class="t-mi">1</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"--- Turno </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">turno</span><span class="t-si">}</span><span class="t-s2"> ---"</span><span class="t-p">)</span>
+            <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">jugar_turno</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">heroes</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">enemigos</span><span class="t-p">)</span>
+            <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">jugar_turno</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">enemigos</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">heroes</span><span class="t-p">)</span>
+        <span class="t-k">if</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">primero_vivo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">enemigos</span><span class="t-p">)</span> <span class="t-ow">is</span> <span class="t-kc">None</span><span class="t-p">:</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"=== Ganan los héroes ==="</span><span class="t-p">)</span>
+        <span class="t-k">elif</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">primero_vivo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">heroes</span><span class="t-p">)</span> <span class="t-ow">is</span> <span class="t-kc">None</span><span class="t-p">:</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"=== Ganan los enemigos ==="</span><span class="t-p">)</span>
+        <span class="t-k">else</span><span class="t-p">:</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"=== Se acabó el tiempo: empate ==="</span><span class="t-p">)</span>
+
+
+<span class="t-c1"># --- Programa principal ---</span>
+<span class="t-n">thor</span> <span class="t-o">=</span> <span class="t-n">Guerrero</span><span class="t-p">(</span><span class="t-s2">"Thor"</span><span class="t-p">)</span>
+<span class="t-n">merlina</span> <span class="t-o">=</span> <span class="t-n">Mago</span><span class="t-p">(</span><span class="t-s2">"Merlina"</span><span class="t-p">)</span>
+<span class="t-n">thor</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-o">.</span><span class="t-n">guardar</span><span class="t-p">(</span><span class="t-n">Pocion</span><span class="t-p">(</span><span class="t-s2">"Poción grande"</span><span class="t-p">,</span> <span class="t-mi">50</span><span class="t-p">))</span>
+<span class="t-n">merlina</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-o">.</span><span class="t-n">guardar</span><span class="t-p">(</span><span class="t-n">Pocion</span><span class="t-p">(</span><span class="t-s2">"Poción chica"</span><span class="t-p">,</span> <span class="t-mi">30</span><span class="t-p">))</span>
+
+<span class="t-n">arena</span> <span class="t-o">=</span> <span class="t-n">Arena</span><span class="t-p">([</span><span class="t-n">thor</span><span class="t-p">,</span> <span class="t-n">merlina</span><span class="t-p">],</span> <span class="t-p">[</span><span class="t-n">Orco</span><span class="t-p">(),</span> <span class="t-n">Dragon</span><span class="t-p">()])</span>
+<span class="t-n">arena</span><span class="t-o">.</span><span class="t-n">pelear</span><span class="t-p">()</span>
+
+<span class="t-nb">print</span><span class="t-p">()</span>
+<span class="t-k">for</span> <span class="t-n">personaje</span> <span class="t-ow">in</span> <span class="t-n">arena</span><span class="t-o">.</span><span class="t-n">heroes</span> <span class="t-o">+</span> <span class="t-n">arena</span><span class="t-o">.</span><span class="t-n">enemigos</span><span class="t-p">:</span>
+    <span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">personaje</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div></section>
+<section aria-labelledby="h-desafios"><h2 id="desafios"><span id="h-desafios">Desafíos para ampliar tu juego</span></h2><p>Elegí al menos uno según tu nivel. Siempre trabajá sobre una copia del código completo.</p><div class="tabla-wrap"><table><thead><tr><th>Nivel</th><th>Desafío</th><th>Conceptos que practicás</th></tr></thead><tbody><tr><td>⭐</td><td>Agregá la clase <code>Arquero</code> (ver Paso 3) y sumala al equipo de héroes.</td><td>Herencia, <code>super()</code>, sobrescribir</td></tr><tr><td>⭐</td><td>Hacé que <code>Personaje</code> tenga un método <code>mostrar_estado()</code> y que la Arena lo llame al final de cada turno.</td><td>Métodos, polimorfismo</td></tr><tr><td>⭐⭐</td><td>Agregá <strong>golpes críticos</strong>: con el módulo <code>random</code>, un 20 % de las veces el ataque hace el doble de daño.</td><td>Atributos, métodos, <code>import</code></td></tr><tr><td>⭐⭐</td><td>Que cada héroe pueda llevar un <code>Arma</code> (objeto con nombre y bonus de ataque) y que el daño la tenga en cuenta.</td><td>Composición</td></tr><tr><td>⭐⭐⭐</td><td>Creá una clase abstracta <code>Habilidad</code> con <code>usar(objetivo)</code> y dos habilidades concretas. Los magos tienen una lista de habilidades.</td><td>Abstracción, <code>ABC</code>, composición</td></tr><tr><td>⭐⭐⭐</td><td>Implementá <code>__lt__</code> en Personaje para ordenar a los combatientes por vida y mostrar un ranking final con <code>sorted()</code>.</td><td>Métodos especiales</td></tr></tbody></table></div><div class="actividad act-crea"><span class="etq-act">🛠 Creá</span><strong>Entrega final.</strong> Presentá (1) el diagrama de clases de tu versión, (2) el código funcionando y (3) una explicación oral de dónde usaste cada pilar de la POO.</div></section>
+<section aria-labelledby="h-rubrica"><h2 id="rubrica"><span id="h-rubrica">Rúbrica de evaluación (para docentes y para autoevaluarse)</span></h2><p>Esta rúbrica sirve para corregir el proyecto o para que cada estudiante revise su propio trabajo antes de entregarlo.</p><div class="tabla-wrap"><table><thead><tr><th>Criterio</th><th>En desarrollo (1)</th><th>Logrado (2)</th><th>Destacado (3)</th></tr></thead><tbody><tr><td><strong>Clases y objetos</strong></td><td>Las clases existen pero mezclan responsabilidades</td><td>Cada clase representa una idea clara con atributos y métodos</td><td>Además usa <code>__init__</code>, <code>__str__</code> y valores por defecto con criterio</td></tr><tr><td><strong>Encapsulamiento</strong></td><td>Los atributos se modifican desde afuera sin control</td><td>Usa <code>_atributo</code> o propiedades en los datos importantes</td><td>Valida con setters y oculta los métodos auxiliares</td></tr><tr><td><strong>Herencia y polimorfismo</strong></td><td>No hay herencia o copia y pega código</td><td>Al menos dos subclases con <code>super()</code></td><td>Sobrescribe métodos y el programa usa la misma orden para todos</td></tr><tr><td><strong>Composición y abstracción</strong></td><td>Los objetos no se relacionan</td><td>Algún objeto contiene a otros</td><td>Usa una clase abstracta o métodos especiales con sentido</td></tr><tr><td><strong>Calidad del código</strong></td><td>Nombres confusos, errores al ejecutar</td><td>Funciona y los nombres son claros</td><td>Funciona, está bien organizado y probado con ejemplos</td></tr><tr><td><strong>Explicación</strong></td><td>Describe qué hace el código</td><td>Explica el diseño con el diagrama de clases</td><td>Justifica decisiones y propone mejoras</td></tr></tbody></table></div><div class="resumen-tema"><strong>En resumen</strong><ul><li>Un programa grande se construye <strong>de a piezas</strong>, probando cada una.</li><li>Diseñar el diagrama de clases <strong>antes</strong> de programar evita muchos problemas.</li><li>Los cuatro pilares (abstracción, encapsulamiento, herencia y polimorfismo) trabajan juntos en un mismo proyecto.</li></ul></div><p><strong>Para seguir practicando:</strong> hacé los ejercicios de la <a href="practica-estatica.html">práctica estática</a> y las preguntas de la <a href="practica-dinamica.html">práctica dinámica</a>.</p></section>
+<p class="anterior-siguiente" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem"><a href="abstraccion.html">← 4 · Abstracción</a> <a href="practica-dinamica.html">Práctica dinámica →</a></p>
+</main>
+</div>
+<footer class="pie">Material de estudio · los ejemplos de la teoría se ejecutan de verdad al generar el sitio y también podés correrlos y modificarlos en cada página.</footer>
+<script src="assets/editor.js"></script>
+</body>
+</html>

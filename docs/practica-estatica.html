@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica estática · POO en Python</title>
+<meta name="description" content="Curso de Programación Orientada a Objetos en Python para secundaria: teoría con ejemplos que se ejecutan en la página, actividades y prácticas.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="cabecera-interior">
+<a class="marca" href="index.html">POO en Python</a>
+<nav class="principal" aria-label="Principal"><a href="index.html">Inicio</a><a href="clases.html">1 · Clases</a><a href="encapsulamiento.html">2 · Encapsulamiento</a><a href="herencia.html">3 · Herencia</a><a href="abstraccion.html">4 · Abstracción</a><a href="proyecto.html">5 · Proyecto</a><a href="practica-dinamica.html">Práctica dinámica</a><a href="practica-estatica.html" aria-current="page">Práctica estática</a></nav>
+</div></header>
+<div class="contenedor una-columna">
+
+<main id="contenido">
+
+<h1>Práctica estática</h1>
+<p class="bajada">Ejercicios con consigna, editor de código, pistas y solución. Escribí tu código, ejecutalo y usá <strong>Comprobar</strong> para que la página lo pruebe por vos.</p>
+<div class="bloque-intro">
+<p><strong>Cómo está organizada.</strong> 37 ejercicios en tres niveles que <em>repiten los mismos temas</em> con dificultad creciente:
+<strong>nivel 1</strong> (completar y leer código), <strong>nivel 2</strong> (escribir clases y métodos) y
+<strong>nivel 3</strong> (diseñar, combinar conceptos y encontrar errores). Primero intentalo vos; si te trabás, pedí una pista. La solución queda oculta hasta que la abras.</p>
+<p>Tu código se guarda en este navegador mientras estudiás.</p>
+</div>
+<div class="panel"><div class="filtros" role="group" aria-label="Filtrar por nivel">
+<button type="button" data-filtro-nivel="0" aria-pressed="true">Todos los niveles</button><button type="button" data-filtro-nivel="1" aria-pressed="false">Nivel 1</button><button type="button" data-filtro-nivel="2" aria-pressed="false">Nivel 2</button><button type="button" data-filtro-nivel="3" aria-pressed="false">Nivel 3</button>
+</div><div class="filtros" style="margin-top:.6rem" role="group" aria-label="Filtrar por tema">
+<button type="button" data-filtro-tema="0" aria-pressed="true">Todos los temas</button><button type="button" data-filtro-tema="1" aria-pressed="false">Tema 1</button><button type="button" data-filtro-tema="2" aria-pressed="false">Tema 2</button><button type="button" data-filtro-tema="3" aria-pressed="false">Tema 3</button><button type="button" data-filtro-tema="4" aria-pressed="false">Tema 4</button><button type="button" data-filtro-tema="5" aria-pressed="false">Tema 5</button></div>
+<p class="progreso" id="contador" aria-live="polite"></p></div>
+<article class="ejercicio" data-nivel="1" data-tema="1"><h3>Ejercicio 1 · Tu primera clase <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 1</span></h3><div class="consigna"><p>Creá una clase <code>Mascota</code> cuyo constructor reciba <code>nombre</code> y <code>especie</code> y los guarde como atributos.</p></div><div class="practica-ej" data-id="ej01" data-inicial="class Mascota:
+    pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+m = Mascota(&quot;Rex&quot;, &quot;perro&quot;)
+verificar(&quot;El objeto guarda el nombre&quot;, lambda: m.nombre == &quot;Rex&quot;)
+verificar(&quot;El objeto guarda la especie&quot;, lambda: m.especie == &quot;perro&quot;)
+n = Mascota(&quot;Michi&quot;, &quot;gato&quot;)
+verificar(&quot;Cada objeto tiene sus propios datos&quot;, lambda: n.nombre == &quot;Michi&quot; and m.nombre == &quot;Rex&quot;)" data-pistas="[&quot;Necesitás un método llamado &lt;code&gt;__init__&lt;/code&gt; con los parámetros &lt;code&gt;self, nombre, especie&lt;/code&gt;.&quot;, &quot;Dentro de &lt;code&gt;__init__&lt;/code&gt; se guardan los datos con &lt;code&gt;self.nombre = nombre&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Mascota</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">especie</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">especie</span> <span class="t-o">=</span> <span class="t-n">especie</span></code></pre><div class="explica"><code>__init__</code> se ejecuta al crear el objeto. Con <code>self.atributo = valor</code> los datos quedan guardados <em>en ese objeto</em>.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="1"><h3>Ejercicio 2 · Un método que devuelve un texto <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 1</span></h3><div class="consigna"><p>Completá el método <code>presentarse</code> para que devuelva el texto <code>"Hola, soy Ana"</code> (con el nombre de la persona).</p></div><div class="practica-ej" data-id="ej02" data-inicial="class Persona:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def presentarse(self):
+        pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;Ana se presenta bien&quot;, lambda: Persona(&quot;Ana&quot;).presentarse() == &quot;Hola, soy Ana&quot;)
+verificar(&quot;Funciona con otro nombre&quot;, lambda: Persona(&quot;Bruno&quot;).presentarse() == &quot;Hola, soy Bruno&quot;)" data-pistas="[&quot;El método tiene que usar &lt;code&gt;return&lt;/code&gt; (no &lt;code&gt;print&lt;/code&gt;) para que podamos comprobar el resultado.&quot;, &quot;Podés armar el texto con una f-string: &lt;code&gt;f\&quot;Hola, soy {self.nombre}\&quot;&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Persona</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">presentarse</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"Hola, soy </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2">"</span></code></pre><div class="explica">Dentro del método, <code>self.nombre</code> es el nombre <em>del objeto que recibe la orden</em>.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="1"><h3>Ejercicio 3 · Valor por defecto <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 1</span></h3><div class="consigna"><p>Creá la clase <code>Jugador</code> con <code>nombre</code> y <code>vida</code>. Si no se indica la vida, debe valer <code>100</code>.</p></div><div class="practica-ej" data-id="ej03" data-inicial="class Jugador:
+    def __init__(self, nombre):
+        self.nombre = nombre
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;Sin indicar vida, vale 100&quot;, lambda: Jugador(&quot;Lu&quot;).vida == 100)
+verificar(&quot;Si se indica, se respeta&quot;, lambda: Jugador(&quot;Lu&quot;, 40).vida == 40)
+verificar(&quot;Guarda el nombre&quot;, lambda: Jugador(&quot;Lu&quot;).nombre == &quot;Lu&quot;)" data-pistas="[&quot;Un parámetro con valor por defecto se escribe así: &lt;code&gt;def __init__(self, nombre, vida=100)&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/1)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Jugador</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-o">=</span><span class="t-mi">100</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span></code></pre><div class="explica">Con <code>vida=100</code> el parámetro es opcional: si no lo pasás, Python usa 100.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="2"><h3>Ejercicio 4 · Saldo de solo lectura <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 2</span></h3><div class="consigna"><p>La clase <code>Cuenta</code> guarda el saldo en <code>_saldo</code>. Agregá una <strong>propiedad</strong> <code>saldo</code> que devuelva ese valor, de modo que se pueda leer pero no asignar desde afuera.</p></div><div class="practica-ej" data-id="ej04" data-inicial="class Cuenta:
+    def __init__(self, saldo):
+        self._saldo = saldo
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+c = Cuenta(100)
+verificar(&quot;Se puede leer c.saldo&quot;, lambda: c.saldo == 100)
+def intentar():
+    c.saldo = 5
+verificar(&quot;Asignar c.saldo da AttributeError&quot;, lambda: lanza(AttributeError, intentar))" data-pistas="[&quot;Usá el decorador &lt;code&gt;@property&lt;/code&gt; encima de un método llamado &lt;code&gt;saldo&lt;/code&gt;.&quot;, &quot;El método debe devolver &lt;code&gt;self._saldo&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Cuenta</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">saldo</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_saldo</span> <span class="t-o">=</span> <span class="t-n">saldo</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">saldo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_saldo</span></code></pre><div class="explica">Una propiedad sin setter es de solo lectura: se lee como atributo pero no se puede reemplazar.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="2"><h3>Ejercicio 5 · Depositar con control <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 2</span></h3><div class="consigna"><p>Agregá a <code>Cuenta</code> el método <code>depositar(monto)</code>: solo suma el monto si es <strong>mayor que 0</strong>. Devuelve <code>True</code> si depositó y <code>False</code> si no.</p></div><div class="practica-ej" data-id="ej05" data-inicial="class Cuenta:
+    def __init__(self, saldo):
+        self._saldo = saldo
+
+    @property
+    def saldo(self):
+        return self._saldo
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+c = Cuenta(100)
+verificar(&quot;Depositar 50 devuelve True&quot;, lambda: c.depositar(50) is True)
+verificar(&quot;El saldo queda en 150&quot;, lambda: c.saldo == 150)
+verificar(&quot;Depositar 0 devuelve False&quot;, lambda: c.depositar(0) is False)
+verificar(&quot;Depositar un monto negativo devuelve False&quot;, lambda: c.depositar(-20) is False)
+verificar(&quot;El saldo no cambió con los depósitos inválidos&quot;, lambda: c.saldo == 150)" data-pistas="[&quot;Preguntá con un &lt;code&gt;if monto &amp;gt; 0:&lt;/code&gt;.&quot;, &quot;Dentro del &lt;code&gt;if&lt;/code&gt; sumá a &lt;code&gt;self._saldo&lt;/code&gt; y devolvé &lt;code&gt;True&lt;/code&gt;; afuera devolvé &lt;code&gt;False&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Cuenta</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">saldo</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_saldo</span> <span class="t-o">=</span> <span class="t-n">saldo</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">saldo</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_saldo</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">depositar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">monto</span><span class="t-p">):</span>
+        <span class="t-k">if</span> <span class="t-n">monto</span> <span class="t-o">&gt;</span> <span class="t-mi">0</span><span class="t-p">:</span>
+            <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_saldo</span> <span class="t-o">+=</span> <span class="t-n">monto</span>
+            <span class="t-k">return</span> <span class="t-kc">True</span>
+        <span class="t-k">return</span> <span class="t-kc">False</span></code></pre><div class="explica">El método <em>protege</em> el dato: nadie puede dejar un saldo incorrecto saltándose la regla.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="2"><h3>Ejercicio 6 · Propiedad calculada <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 2</span></h3><div class="consigna"><p>La clase <code>Termometro</code> guarda la temperatura en grados Celsius. Agregá la propiedad <code>fahrenheit</code> que la devuelva convertida: <code>C × 9 / 5 + 32</code>.</p></div><div class="practica-ej" data-id="ej06" data-inicial="class Termometro:
+    def __init__(self, celsius):
+        self.celsius = celsius
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;0 °C son 32 °F&quot;, lambda: Termometro(0).fahrenheit == 32)
+verificar(&quot;100 °C son 212 °F&quot;, lambda: Termometro(100).fahrenheit == 212)
+t = Termometro(10); t.celsius = 20
+verificar(&quot;Si cambia celsius, fahrenheit se actualiza (68)&quot;, lambda: t.fahrenheit == 68)" data-pistas="[&quot;Usá &lt;code&gt;@property&lt;/code&gt; y devolvé &lt;code&gt;self.celsius * 9 / 5 + 32&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/1)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Termometro</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">celsius</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">celsius</span> <span class="t-o">=</span> <span class="t-n">celsius</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">fahrenheit</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">celsius</span> <span class="t-o">*</span> <span class="t-mi">9</span> <span class="t-o">/</span> <span class="t-mi">5</span> <span class="t-o">+</span> <span class="t-mi">32</span></code></pre><div class="explica">Una propiedad puede <em>calcularse</em> en el momento: no hace falta guardar un segundo dato que podría quedar desactualizado.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="3"><h3>Ejercicio 7 · Tu primera subclase <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 3</span></h3><div class="consigna"><p>Creá la clase <code>Perro</code> que herede de <code>Animal</code> y sobrescriba <code>sonido()</code> para que devuelva <code>"Guau"</code>.</p></div><div class="practica-ej" data-id="ej07" data-inicial="class Animal:
+    def sonido(self):
+        return &quot;...&quot;
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;Perro es subclase de Animal&quot;, lambda: issubclass(Perro, Animal))
+verificar(&quot;El perro dice Guau&quot;, lambda: Perro().sonido() == &quot;Guau&quot;)
+verificar(&quot;Animal sigue diciendo ...&quot;, lambda: Animal().sonido() == &quot;...&quot;)" data-pistas="[&quot;La herencia se escribe poniendo la clase base entre paréntesis: &lt;code&gt;class Perro(Animal):&lt;/code&gt;.&quot;, &quot;Dentro, definí &lt;code&gt;def sonido(self):&lt;/code&gt; y devolvé el texto.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Animal</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">sonido</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-s2">"..."</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Perro</span><span class="t-p">(</span><span class="t-n">Animal</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">sonido</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-s2">"Guau"</span></code></pre><div class="explica">La subclase reemplaza (sobrescribe) el método de la clase base con su propia versión.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="3"><h3>Ejercicio 8 · Heredar y agregar <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 3</span></h3><div class="consigna"><p>Creá <code>Estudiante</code> como subclase de <code>Persona</code>. Debe agregar el método <code>estudiar()</code> que devuelva <code>"Ana está estudiando"</code> (con el nombre). No repitas el constructor: se hereda.</p></div><div class="practica-ej" data-id="ej08" data-inicial="class Persona:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def saludar(self):
+        return f&quot;Hola, soy {self.nombre}&quot;
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+e = Estudiante(&quot;Ana&quot;)
+verificar(&quot;Hereda el nombre&quot;, lambda: e.nombre == &quot;Ana&quot;)
+verificar(&quot;Hereda saludar()&quot;, lambda: e.saludar() == &quot;Hola, soy Ana&quot;)
+verificar(&quot;estudiar() devuelve el texto&quot;, lambda: e.estudiar() == &quot;Ana está estudiando&quot;)
+verificar(&quot;No es Persona suelta: tiene estudiar&quot;, lambda: not hasattr(Persona(&quot;X&quot;), &quot;estudiar&quot;))" data-pistas="[&quot;&lt;code&gt;class Estudiante(Persona):&lt;/code&gt; ya hereda &lt;code&gt;__init__&lt;/code&gt; y &lt;code&gt;saludar&lt;/code&gt;.&quot;, &quot;Solo escribí el método nuevo &lt;code&gt;estudiar&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Persona</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">saludar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"Hola, soy </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2">"</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Estudiante</span><span class="t-p">(</span><span class="t-n">Persona</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">estudiar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2"> está estudiando"</span></code></pre><div class="explica">Heredar significa <em>reutilizar</em>: la subclase obtiene todo y solo escribe lo que la diferencia.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="3"><h3>Ejercicio 9 · Sobrescribir el área <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 3</span></h3><div class="consigna"><p><code>Forma.area()</code> devuelve 0. Creá <code>Cuadrado</code> (con <code>lado</code>) que herede de <code>Forma</code> y sobrescriba <code>area()</code>.</p></div><div class="practica-ej" data-id="ej09" data-inicial="class Forma:
+    def area(self):
+        return 0
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;Cuadrado hereda de Forma&quot;, lambda: issubclass(Cuadrado, Forma))
+verificar(&quot;Área de lado 5 es 25&quot;, lambda: Cuadrado(5).area() == 25)
+verificar(&quot;Forma sigue devolviendo 0&quot;, lambda: Forma().area() == 0)" data-pistas="[&quot;Necesitás un &lt;code&gt;__init__(self, lado)&lt;/code&gt; propio, porque Forma no guarda ningún dato.&quot;, &quot;El área es &lt;code&gt;self.lado * self.lado&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Forma</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">area</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-mi">0</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Cuadrado</span><span class="t-p">(</span><span class="t-n">Forma</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">lado</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">lado</span> <span class="t-o">=</span> <span class="t-n">lado</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">area</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">lado</span> <span class="t-o">*</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">lado</span></code></pre><div class="explica">Cada subclase define cómo calcula su área; el resto del programa llama <code>area()</code> sin importar el tipo.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="4"><h3>Ejercicio 10 · Un auto tiene un motor <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 4</span></h3><div class="consigna"><p>Completá <code>Auto</code>: en su constructor debe crear su propio <code>Motor</code> (guardado en <code>self.motor</code>) con la potencia recibida. El método <code>arrancar()</code> debe encender el motor.</p></div><div class="practica-ej" data-id="ej10" data-inicial="class Motor:
+    def __init__(self, potencia):
+        self.potencia = potencia
+        self.encendido = False
+
+    def encender(self):
+        self.encendido = True
+
+class Auto:
+    def __init__(self, marca, potencia):
+        self.marca = marca
+
+    def arrancar(self):
+        pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+a = Auto(&quot;Fiat&quot;, 90)
+verificar(&quot;El auto tiene un Motor&quot;, lambda: isinstance(a.motor, Motor))
+verificar(&quot;Con la potencia indicada&quot;, lambda: a.motor.potencia == 90)
+verificar(&quot;Empieza apagado&quot;, lambda: a.motor.encendido is False)
+a.arrancar()
+verificar(&quot;arrancar() enciende el motor&quot;, lambda: a.motor.encendido is True)
+verificar(&quot;Otro auto tiene su propio motor&quot;, lambda: Auto(&quot;Ford&quot;, 50).motor is not a.motor)" data-pistas="[&quot;En &lt;code&gt;__init__&lt;/code&gt;: &lt;code&gt;self.motor = Motor(potencia)&lt;/code&gt;.&quot;, &quot;En &lt;code&gt;arrancar&lt;/code&gt;: &lt;code&gt;self.motor.encender()&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Motor</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">potencia</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">potencia</span> <span class="t-o">=</span> <span class="t-n">potencia</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">encendido</span> <span class="t-o">=</span> <span class="t-kc">False</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">encender</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">encendido</span> <span class="t-o">=</span> <span class="t-kc">True</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Auto</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">marca</span><span class="t-p">,</span> <span class="t-n">potencia</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">marca</span> <span class="t-o">=</span> <span class="t-n">marca</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">motor</span> <span class="t-o">=</span> <span class="t-n">Motor</span><span class="t-p">(</span><span class="t-n">potencia</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">arrancar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">motor</span><span class="t-o">.</span><span class="t-n">encender</span><span class="t-p">()</span></code></pre><div class="explica"><strong>Composición</strong>: un objeto contiene a otros y les delega trabajo. El auto <em>tiene un</em> motor.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="4"><h3>Ejercicio 11 · Clase abstracta Figura <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 4</span></h3><div class="consigna"><p>Convertí <code>Figura</code> en una clase abstracta con el método abstracto <code>area()</code>. Luego creá <code>Cuadrado(lado)</code> que implemente <code>area()</code>.</p></div><div class="practica-ej" data-id="ej11" data-inicial="from abc import ABC, abstractmethod
+
+class Figura:
+    def area(self):
+        pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;No se puede crear una Figura&quot;, lambda: lanza(TypeError, lambda: Figura()))
+verificar(&quot;Cuadrado(3).area() es 9&quot;, lambda: Cuadrado(3).area() == 9)
+verificar(&quot;Cuadrado es una Figura&quot;, lambda: isinstance(Cuadrado(2), Figura))" data-pistas="[&quot;La clase abstracta hereda de &lt;code&gt;ABC&lt;/code&gt;: &lt;code&gt;class Figura(ABC):&lt;/code&gt;.&quot;, &quot;Poné &lt;code&gt;@abstractmethod&lt;/code&gt; encima de &lt;code&gt;def area(self):&lt;/code&gt;.&quot;, &quot;Cuadrado hereda de Figura y define &lt;code&gt;area&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/3)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-kn">from</span><span class="t-w"> </span><span class="t-nn">abc</span><span class="t-w"> </span><span class="t-kn">import</span> <span class="t-n">ABC</span><span class="t-p">,</span> <span class="t-n">abstractmethod</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Figura</span><span class="t-p">(</span><span class="t-n">ABC</span><span class="t-p">):</span>
+    <span class="t-nd">@abstractmethod</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">area</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">pass</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Cuadrado</span><span class="t-p">(</span><span class="t-n">Figura</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">lado</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">lado</span> <span class="t-o">=</span> <span class="t-n">lado</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">area</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">lado</span> <span class="t-o">**</span> <span class="t-mi">2</span></code></pre><div class="explica">Una clase abstracta no se puede instanciar: es un contrato que obliga a las subclases a implementar <code>area()</code>.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="4"><h3>Ejercicio 12 · La mochila <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 4</span></h3><div class="consigna"><p>Creá la clase <code>Mochila</code> que guarde objetos en una lista <code>items</code>. Métodos: <code>guardar(objeto)</code> y <code>cantidad()</code> (cuántos hay).</p></div><div class="practica-ej" data-id="ej12" data-inicial="class Mochila:
+    pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+m = Mochila()
+verificar(&quot;Empieza vacía&quot;, lambda: m.cantidad() == 0)
+m.guardar(&quot;linterna&quot;); m.guardar(&quot;mapa&quot;)
+verificar(&quot;Después de guardar 2 hay 2&quot;, lambda: m.cantidad() == 2)
+verificar(&quot;Los objetos están en items&quot;, lambda: m.items == [&quot;linterna&quot;, &quot;mapa&quot;])
+verificar(&quot;Otra mochila es independiente&quot;, lambda: Mochila().cantidad() == 0)" data-pistas="[&quot;Creá la lista dentro de &lt;code&gt;__init__&lt;/code&gt; (no en la clase): &lt;code&gt;self.items = []&lt;/code&gt;.&quot;, &quot;&lt;code&gt;cantidad&lt;/code&gt; devuelve &lt;code&gt;len(self.items)&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Mochila</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">items</span> <span class="t-o">=</span> <span class="t-p">[]</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">guardar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">objeto</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">items</span><span class="t-o">.</span><span class="t-n">append</span><span class="t-p">(</span><span class="t-n">objeto</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">cantidad</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">items</span><span class="t-p">)</span></code></pre><div class="explica">Cada mochila crea <em>su propia</em> lista en <code>__init__</code>. Si la lista estuviera en la clase, todas las mochilas la compartirían.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="5"><h3>Ejercicio 13 · Mostrar un libro con __str__ <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 5</span></h3><div class="consigna"><p>Agregá <code>__str__</code> a <code>Libro</code> para que <code>print(libro)</code> muestre <code>Ficciones (200 págs.)</code> (título y cantidad de páginas).</p></div><div class="practica-ej" data-id="ej13" data-inicial="class Libro:
+    def __init__(self, titulo, paginas):
+        self.titulo = titulo
+        self.paginas = paginas
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;str del libro&quot;, lambda: str(Libro(&quot;Ficciones&quot;, 200)) == &quot;Ficciones (200 págs.)&quot;)
+verificar(&quot;Con otros datos&quot;, lambda: str(Libro(&quot;Rayuela&quot;, 600)) == &quot;Rayuela (600 págs.)&quot;)" data-pistas="[&quot;El método se llama &lt;code&gt;__str__(self)&lt;/code&gt; y debe devolver un texto con &lt;code&gt;return&lt;/code&gt;.&quot;, &quot;Usá una f-string: &lt;code&gt;f\&quot;{self.titulo} ({self.paginas} págs.)\&quot;&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Libro</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">titulo</span><span class="t-p">,</span> <span class="t-n">paginas</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">titulo</span> <span class="t-o">=</span> <span class="t-n">titulo</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">paginas</span> <span class="t-o">=</span> <span class="t-n">paginas</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__str__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">titulo</span><span class="t-si">}</span><span class="t-s2"> (</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">paginas</span><span class="t-si">}</span><span class="t-s2"> págs.)"</span></code></pre><div class="explica"><code>print</code> y <code>str()</code> llaman a <code>__str__</code>. Devuelve el texto, no lo imprime.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="5"><h3>Ejercicio 14 · Contar los objetos creados <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 5</span></h3><div class="consigna"><p>Agregá a <code>Alumno</code> un <strong>atributo de clase</strong> <code>cantidad</code> que cuente cuántos alumnos se crearon. Empieza en 0 y cada vez que se crea uno aumenta en 1.</p></div><div class="practica-ej" data-id="ej14" data-inicial="class Alumno:
+    def __init__(self, nombre):
+        self.nombre = nombre
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;Empieza en 0&quot;, lambda: Alumno.cantidad == 0)
+Alumno(&quot;Ana&quot;); Alumno(&quot;Beto&quot;)
+verificar(&quot;Después de crear 2 vale 2&quot;, lambda: Alumno.cantidad == 2)
+x = Alumno(&quot;Cris&quot;)
+verificar(&quot;Se ve desde la clase y desde el objeto&quot;, lambda: Alumno.cantidad == 3 and x.cantidad == 3)" data-pistas="[&quot;Un atributo de clase se escribe dentro de la clase pero &lt;em&gt;fuera&lt;/em&gt; de los métodos: &lt;code&gt;cantidad = 0&lt;/code&gt;.&quot;, &quot;En &lt;code&gt;__init__&lt;/code&gt;: &lt;code&gt;Alumno.cantidad += 1&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Alumno</span><span class="t-p">:</span>
+    <span class="t-n">cantidad</span> <span class="t-o">=</span> <span class="t-mi">0</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-n">Alumno</span><span class="t-o">.</span><span class="t-n">cantidad</span> <span class="t-o">+=</span> <span class="t-mi">1</span></code></pre><div class="explica">El atributo de clase es compartido: un solo valor para todos los alumnos.</div></div></details></article><article class="ejercicio" data-nivel="1" data-tema="5"><h3>Ejercicio 15 · Largo de una mochila con __len__ <span class="etiqueta nivel1">Nivel 1</span> <span class="etiqueta">Tema 5</span></h3><div class="consigna"><p>Agregá <code>__len__</code> a <code>Mochila</code> para que <code>len(mochila)</code> devuelva cuántos objetos tiene.</p></div><div class="practica-ej" data-id="ej15" data-inicial="class Mochila:
+    def __init__(self):
+        self.items = []
+
+    def guardar(self, objeto):
+        self.items.append(objeto)
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+m = Mochila()
+verificar(&quot;len de mochila vacía es 0&quot;, lambda: len(m) == 0)
+m.guardar(&quot;a&quot;); m.guardar(&quot;b&quot;); m.guardar(&quot;c&quot;)
+verificar(&quot;len con 3 objetos es 3&quot;, lambda: len(m) == 3)" data-pistas="[&quot;El método especial se llama &lt;code&gt;__len__(self)&lt;/code&gt; y devuelve un número entero.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/1)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Mochila</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">items</span> <span class="t-o">=</span> <span class="t-p">[]</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">guardar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">objeto</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">items</span><span class="t-o">.</span><span class="t-n">append</span><span class="t-p">(</span><span class="t-n">objeto</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__len__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">items</span><span class="t-p">)</span></code></pre><div class="explica">Con <code>__len__</code>, tus objetos se comportan como los de Python: <code>len(objeto)</code> funciona.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="1"><h3>Ejercicio 16 · Contador de clics <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 1</span></h3><div class="consigna"><p>Completá la clase <code>Contador</code>: empieza en 0; <code>sumar()</code> aumenta el valor en 1; <code>reiniciar()</code> lo vuelve a 0.</p></div><div class="practica-ej" data-id="ej16" data-inicial="class Contador:
+    def __init__(self):
+        self.valor = 0
+
+    def sumar(self):
+        pass
+
+    def reiniciar(self):
+        pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+c = Contador()
+verificar(&quot;Empieza en 0&quot;, lambda: c.valor == 0)
+c.sumar(); c.sumar(); c.sumar()
+verificar(&quot;Después de 3 sumar() vale 3&quot;, lambda: c.valor == 3)
+c.reiniciar()
+verificar(&quot;reiniciar() lo deja en 0&quot;, lambda: c.valor == 0)
+d = Contador(); d.sumar()
+verificar(&quot;Dos contadores son independientes&quot;, lambda: d.valor == 1 and c.valor == 0)" data-pistas="[&quot;Para aumentar el atributo: &lt;code&gt;self.valor += 1&lt;/code&gt;.&quot;, &quot;Para reiniciar: &lt;code&gt;self.valor = 0&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Contador</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">valor</span> <span class="t-o">=</span> <span class="t-mi">0</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">sumar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">valor</span> <span class="t-o">+=</span> <span class="t-mi">1</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">reiniciar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">valor</span> <span class="t-o">=</span> <span class="t-mi">0</span></code></pre><div class="explica">Los métodos modifican los atributos <em>del objeto</em> mediante <code>self</code>.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="1"><h3>Ejercicio 17 · Rectángulo <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 1</span></h3><div class="consigna"><p>Creá la clase <code>Rectangulo</code> con <code>base</code> y <code>altura</code>, y los métodos <code>area()</code> y <code>perimetro()</code> que <em>devuelven</em> el resultado.</p></div><div class="practica-ej" data-id="ej17" data-inicial="class Rectangulo:
+    pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+r = Rectangulo(4, 3)
+verificar(&quot;area() de 4×3 es 12&quot;, lambda: r.area() == 12)
+verificar(&quot;perimetro() de 4×3 es 14&quot;, lambda: r.perimetro() == 14)
+verificar(&quot;Otro rectángulo 10×2&quot;, lambda: Rectangulo(10, 2).area() == 20 and Rectangulo(10, 2).perimetro() == 24)" data-pistas="[&quot;Empezá por el &lt;code&gt;__init__(self, base, altura)&lt;/code&gt;.&quot;, &quot;Área = base × altura. Perímetro = 2 × (base + altura).&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Rectangulo</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">base</span><span class="t-p">,</span> <span class="t-n">altura</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">base</span> <span class="t-o">=</span> <span class="t-n">base</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">altura</span> <span class="t-o">=</span> <span class="t-n">altura</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">area</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">base</span> <span class="t-o">*</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">altura</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">perimetro</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-mi">2</span> <span class="t-o">*</span> <span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">base</span> <span class="t-o">+</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">altura</span><span class="t-p">)</span></code></pre><div class="explica">Los métodos usan los atributos con <code>self</code> y devuelven el resultado con <code>return</code>.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="1"><h3>Ejercicio 18 · Promedio de una lista de objetos <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 1</span></h3><div class="consigna"><p>Dada la clase <code>Alumno</code>, escribí la función <code>promedio(alumnos)</code> que reciba una lista de alumnos y devuelva el promedio de sus notas.</p></div><div class="practica-ej" data-id="ej18" data-inicial="class Alumno:
+    def __init__(self, nombre, nota):
+        self.nombre = nombre
+        self.nota = nota
+
+def promedio(alumnos):
+    pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+grupo = [Alumno(&quot;Ana&quot;, 8), Alumno(&quot;Beto&quot;, 6), Alumno(&quot;Cris&quot;, 10)]
+verificar(&quot;Promedio de 8, 6 y 10 es 8&quot;, lambda: promedio(grupo) == 8)
+verificar(&quot;Un solo alumno&quot;, lambda: promedio([Alumno(&quot;Dani&quot;, 7)]) == 7)" data-pistas="[&quot;Recorré la lista con &lt;code&gt;for alumno in alumnos:&lt;/code&gt; y acumulá &lt;code&gt;alumno.nota&lt;/code&gt;.&quot;, &quot;Dividí la suma por &lt;code&gt;len(alumnos)&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Alumno</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">nota</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nota</span> <span class="t-o">=</span> <span class="t-n">nota</span>
+
+<span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">promedio</span><span class="t-p">(</span><span class="t-n">alumnos</span><span class="t-p">):</span>
+    <span class="t-n">suma</span> <span class="t-o">=</span> <span class="t-mi">0</span>
+    <span class="t-k">for</span> <span class="t-n">alumno</span> <span class="t-ow">in</span> <span class="t-n">alumnos</span><span class="t-p">:</span>
+        <span class="t-n">suma</span> <span class="t-o">+=</span> <span class="t-n">alumno</span><span class="t-o">.</span><span class="t-n">nota</span>
+    <span class="t-k">return</span> <span class="t-n">suma</span> <span class="t-o">/</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-n">alumnos</span><span class="t-p">)</span></code></pre><div class="explica">Una lista puede guardar objetos. Cada elemento es un <code>Alumno</code> y se accede a sus atributos con un punto.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="2"><h3>Ejercicio 19 · Setter con límites <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 2</span></h3><div class="consigna"><p>Completá la clase <code>Salud</code>: la propiedad <code>puntos</code> debe quedar siempre entre <strong>0 y 100</strong>. Si se asigna un valor fuera de rango, se ajusta al límite más cercano.</p></div><div class="practica-ej" data-id="ej19" data-inicial="class Salud:
+    def __init__(self, puntos):
+        self._puntos = 0
+        self.puntos = puntos
+
+    @property
+    def puntos(self):
+        return self._puntos
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+s = Salud(50)
+verificar(&quot;Un valor válido se guarda&quot;, lambda: s.puntos == 50)
+s.puntos = 150
+verificar(&quot;Más de 100 queda en 100&quot;, lambda: s.puntos == 100)
+s.puntos = -30
+verificar(&quot;Menos de 0 queda en 0&quot;, lambda: s.puntos == 0)
+verificar(&quot;El constructor también valida&quot;, lambda: Salud(500).puntos == 100)" data-pistas="[&quot;El setter se define con &lt;code&gt;@puntos.setter&lt;/code&gt; y un método &lt;code&gt;puntos(self, nuevo)&lt;/code&gt;.&quot;, &quot;Para limitar: &lt;code&gt;max(0, min(nuevo, 100))&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Salud</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">puntos</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_puntos</span> <span class="t-o">=</span> <span class="t-mi">0</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">puntos</span> <span class="t-o">=</span> <span class="t-n">puntos</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">puntos</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_puntos</span>
+
+    <span class="t-nd">@puntos</span><span class="t-o">.</span><span class="t-n">setter</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">puntos</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nuevo</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_puntos</span> <span class="t-o">=</span> <span class="t-nb">max</span><span class="t-p">(</span><span class="t-mi">0</span><span class="t-p">,</span> <span class="t-nb">min</span><span class="t-p">(</span><span class="t-n">nuevo</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">))</span></code></pre><div class="explica">El <strong>setter</strong> valida cada vez que se asigna. Fijate que el <code>__init__</code> también pasa por él.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="2"><h3>Ejercicio 20 · Edad válida con excepción <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 2</span></h3><div class="consigna"><p>Completá la clase <code>Persona</code>: la propiedad <code>edad</code> debe rechazar valores negativos <strong>lanzando un <code>ValueError</code></strong> con <code>raise</code>.</p></div><div class="practica-ej" data-id="ej20" data-inicial="class Persona:
+    def __init__(self, nombre, edad):
+        self.nombre = nombre
+        self.edad = edad
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+p = Persona(&quot;Eli&quot;, 15)
+verificar(&quot;Una edad válida se guarda&quot;, lambda: p.edad == 15)
+def mala():
+    p.edad = -1
+verificar(&quot;Asignar -1 lanza ValueError&quot;, lambda: lanza(ValueError, mala))
+verificar(&quot;La edad no cambió tras el error&quot;, lambda: p.edad == 15)
+verificar(&quot;El constructor también valida&quot;, lambda: lanza(ValueError, lambda: Persona(&quot;X&quot;, -5)))" data-pistas="[&quot;Convertí &lt;code&gt;edad&lt;/code&gt; en propiedad: guardá el valor en &lt;code&gt;self._edad&lt;/code&gt;.&quot;, &quot;En el setter: &lt;code&gt;if nuevo &amp;lt; 0: raise ValueError(\&quot;edad inválida\&quot;)&lt;/code&gt; y recién después asigná.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Persona</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">edad</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">edad</span> <span class="t-o">=</span> <span class="t-n">edad</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">edad</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_edad</span>
+
+    <span class="t-nd">@edad</span><span class="t-o">.</span><span class="t-n">setter</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">edad</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nueva</span><span class="t-p">):</span>
+        <span class="t-k">if</span> <span class="t-n">nueva</span> <span class="t-o">&lt;</span> <span class="t-mi">0</span><span class="t-p">:</span>
+            <span class="t-k">raise</span> <span class="t-ne">ValueError</span><span class="t-p">(</span><span class="t-s2">"edad inválida"</span><span class="t-p">)</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_edad</span> <span class="t-o">=</span> <span class="t-n">nueva</span></code></pre><div class="explica"><code>raise</code> corta el programa con un error claro. Como <code>__init__</code> usa <code>self.edad = ...</code>, también pasa por el setter.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="3"><h3>Ejercicio 21 · Guerrero con super() <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 3</span></h3><div class="consigna"><p>Creá <code>Guerrero</code>, subclase de <code>Personaje</code>. Su constructor recibe solo <code>nombre</code> y llama a <code>super().__init__</code> con vida <strong>120</strong> y ataque <strong>15</strong>; además agrega el atributo <code>armadura = 5</code>.</p></div><div class="practica-ej" data-id="ej21" data-inicial="class Personaje:
+    def __init__(self, nombre, vida, ataque):
+        self.nombre = nombre
+        self.vida = vida
+        self.ataque = ataque
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+g = Guerrero(&quot;Thor&quot;)
+verificar(&quot;Nombre heredado&quot;, lambda: g.nombre == &quot;Thor&quot;)
+verificar(&quot;Vida 120&quot;, lambda: g.vida == 120)
+verificar(&quot;Ataque 15&quot;, lambda: g.ataque == 15)
+verificar(&quot;Armadura 5&quot;, lambda: g.armadura == 5)
+verificar(&quot;Es un Personaje&quot;, lambda: isinstance(g, Personaje))" data-pistas="[&quot;Definí &lt;code&gt;def __init__(self, nombre):&lt;/code&gt; en Guerrero.&quot;, &quot;Primero &lt;code&gt;super().__init__(nombre, 120, 15)&lt;/code&gt;, después &lt;code&gt;self.armadura = 5&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">=</span> <span class="t-n">ataque</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Guerrero</span><span class="t-p">(</span><span class="t-n">Personaje</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-mi">120</span><span class="t-p">,</span> <span class="t-mi">15</span><span class="t-p">)</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">armadura</span> <span class="t-o">=</span> <span class="t-mi">5</span></code></pre><div class="explica"><code>super().__init__(...)</code> deja listo lo heredado; después la subclase agrega lo suyo.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="3"><h3>Ejercicio 22 · Mago: ataque especial <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 3</span></h3><div class="consigna"><p>Creá <code>Mago</code> (hereda de <code>Personaje</code>) con <code>mana = 20</code>. Su método <code>atacar()</code> <em>devuelve</em> el daño: si tiene al menos 10 de maná, gasta 10 y hace <code>ataque * 3</code>; si no, hace el daño normal (<code>super().atacar()</code>).</p></div><div class="practica-ej" data-id="ej22" data-inicial="class Personaje:
+    def __init__(self, nombre, ataque):
+        self.nombre = nombre
+        self.ataque = ataque
+
+    def atacar(self):
+        return self.ataque
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+m = Mago(&quot;Merlina&quot;, 8)
+verificar(&quot;Empieza con 20 de maná&quot;, lambda: m.mana == 20)
+verificar(&quot;Primer ataque: hechizo (24)&quot;, lambda: m.atacar() == 24)
+verificar(&quot;Gastó 10 de maná&quot;, lambda: m.mana == 10)
+verificar(&quot;Segundo ataque: hechizo (24)&quot;, lambda: m.atacar() == 24)
+verificar(&quot;Sin maná: ataque normal (8)&quot;, lambda: m.atacar() == 8 and m.mana == 0)" data-pistas="[&quot;El constructor: &lt;code&gt;super().__init__(nombre, ataque)&lt;/code&gt; y &lt;code&gt;self.mana = 20&lt;/code&gt;.&quot;, &quot;En &lt;code&gt;atacar&lt;/code&gt;: &lt;code&gt;if self.mana &amp;gt;= 10:&lt;/code&gt; …; &lt;code&gt;else: return super().atacar()&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">=</span> <span class="t-n">ataque</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">atacar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Mago</span><span class="t-p">(</span><span class="t-n">Personaje</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-p">)</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">mana</span> <span class="t-o">=</span> <span class="t-mi">20</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">atacar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">if</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">mana</span> <span class="t-o">&gt;=</span> <span class="t-mi">10</span><span class="t-p">:</span>
+            <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">mana</span> <span class="t-o">-=</span> <span class="t-mi">10</span>
+            <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">*</span> <span class="t-mi">3</span>
+        <span class="t-k">return</span> <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-n">atacar</span><span class="t-p">()</span></code></pre><div class="explica"><code>super().atacar()</code> permite <em>reutilizar</em> la versión de la clase base cuando no se aplica el comportamiento especial.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="3"><h3>Ejercicio 23 · Una lista, muchos animales <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 3</span></h3><div class="consigna"><p>Escribí la función <code>sonidos(animales)</code> que reciba una lista de animales y devuelva la lista con el sonido de cada uno. No preguntes de qué clase es cada animal: el polimorfismo lo resuelve.</p></div><div class="practica-ej" data-id="ej23" data-inicial="class Animal:
+    def sonido(self):
+        return &quot;...&quot;
+
+class Perro(Animal):
+    def sonido(self):
+        return &quot;Guau&quot;
+
+class Gato(Animal):
+    def sonido(self):
+        return &quot;Miau&quot;
+
+def sonidos(animales):
+    pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;Perro y gato&quot;, lambda: sonidos([Perro(), Gato()]) == [&quot;Guau&quot;, &quot;Miau&quot;])
+verificar(&quot;Con un animal genérico&quot;, lambda: sonidos([Animal(), Gato(), Perro()]) == [&quot;...&quot;, &quot;Miau&quot;, &quot;Guau&quot;])
+verificar(&quot;Lista vacía&quot;, lambda: sonidos([]) == [])" data-pistas="[&quot;Recorré la lista y llamá &lt;code&gt;animal.sonido()&lt;/code&gt; en cada vuelta.&quot;, &quot;Podés usar una lista por comprensión: &lt;code&gt;[a.sonido() for a in animales]&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Animal</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">sonido</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-s2">"..."</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Perro</span><span class="t-p">(</span><span class="t-n">Animal</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">sonido</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-s2">"Guau"</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Gato</span><span class="t-p">(</span><span class="t-n">Animal</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">sonido</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-s2">"Miau"</span>
+
+<span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">sonidos</span><span class="t-p">(</span><span class="t-n">animales</span><span class="t-p">):</span>
+    <span class="t-k">return</span> <span class="t-p">[</span><span class="t-n">a</span><span class="t-o">.</span><span class="t-n">sonido</span><span class="t-p">()</span> <span class="t-k">for</span> <span class="t-n">a</span> <span class="t-ow">in</span> <span class="t-n">animales</span><span class="t-p">]</span></code></pre><div class="explica">La misma orden (<code>sonido()</code>) produce resultados distintos según el objeto: eso es <strong>polimorfismo</strong>.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="4"><h3>Ejercicio 24 · Instrumentos abstractos <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 4</span></h3><div class="consigna"><p>Definí la clase abstracta <code>Instrumento</code> con el método abstracto <code>tocar()</code>. Creá <code>Guitarra</code> (<code>tocar()</code> devuelve <code>"Rasguido"</code>) y <code>Tambor</code> (devuelve <code>"Pum pum"</code>). Luego escribí <code>concierto(instrumentos)</code> que devuelva la lista de lo que toca cada uno.</p></div><div class="practica-ej" data-id="ej24" data-inicial="from abc import ABC, abstractmethod
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;Instrumento es abstracta&quot;, lambda: lanza(TypeError, lambda: Instrumento()))
+verificar(&quot;Guitarra&quot;, lambda: Guitarra().tocar() == &quot;Rasguido&quot;)
+verificar(&quot;Tambor&quot;, lambda: Tambor().tocar() == &quot;Pum pum&quot;)
+verificar(&quot;concierto de una lista mixta&quot;, lambda: concierto([Tambor(), Guitarra(), Tambor()]) == [&quot;Pum pum&quot;, &quot;Rasguido&quot;, &quot;Pum pum&quot;])
+verificar(&quot;Son Instrumentos&quot;, lambda: isinstance(Guitarra(), Instrumento) and isinstance(Tambor(), Instrumento))" data-pistas="[&quot;&lt;code&gt;class Instrumento(ABC):&lt;/code&gt; con &lt;code&gt;@abstractmethod def tocar(self): pass&lt;/code&gt;.&quot;, &quot;Cada subclase define su propio &lt;code&gt;tocar&lt;/code&gt;.&quot;, &quot;&lt;code&gt;concierto&lt;/code&gt; puede ser &lt;code&gt;[i.tocar() for i in instrumentos]&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/3)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-kn">from</span><span class="t-w"> </span><span class="t-nn">abc</span><span class="t-w"> </span><span class="t-kn">import</span> <span class="t-n">ABC</span><span class="t-p">,</span> <span class="t-n">abstractmethod</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Instrumento</span><span class="t-p">(</span><span class="t-n">ABC</span><span class="t-p">):</span>
+    <span class="t-nd">@abstractmethod</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">tocar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">pass</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Guitarra</span><span class="t-p">(</span><span class="t-n">Instrumento</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">tocar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-s2">"Rasguido"</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Tambor</span><span class="t-p">(</span><span class="t-n">Instrumento</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">tocar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-s2">"Pum pum"</span>
+
+<span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">concierto</span><span class="t-p">(</span><span class="t-n">instrumentos</span><span class="t-p">):</span>
+    <span class="t-k">return</span> <span class="t-p">[</span><span class="t-n">i</span><span class="t-o">.</span><span class="t-n">tocar</span><span class="t-p">()</span> <span class="t-k">for</span> <span class="t-n">i</span> <span class="t-ow">in</span> <span class="t-n">instrumentos</span><span class="t-p">]</span></code></pre><div class="explica">La abstracción define <em>qué</em> debe hacer todo instrumento; cada subclase decide <em>cómo</em>.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="4"><h3>Ejercicio 25 · Equipo de jugadores <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 4</span></h3><div class="consigna"><p>Completá <code>Equipo</code>: guarda una lista de jugadores. <code>agregar(jugador)</code> lo suma; <code>total_puntos()</code> devuelve la suma de los puntos de todos; <code>mejor()</code> devuelve el jugador con más puntos (o <code>None</code> si no hay).</p></div><div class="practica-ej" data-id="ej25" data-inicial="class Jugador:
+    def __init__(self, nombre, puntos):
+        self.nombre = nombre
+        self.puntos = puntos
+
+class Equipo:
+    def __init__(self):
+        self.jugadores = []
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+e = Equipo()
+verificar(&quot;Equipo vacío: total 0&quot;, lambda: e.total_puntos() == 0)
+verificar(&quot;Equipo vacío: mejor es None&quot;, lambda: e.mejor() is None)
+a, b, c = Jugador(&quot;A&quot;, 10), Jugador(&quot;B&quot;, 25), Jugador(&quot;C&quot;, 7)
+e.agregar(a); e.agregar(b); e.agregar(c)
+verificar(&quot;Total 42&quot;, lambda: e.total_puntos() == 42)
+verificar(&quot;El mejor es B&quot;, lambda: e.mejor() is b)" data-pistas="[&quot;&lt;code&gt;agregar&lt;/code&gt; usa &lt;code&gt;self.jugadores.append(jugador)&lt;/code&gt;.&quot;, &quot;Para el mejor podés usar &lt;code&gt;max(self.jugadores, key=lambda j: j.puntos)&lt;/code&gt; (cuidado con la lista vacía).&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Jugador</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">puntos</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">puntos</span> <span class="t-o">=</span> <span class="t-n">puntos</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Equipo</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">jugadores</span> <span class="t-o">=</span> <span class="t-p">[]</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">agregar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">jugador</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">jugadores</span><span class="t-o">.</span><span class="t-n">append</span><span class="t-p">(</span><span class="t-n">jugador</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">total_puntos</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-nb">sum</span><span class="t-p">(</span><span class="t-n">j</span><span class="t-o">.</span><span class="t-n">puntos</span> <span class="t-k">for</span> <span class="t-n">j</span> <span class="t-ow">in</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">jugadores</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">mejor</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">if</span> <span class="t-ow">not</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">jugadores</span><span class="t-p">:</span>
+            <span class="t-k">return</span> <span class="t-kc">None</span>
+        <span class="t-k">return</span> <span class="t-nb">max</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">jugadores</span><span class="t-p">,</span> <span class="t-n">key</span><span class="t-o">=</span><span class="t-k">lambda</span> <span class="t-n">j</span><span class="t-p">:</span> <span class="t-n">j</span><span class="t-o">.</span><span class="t-n">puntos</span><span class="t-p">)</span></code></pre><div class="explica">El <code>Equipo</code> <em>tiene</em> jugadores (composición) y delega: cada jugador sabe sus puntos, el equipo los junta.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="5"><h3>Ejercicio 26 · Comparar puntos con __eq__ <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 5</span></h3><div class="consigna"><p>Dos <code>Punto</code> con las mismas coordenadas deben ser iguales con <code>==</code>. Agregá <code>__eq__</code>.</p></div><div class="practica-ej" data-id="ej26" data-inicial="class Punto:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;Mismas coordenadas: iguales&quot;, lambda: Punto(1, 2) == Punto(1, 2))
+verificar(&quot;Distintas coordenadas: distintos&quot;, lambda: not (Punto(1, 2) == Punto(2, 1)))
+verificar(&quot;Comparar con otro tipo da False&quot;, lambda: (Punto(1, 2) == 5) is False)" data-pistas="[&quot;La firma es &lt;code&gt;def __eq__(self, otro):&lt;/code&gt; y devuelve &lt;code&gt;True&lt;/code&gt; o &lt;code&gt;False&lt;/code&gt;.&quot;, &quot;Comparás &lt;code&gt;self.x == otro.x and self.y == otro.y&lt;/code&gt;. Primero fijate con &lt;code&gt;isinstance(otro, Punto)&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Punto</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">x</span><span class="t-p">,</span> <span class="t-n">y</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">x</span> <span class="t-o">=</span> <span class="t-n">x</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">y</span> <span class="t-o">=</span> <span class="t-n">y</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__eq__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-p">):</span>
+        <span class="t-k">if</span> <span class="t-ow">not</span> <span class="t-nb">isinstance</span><span class="t-p">(</span><span class="t-n">otro</span><span class="t-p">,</span> <span class="t-n">Punto</span><span class="t-p">):</span>
+            <span class="t-k">return</span> <span class="t-kc">False</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">x</span> <span class="t-o">==</span> <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">x</span> <span class="t-ow">and</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">y</span> <span class="t-o">==</span> <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">y</span></code></pre><div class="explica">Sin <code>__eq__</code>, <code>==</code> solo es <code>True</code> si es <em>el mismo objeto</em>.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="5"><h3>Ejercicio 27 · Sumar vectores con __add__ <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 5</span></h3><div class="consigna"><p>Agregá <code>__add__</code> a <code>Vector</code> para que <code>a + b</code> devuelva un <strong>nuevo</strong> Vector con las coordenadas sumadas.</p></div><div class="practica-ej" data-id="ej27" data-inicial="class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+a, b = Vector(1, 2), Vector(10, 20)
+c = a + b
+verificar(&quot;La suma es un Vector&quot;, lambda: isinstance(c, Vector))
+verificar(&quot;Coordenadas sumadas (11, 22)&quot;, lambda: (c.x, c.y) == (11, 22))
+verificar(&quot;Los originales no cambian&quot;, lambda: (a.x, a.y) == (1, 2) and (b.x, b.y) == (10, 20))" data-pistas="[&quot;&lt;code&gt;def __add__(self, otro):&lt;/code&gt;&quot;, &quot;Devolvé &lt;code&gt;Vector(self.x + otro.x, self.y + otro.y)&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Vector</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">x</span><span class="t-p">,</span> <span class="t-n">y</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">x</span> <span class="t-o">=</span> <span class="t-n">x</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">y</span> <span class="t-o">=</span> <span class="t-n">y</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__add__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-n">Vector</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">x</span> <span class="t-o">+</span> <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">x</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">y</span> <span class="t-o">+</span> <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">y</span><span class="t-p">)</span></code></pre><div class="explica">Python traduce <code>a + b</code> en <code>a.__add__(b)</code>. Así tus objetos pueden usar operadores.</div></div></details></article><article class="ejercicio" data-nivel="2" data-tema="5"><h3>Ejercicio 28 · Método estático <span class="etiqueta nivel2">Nivel 2</span> <span class="etiqueta">Tema 5</span></h3><div class="consigna"><p>Agregá a <code>Temperatura</code> el método <strong>estático</strong> <code>celsius_a_fahrenheit(c)</code> que devuelva <code>c * 9 / 5 + 32</code>. Debe poder llamarse sin crear ningún objeto: <code>Temperatura.celsius_a_fahrenheit(100)</code>.</p></div><div class="practica-ej" data-id="ej28" data-inicial="class Temperatura:
+    pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;100 °C = 212 °F&quot;, lambda: Temperatura.celsius_a_fahrenheit(100) == 212)
+verificar(&quot;0 °C = 32 °F&quot;, lambda: Temperatura.celsius_a_fahrenheit(0) == 32)
+verificar(&quot;También se puede llamar desde un objeto&quot;, lambda: Temperatura().celsius_a_fahrenheit(10) == 50)" data-pistas="[&quot;Poné el decorador &lt;code&gt;@staticmethod&lt;/code&gt; encima del método.&quot;, &quot;Un método estático &lt;strong&gt;no&lt;/strong&gt; lleva &lt;code&gt;self&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Temperatura</span><span class="t-p">:</span>
+    <span class="t-nd">@staticmethod</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">celsius_a_fahrenheit</span><span class="t-p">(</span><span class="t-n">c</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-n">c</span> <span class="t-o">*</span> <span class="t-mi">9</span> <span class="t-o">/</span> <span class="t-mi">5</span> <span class="t-o">+</span> <span class="t-mi">32</span></code></pre><div class="explica">Un método estático es una función que vive dentro de la clase porque pertenece al tema, pero no necesita los datos de ningún objeto.</div></div></details></article><article class="ejercicio" data-nivel="3" data-tema="1"><h3>Ejercicio 29 · Copiar un objeto (no un alias) <span class="etiqueta nivel3">Nivel 3</span> <span class="etiqueta">Tema 1</span></h3><div class="consigna"><p>Escribí la función <code>duplicar(p)</code> que devuelva un <strong>objeto nuevo</strong> de <code>Personaje</code> con los mismos datos que <code>p</code>. Modificar la copia no debe afectar al original.</p></div><div class="practica-ej" data-id="ej29" data-inicial="class Personaje:
+    def __init__(self, nombre, vida):
+        self.nombre = nombre
+        self.vida = vida
+
+def duplicar(p):
+    return p      # ¡esto es solo otro nombre para el MISMO objeto!
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+a = Personaje(&quot;Zoe&quot;, 80)
+b = duplicar(a)
+verificar(&quot;La copia tiene los mismos datos&quot;, lambda: b.nombre == &quot;Zoe&quot; and b.vida == 80)
+verificar(&quot;La copia es otro objeto&quot;, lambda: b is not a)
+b.vida = 10
+verificar(&quot;Cambiar la copia no cambia el original&quot;, lambda: a.vida == 80)
+verificar(&quot;La copia es un Personaje&quot;, lambda: isinstance(b, Personaje))" data-pistas="[&quot;&lt;code&gt;return p&lt;/code&gt; devuelve el mismo objeto. Necesitás crear uno nuevo.&quot;, &quot;Creá otro con &lt;code&gt;Personaje(...)&lt;/code&gt; pasándole los datos de &lt;code&gt;p&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+
+<span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">duplicar</span><span class="t-p">(</span><span class="t-n">p</span><span class="t-p">):</span>
+    <span class="t-k">return</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-n">p</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">p</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">)</span></code></pre><div class="explica">Asignar (<code>b = a</code>) copia la <em>referencia</em>. Para tener otro objeto hay que construirlo llamando a la clase.</div></div></details></article><article class="ejercicio" data-nivel="3" data-tema="1"><h3>Ejercicio 30 · Mini biblioteca <span class="etiqueta nivel3">Nivel 3</span> <span class="etiqueta">Tema 1</span></h3><div class="consigna"><p>Completá <code>Biblioteca</code>: <code>agregar(titulo)</code> suma un libro; <code>prestar(titulo)</code> devuelve <code>True</code> si el libro estaba disponible (y lo marca como prestado) o <code>False</code> si no existe o ya está prestado; <code>disponibles()</code> devuelve la lista de títulos que no están prestados.</p></div><div class="practica-ej" data-id="ej30" data-inicial="class Libro:
+    def __init__(self, titulo):
+        self.titulo = titulo
+        self.prestado = False
+
+class Biblioteca:
+    def __init__(self):
+        self.libros = []
+
+    def agregar(self, titulo):
+        pass
+
+    def prestar(self, titulo):
+        pass
+
+    def disponibles(self):
+        pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+b = Biblioteca()
+b.agregar(&quot;Ficciones&quot;); b.agregar(&quot;Rayuela&quot;)
+verificar(&quot;Hay 2 libros disponibles&quot;, lambda: sorted(b.disponibles()) == [&quot;Ficciones&quot;, &quot;Rayuela&quot;])
+verificar(&quot;Prestar uno existente devuelve True&quot;, lambda: b.prestar(&quot;Ficciones&quot;) is True)
+verificar(&quot;Ya no está disponible&quot;, lambda: b.disponibles() == [&quot;Rayuela&quot;])
+verificar(&quot;Prestarlo otra vez devuelve False&quot;, lambda: b.prestar(&quot;Ficciones&quot;) is False)
+verificar(&quot;Prestar uno que no existe devuelve False&quot;, lambda: b.prestar(&quot;Inventado&quot;) is False)" data-pistas="[&quot;En &lt;code&gt;agregar&lt;/code&gt;, creá un &lt;code&gt;Libro(titulo)&lt;/code&gt; y guardalo con &lt;code&gt;self.libros.append(...)&lt;/code&gt;.&quot;, &quot;En &lt;code&gt;prestar&lt;/code&gt;, recorré &lt;code&gt;self.libros&lt;/code&gt;: si el título coincide y no está prestado, marcalo y devolvé &lt;code&gt;True&lt;/code&gt;.&quot;, &quot;Si el bucle termina sin encontrarlo, devolvé &lt;code&gt;False&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/3)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Libro</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">titulo</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">titulo</span> <span class="t-o">=</span> <span class="t-n">titulo</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">prestado</span> <span class="t-o">=</span> <span class="t-kc">False</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Biblioteca</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">libros</span> <span class="t-o">=</span> <span class="t-p">[]</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">agregar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">titulo</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">libros</span><span class="t-o">.</span><span class="t-n">append</span><span class="t-p">(</span><span class="t-n">Libro</span><span class="t-p">(</span><span class="t-n">titulo</span><span class="t-p">))</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">prestar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">titulo</span><span class="t-p">):</span>
+        <span class="t-k">for</span> <span class="t-n">libro</span> <span class="t-ow">in</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">libros</span><span class="t-p">:</span>
+            <span class="t-k">if</span> <span class="t-n">libro</span><span class="t-o">.</span><span class="t-n">titulo</span> <span class="t-o">==</span> <span class="t-n">titulo</span> <span class="t-ow">and</span> <span class="t-ow">not</span> <span class="t-n">libro</span><span class="t-o">.</span><span class="t-n">prestado</span><span class="t-p">:</span>
+                <span class="t-n">libro</span><span class="t-o">.</span><span class="t-n">prestado</span> <span class="t-o">=</span> <span class="t-kc">True</span>
+                <span class="t-k">return</span> <span class="t-kc">True</span>
+        <span class="t-k">return</span> <span class="t-kc">False</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">disponibles</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-p">[</span><span class="t-n">libro</span><span class="t-o">.</span><span class="t-n">titulo</span> <span class="t-k">for</span> <span class="t-n">libro</span> <span class="t-ow">in</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">libros</span> <span class="t-k">if</span> <span class="t-ow">not</span> <span class="t-n">libro</span><span class="t-o">.</span><span class="t-n">prestado</span><span class="t-p">]</span></code></pre><div class="explica">Una clase puede guardar objetos de otra clase en una lista (esto se llama <em>composición</em>). Cada método trabaja sobre esa lista.</div></div></details></article><article class="ejercicio" data-nivel="3" data-tema="2"><h3>Ejercicio 31 · Contraseña segura <span class="etiqueta nivel3">Nivel 3</span> <span class="etiqueta">Tema 2</span></h3><div class="consigna"><p>Completá <code>Cuenta</code>: <code>cambiar_clave(nueva)</code> acepta la clave solo si <strong>tiene al menos 8 caracteres y contiene algún dígito</strong>; devuelve <code>True</code> o <code>False</code>. Usá el método auxiliar <em>privado</em> <code>_es_segura</code> para la regla. <code>verificar_clave(texto)</code> devuelve si coincide con la clave actual.</p></div><div class="practica-ej" data-id="ej31" data-inicial="class Cuenta:
+    def __init__(self, clave):
+        self._clave = clave
+
+    def _es_segura(self, clave):
+        pass
+
+    def cambiar_clave(self, nueva):
+        pass
+
+    def verificar_clave(self, texto):
+        return texto == self._clave
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+c = Cuenta(&quot;inicial1&quot;)
+verificar(&quot;Clave corta rechazada&quot;, lambda: c.cambiar_clave(&quot;abc1&quot;) is False)
+verificar(&quot;Clave sin dígitos rechazada&quot;, lambda: c.cambiar_clave(&quot;sinnumeros&quot;) is False)
+verificar(&quot;La clave no cambió&quot;, lambda: c.verificar_clave(&quot;inicial1&quot;))
+verificar(&quot;Clave segura aceptada&quot;, lambda: c.cambiar_clave(&quot;nueva1234&quot;) is True)
+verificar(&quot;La clave nueva queda guardada&quot;, lambda: c.verificar_clave(&quot;nueva1234&quot;) and not c.verificar_clave(&quot;inicial1&quot;))
+verificar(&quot;_es_segura devuelve un booleano&quot;, lambda: c._es_segura(&quot;abcdefg1&quot;) is True and c._es_segura(&quot;abcdefgh&quot;) is False)" data-pistas="[&quot;&lt;code&gt;_es_segura&lt;/code&gt; debe devolver &lt;code&gt;len(clave) &amp;gt;= 8 and any(ch.isdigit() for ch in clave)&lt;/code&gt;.&quot;, &quot;En &lt;code&gt;cambiar_clave&lt;/code&gt;: si &lt;code&gt;self._es_segura(nueva)&lt;/code&gt;, guardala y devolvé &lt;code&gt;True&lt;/code&gt;; si no, &lt;code&gt;False&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Cuenta</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">clave</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_clave</span> <span class="t-o">=</span> <span class="t-n">clave</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">_es_segura</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">clave</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-n">clave</span><span class="t-p">)</span> <span class="t-o">&gt;=</span> <span class="t-mi">8</span> <span class="t-ow">and</span> <span class="t-nb">any</span><span class="t-p">(</span><span class="t-n">ch</span><span class="t-o">.</span><span class="t-n">isdigit</span><span class="t-p">()</span> <span class="t-k">for</span> <span class="t-n">ch</span> <span class="t-ow">in</span> <span class="t-n">clave</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">cambiar_clave</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nueva</span><span class="t-p">):</span>
+        <span class="t-k">if</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_es_segura</span><span class="t-p">(</span><span class="t-n">nueva</span><span class="t-p">):</span>
+            <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_clave</span> <span class="t-o">=</span> <span class="t-n">nueva</span>
+            <span class="t-k">return</span> <span class="t-kc">True</span>
+        <span class="t-k">return</span> <span class="t-kc">False</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">verificar_clave</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">texto</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-n">texto</span> <span class="t-o">==</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_clave</span></code></pre><div class="explica">El guion bajo de <code>_es_segura</code> indica que es una ayuda interna. Desde afuera solo se usa <code>cambiar_clave</code>.</div></div></details></article><article class="ejercicio" data-nivel="3" data-tema="2"><h3>Ejercicio 32 · Pila encapsulada <span class="etiqueta nivel3">Nivel 3</span> <span class="etiqueta">Tema 2</span></h3><div class="consigna"><p>Armá la clase <code>Pila</code> que esconde su lista interna <code>_items</code>. Métodos: <code>apilar(x)</code> agrega al final; <code>desapilar()</code> quita y devuelve el último (o <code>None</code> si está vacía); propiedad <code>tope</code> devuelve el último sin quitarlo (o <code>None</code>); propiedad <code>vacia</code> devuelve <code>True</code>/<code>False</code>.</p></div><div class="practica-ej" data-id="ej32" data-inicial="class Pila:
+    def __init__(self):
+        self._items = []
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+p = Pila()
+verificar(&quot;Una pila nueva está vacía&quot;, lambda: p.vacia is True)
+verificar(&quot;tope de pila vacía es None&quot;, lambda: p.tope is None)
+p.apilar(1); p.apilar(2); p.apilar(3)
+verificar(&quot;tope es el último apilado&quot;, lambda: p.tope == 3)
+verificar(&quot;desapilar devuelve el último&quot;, lambda: p.desapilar() == 3)
+verificar(&quot;después el tope es 2&quot;, lambda: p.tope == 2 and p.vacia is False)
+p.desapilar(); p.desapilar()
+verificar(&quot;desapilar en pila vacía devuelve None&quot;, lambda: p.desapilar() is None)" data-pistas="[&quot;&lt;code&gt;tope&lt;/code&gt; y &lt;code&gt;vacia&lt;/code&gt; son propiedades: llevan &lt;code&gt;@property&lt;/code&gt; y se usan sin paréntesis.&quot;, &quot;&lt;code&gt;list.pop()&lt;/code&gt; quita y devuelve el último elemento; pero falla en una lista vacía, así que preguntá antes.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Pila</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_items</span> <span class="t-o">=</span> <span class="t-p">[]</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">apilar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">x</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_items</span><span class="t-o">.</span><span class="t-n">append</span><span class="t-p">(</span><span class="t-n">x</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">desapilar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">if</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_items</span><span class="t-p">:</span>
+            <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_items</span><span class="t-o">.</span><span class="t-n">pop</span><span class="t-p">()</span>
+        <span class="t-k">return</span> <span class="t-kc">None</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">tope</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_items</span><span class="t-p">[</span><span class="t-o">-</span><span class="t-mi">1</span><span class="t-p">]</span> <span class="t-k">if</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_items</span> <span class="t-k">else</span> <span class="t-kc">None</span>
+
+    <span class="t-nd">@property</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">vacia</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_items</span><span class="t-p">)</span> <span class="t-o">==</span> <span class="t-mi">0</span></code></pre><div class="explica">Quien usa la pila no necesita saber que adentro hay una lista: podría cambiarse sin romper nada. Eso es encapsulamiento.</div></div></details></article><article class="ejercicio" data-nivel="3" data-tema="3"><h3>Ejercicio 33 · Sueldos de empleados <span class="etiqueta nivel3">Nivel 3</span> <span class="etiqueta">Tema 3</span></h3><div class="consigna"><p>Un <code>Empleado</code> cobra su <code>sueldo</code>. Un <code>Gerente</code> (subclase) cobra su sueldo <strong>más un bono</strong> (atributo propio). Sobrescribí <code>sueldo_mensual()</code> en Gerente y escribí <code>total_sueldos(lista)</code> que sume lo que cobra cada uno.</p></div><div class="practica-ej" data-id="ej33" data-inicial="class Empleado:
+    def __init__(self, nombre, sueldo):
+        self.nombre = nombre
+        self.sueldo = sueldo
+
+    def sueldo_mensual(self):
+        return self.sueldo
+
+def total_sueldos(lista):
+    pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+g = Gerente(&quot;Rita&quot;, 1000, 300)
+verificar(&quot;Gerente hereda de Empleado&quot;, lambda: issubclass(Gerente, Empleado))
+verificar(&quot;Gerente cobra sueldo + bono&quot;, lambda: g.sueldo_mensual() == 1300)
+verificar(&quot;Empleado cobra su sueldo&quot;, lambda: Empleado(&quot;Tomi&quot;, 800).sueldo_mensual() == 800)
+verificar(&quot;Total de una plantilla mixta&quot;, lambda: total_sueldos([g, Empleado(&quot;Tomi&quot;, 800), Empleado(&quot;Uma&quot;, 900)]) == 3000)" data-pistas="[&quot;Gerente: &lt;code&gt;__init__(self, nombre, sueldo, bono)&lt;/code&gt; llama a &lt;code&gt;super().__init__(nombre, sueldo)&lt;/code&gt; y guarda &lt;code&gt;self.bono&lt;/code&gt;.&quot;, &quot;&lt;code&gt;sueldo_mensual&lt;/code&gt; del Gerente: &lt;code&gt;return super().sueldo_mensual() + self.bono&lt;/code&gt;.&quot;, &quot;&lt;code&gt;total_sueldos&lt;/code&gt; suma &lt;code&gt;e.sueldo_mensual()&lt;/code&gt; de cada elemento (sin usar &lt;code&gt;isinstance&lt;/code&gt;).&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/3)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Empleado</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">sueldo</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">sueldo</span> <span class="t-o">=</span> <span class="t-n">sueldo</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">sueldo_mensual</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">sueldo</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Gerente</span><span class="t-p">(</span><span class="t-n">Empleado</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">sueldo</span><span class="t-p">,</span> <span class="t-n">bono</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">sueldo</span><span class="t-p">)</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">bono</span> <span class="t-o">=</span> <span class="t-n">bono</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">sueldo_mensual</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-n">sueldo_mensual</span><span class="t-p">()</span> <span class="t-o">+</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">bono</span>
+
+<span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">total_sueldos</span><span class="t-p">(</span><span class="t-n">lista</span><span class="t-p">):</span>
+    <span class="t-n">total</span> <span class="t-o">=</span> <span class="t-mi">0</span>
+    <span class="t-k">for</span> <span class="t-n">e</span> <span class="t-ow">in</span> <span class="t-n">lista</span><span class="t-p">:</span>
+        <span class="t-n">total</span> <span class="t-o">+=</span> <span class="t-n">e</span><span class="t-o">.</span><span class="t-n">sueldo_mensual</span><span class="t-p">()</span>
+    <span class="t-k">return</span> <span class="t-n">total</span></code></pre><div class="explica"><code>total_sueldos</code> funciona con cualquier tipo de empleado, presente o futuro: no necesita conocer las subclases.</div></div></details></article><article class="ejercicio" data-nivel="3" data-tema="4"><h3>Ejercicio 34 · Medios de pago <span class="etiqueta nivel3">Nivel 3</span> <span class="etiqueta">Tema 4</span></h3><div class="consigna"><p>Definí la clase abstracta <code>MedioDePago</code> con <code>pagar(monto)</code> abstracto, que devuelve cuánto se cobra en total. <code>Efectivo</code> cobra el monto exacto; <code>Tarjeta</code> cobra un 10 % de recargo. Luego escribí <code>cobrar_todo(medios, monto)</code> que devuelva lo que se cobraría con cada medio, en una lista.</p></div><div class="practica-ej" data-id="ej34" data-inicial="from abc import ABC, abstractmethod
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;MedioDePago es abstracta&quot;, lambda: lanza(TypeError, lambda: MedioDePago()))
+verificar(&quot;Efectivo cobra 200&quot;, lambda: Efectivo().pagar(200) == 200)
+verificar(&quot;Tarjeta cobra 220 por 200&quot;, lambda: round(Tarjeta().pagar(200), 2) == 220)
+verificar(&quot;cobrar_todo&quot;, lambda: [round(x, 2) for x in cobrar_todo([Efectivo(), Tarjeta()], 100)] == [100, 110])" data-pistas="[&quot;&lt;code&gt;MedioDePago(ABC)&lt;/code&gt; con un método marcado &lt;code&gt;@abstractmethod&lt;/code&gt;.&quot;, &quot;Tarjeta: &lt;code&gt;return monto * 1.10&lt;/code&gt;.&quot;, &quot;&lt;code&gt;cobrar_todo&lt;/code&gt; devuelve &lt;code&gt;[m.pagar(monto) for m in medios]&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/3)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-kn">from</span><span class="t-w"> </span><span class="t-nn">abc</span><span class="t-w"> </span><span class="t-kn">import</span> <span class="t-n">ABC</span><span class="t-p">,</span> <span class="t-n">abstractmethod</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">MedioDePago</span><span class="t-p">(</span><span class="t-n">ABC</span><span class="t-p">):</span>
+    <span class="t-nd">@abstractmethod</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">pagar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">monto</span><span class="t-p">):</span>
+        <span class="t-k">pass</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Efectivo</span><span class="t-p">(</span><span class="t-n">MedioDePago</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">pagar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">monto</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-n">monto</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Tarjeta</span><span class="t-p">(</span><span class="t-n">MedioDePago</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">pagar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">monto</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-n">monto</span> <span class="t-o">*</span> <span class="t-mf">1.10</span>
+
+<span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">cobrar_todo</span><span class="t-p">(</span><span class="t-n">medios</span><span class="t-p">,</span> <span class="t-n">monto</span><span class="t-p">):</span>
+    <span class="t-k">return</span> <span class="t-p">[</span><span class="t-n">m</span><span class="t-o">.</span><span class="t-n">pagar</span><span class="t-p">(</span><span class="t-n">monto</span><span class="t-p">)</span> <span class="t-k">for</span> <span class="t-n">m</span> <span class="t-ow">in</span> <span class="t-n">medios</span><span class="t-p">]</span></code></pre><div class="explica">Si mañana se agrega <code>Transferencia</code>, <code>cobrar_todo</code> funciona sin cambios: depende de la abstracción, no de las clases concretas.</div></div></details></article><article class="ejercicio" data-nivel="3" data-tema="4"><h3>Ejercicio 35 · Habilidades para personajes <span class="etiqueta nivel3">Nivel 3</span> <span class="etiqueta">Tema 4</span></h3><div class="consigna"><p>Definí la clase abstracta <code>Habilidad</code> con <code>aplicar(objetivo)</code> abstracto. <code>Curacion(cantidad)</code> suma esa cantidad a <code>objetivo.vida</code>; <code>Veneno(cantidad)</code> la resta (sin bajar de 0). Luego <code>aplicar_todas(habilidades, objetivo)</code> las aplica en orden.</p></div><div class="practica-ej" data-id="ej35" data-inicial="from abc import ABC, abstractmethod
+
+class Personaje:
+    def __init__(self, vida):
+        self.vida = vida
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+verificar(&quot;Habilidad es abstracta&quot;, lambda: lanza(TypeError, lambda: Habilidad()))
+p = Personaje(50)
+Curacion(30).aplicar(p)
+verificar(&quot;Curación suma 30&quot;, lambda: p.vida == 80)
+Veneno(20).aplicar(p)
+verificar(&quot;Veneno resta 20&quot;, lambda: p.vida == 60)
+q = Personaje(10)
+Veneno(50).aplicar(q)
+verificar(&quot;La vida no baja de 0&quot;, lambda: q.vida == 0)
+r = Personaje(40)
+aplicar_todas([Curacion(10), Veneno(30), Curacion(5)], r)
+verificar(&quot;aplicar_todas en orden: 40+10-30+5 = 25&quot;, lambda: r.vida == 25)" data-pistas="[&quot;Cada habilidad guarda su &lt;code&gt;cantidad&lt;/code&gt; en &lt;code&gt;__init__&lt;/code&gt; y define &lt;code&gt;aplicar(self, objetivo)&lt;/code&gt;.&quot;, &quot;Veneno: &lt;code&gt;objetivo.vida = max(0, objetivo.vida - self.cantidad)&lt;/code&gt;.&quot;, &quot;&lt;code&gt;aplicar_todas&lt;/code&gt; recorre la lista y llama &lt;code&gt;h.aplicar(objetivo)&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/3)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-kn">from</span><span class="t-w"> </span><span class="t-nn">abc</span><span class="t-w"> </span><span class="t-kn">import</span> <span class="t-n">ABC</span><span class="t-p">,</span> <span class="t-n">abstractmethod</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Habilidad</span><span class="t-p">(</span><span class="t-n">ABC</span><span class="t-p">):</span>
+    <span class="t-nd">@abstractmethod</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">aplicar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">objetivo</span><span class="t-p">):</span>
+        <span class="t-k">pass</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Curacion</span><span class="t-p">(</span><span class="t-n">Habilidad</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">cantidad</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">cantidad</span> <span class="t-o">=</span> <span class="t-n">cantidad</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">aplicar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">objetivo</span><span class="t-p">):</span>
+        <span class="t-n">objetivo</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">+=</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">cantidad</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Veneno</span><span class="t-p">(</span><span class="t-n">Habilidad</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">cantidad</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">cantidad</span> <span class="t-o">=</span> <span class="t-n">cantidad</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">aplicar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">objetivo</span><span class="t-p">):</span>
+        <span class="t-n">objetivo</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-nb">max</span><span class="t-p">(</span><span class="t-mi">0</span><span class="t-p">,</span> <span class="t-n">objetivo</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">-</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">cantidad</span><span class="t-p">)</span>
+
+<span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">aplicar_todas</span><span class="t-p">(</span><span class="t-n">habilidades</span><span class="t-p">,</span> <span class="t-n">objetivo</span><span class="t-p">):</span>
+    <span class="t-k">for</span> <span class="t-n">h</span> <span class="t-ow">in</span> <span class="t-n">habilidades</span><span class="t-p">:</span>
+        <span class="t-n">h</span><span class="t-o">.</span><span class="t-n">aplicar</span><span class="t-p">(</span><span class="t-n">objetivo</span><span class="t-p">)</span></code></pre><div class="explica">Abstracción + polimorfismo + composición juntos: una lista de habilidades distintas se trata de la misma forma.</div></div></details></article><article class="ejercicio" data-nivel="3" data-tema="5"><h3>Ejercicio 36 · Crear un objeto desde un texto <span class="etiqueta nivel3">Nivel 3</span> <span class="etiqueta">Tema 5</span></h3><div class="consigna"><p>Agregá a <code>Personaje</code> un <strong>método de clase</strong> <code>desde_texto(texto)</code> que reciba un texto como <code>"Ana,80"</code> (nombre y vida separados por coma) y devuelva un <code>Personaje</code> con esos datos (la vida como número entero).</p></div><div class="practica-ej" data-id="ej36" data-inicial="class Personaje:
+    def __init__(self, nombre, vida):
+        self.nombre = nombre
+        self.vida = vida
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+p = Personaje.desde_texto(&quot;Ana,80&quot;)
+verificar(&quot;Devuelve un Personaje&quot;, lambda: isinstance(p, Personaje))
+verificar(&quot;Nombre Ana&quot;, lambda: p.nombre == &quot;Ana&quot;)
+verificar(&quot;Vida 80 (número entero)&quot;, lambda: p.vida == 80 and isinstance(p.vida, int))
+verificar(&quot;Otro texto&quot;, lambda: (Personaje.desde_texto(&quot;Zeta,5&quot;).nombre, Personaje.desde_texto(&quot;Zeta,5&quot;).vida) == (&quot;Zeta&quot;, 5))" data-pistas="[&quot;Usá el decorador &lt;code&gt;@classmethod&lt;/code&gt; y como primer parámetro &lt;code&gt;cls&lt;/code&gt;.&quot;, &quot;Separá con &lt;code&gt;texto.split(\&quot;,\&quot;)&lt;/code&gt; y convertí la vida con &lt;code&gt;int(...)&lt;/code&gt;.&quot;, &quot;Terminá con &lt;code&gt;return cls(nombre, vida)&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/3)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+
+    <span class="t-nd">@classmethod</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">desde_texto</span><span class="t-p">(</span><span class="t-bp">cls</span><span class="t-p">,</span> <span class="t-n">texto</span><span class="t-p">):</span>
+        <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">texto</span><span class="t-o">.</span><span class="t-n">split</span><span class="t-p">(</span><span class="t-s2">","</span><span class="t-p">)</span>
+        <span class="t-k">return</span> <span class="t-bp">cls</span><span class="t-p">(</span><span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-nb">int</span><span class="t-p">(</span><span class="t-n">vida</span><span class="t-p">))</span></code></pre><div class="explica">Un método de clase recibe la <em>clase</em> (<code>cls</code>) y sirve como «constructor alternativo».</div></div></details></article><article class="ejercicio" data-nivel="3" data-tema="5"><h3>Ejercicio 37 · Ordenar alumnos con __lt__ <span class="etiqueta nivel3">Nivel 3</span> <span class="etiqueta">Tema 5</span></h3><div class="consigna"><p>Agregá a <code>Alumno</code> el método <code>__lt__</code> para que <code>sorted(lista)</code> los ordene de <strong>menor a mayor nota</strong>. Después escribí <code>ranking(alumnos)</code> que devuelva los <em>nombres</em> ordenados de mayor a menor nota.</p></div><div class="practica-ej" data-id="ej37" data-inicial="class Alumno:
+    def __init__(self, nombre, nota):
+        self.nombre = nombre
+        self.nota = nota
+
+def ranking(alumnos):
+    pass
+" data-pruebas="def lanza(exc, f):
+    try:
+        f()
+    except exc:
+        return True
+    except Exception:
+        return False
+    return False
+
+a, b, c = Alumno(&quot;Ana&quot;, 8), Alumno(&quot;Beto&quot;, 5), Alumno(&quot;Cris&quot;, 9)
+verificar(&quot;a &lt; b según la nota&quot;, lambda: (b &lt; a) is True and (a &lt; b) is False)
+verificar(&quot;sorted ordena de menor a mayor&quot;, lambda: [x.nombre for x in sorted([a, b, c])] == [&quot;Beto&quot;, &quot;Ana&quot;, &quot;Cris&quot;])
+verificar(&quot;ranking de mayor a menor&quot;, lambda: ranking([a, b, c]) == [&quot;Cris&quot;, &quot;Ana&quot;, &quot;Beto&quot;])" data-pistas="[&quot;&lt;code&gt;def __lt__(self, otro): return self.nota &amp;lt; otro.nota&lt;/code&gt;.&quot;, &quot;&lt;code&gt;sorted(alumnos, reverse=True)&lt;/code&gt; los ordena de mayor a menor usando &lt;code&gt;__lt__&lt;/code&gt;.&quot;]"><div class="ej-barra"><span class="ej-titulo">Tu código</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-check">✔ Comprobar</button><button type="button" class="b-hint secundario">💡 Pista (1/2)</button><button type="button" class="b-reset secundario">↺ Empezar de nuevo</button></span></div><textarea class="editor" spellcheck="false" aria-label="Escribí tu código acá" autocapitalize="off"></textarea><div class="ej-pistas" hidden></div><div class="ej-salida" hidden aria-live="polite"></div><div class="ej-pruebas" hidden aria-live="polite"></div></div><details class="solucion-det"><summary>Mostrar solución</summary><div class="solucion"><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Alumno</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">nota</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nota</span> <span class="t-o">=</span> <span class="t-n">nota</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__lt__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nota</span> <span class="t-o">&lt;</span> <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">nota</span>
+
+<span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">ranking</span><span class="t-p">(</span><span class="t-n">alumnos</span><span class="t-p">):</span>
+    <span class="t-k">return</span> <span class="t-p">[</span><span class="t-n">a</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-k">for</span> <span class="t-n">a</span> <span class="t-ow">in</span> <span class="t-nb">sorted</span><span class="t-p">(</span><span class="t-n">alumnos</span><span class="t-p">,</span> <span class="t-n">reverse</span><span class="t-o">=</span><span class="t-kc">True</span><span class="t-p">)]</span></code></pre><div class="explica"><code>sorted</code> compara con <code>&lt;</code>; si definís <code>__lt__</code>, tus objetos se pueden ordenar como números.</div></div></details></article>
+
+<p class="anterior-siguiente" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem"><a href="practica-dinamica.html">← Práctica dinámica</a></p>
+</main>
+</div>
+<footer class="pie">Material de estudio · los ejemplos de la teoría se ejecutan de verdad al generar el sitio y también podés correrlos y modificarlos en cada página.</footer>
+<script src="assets/editor.js"></script><script>
+(function(){
+  var nivel=0, tema=0;
+  function aplicar(){
+    var n=0;
+    document.querySelectorAll('.ejercicio').forEach(function(e){
+      var ok=(!nivel||e.dataset.nivel==nivel)&&(!tema||e.dataset.tema==tema);
+      e.hidden=!ok; if(ok)n++;
+    });
+    document.getElementById('contador').textContent=n+' ejercicio'+(n===1?'':'s')+' visible'+(n===1?'':'s');
+  }
+  function marcar(attr,valor){
+    document.querySelectorAll('['+attr+']').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute(attr)==valor?'true':'false'); });
+  }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('button'); if(!b)return;
+    if(b.hasAttribute('data-filtro-nivel')){nivel=+b.getAttribute('data-filtro-nivel');marcar('data-filtro-nivel',nivel);aplicar();}
+    if(b.hasAttribute('data-filtro-tema')){tema=+b.getAttribute('data-filtro-tema');marcar('data-filtro-tema',tema);aplicar();}
+  });
+  aplicar();
+})();
+</script>
+</body>
+</html>

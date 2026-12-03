@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 · Abstracción, composición y métodos especiales · POO en Python</title>
+<meta name="description" content="Curso de Programación Orientada a Objetos en Python para secundaria: teoría con ejemplos que se ejecutan en la página, actividades y prácticas.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="cabecera-interior">
+<a class="marca" href="index.html">POO en Python</a>
+<nav class="principal" aria-label="Principal"><a href="index.html">Inicio</a><a href="clases.html">1 · Clases</a><a href="encapsulamiento.html">2 · Encapsulamiento</a><a href="herencia.html">3 · Herencia</a><a href="abstraccion.html" aria-current="page">4 · Abstracción</a><a href="proyecto.html">5 · Proyecto</a><a href="practica-dinamica.html">Práctica dinámica</a><a href="practica-estatica.html">Práctica estática</a></nav>
+</div></header>
+<div class="contenedor">
+<aside class="indice" aria-label="Índice de la página"><h2>En esta página</h2><ol><li><a href="#abstraccion">Abstracción: mostrar lo esencial</a></li><li><a href="#composicion">Composición: objetos que tienen objetos</a></li><li><a href="#especiales">Métodos especiales: que tus clases se usen como las de Python</a></li><li><a href="#metodos-clase">Métodos de clase y estáticos</a></li><li><a href="#pilares">Los cuatro pilares de la POO</a></li></ol></aside>
+<main id="contenido">
+<h1>4 · Abstracción, composición y métodos especiales</h1><p class="bajada">Completá tu caja de herramientas: clases que son solo un «contrato», objetos formados por otros objetos, y métodos especiales que hacen que tus clases se usen como las de Python.</p>
+<p>Ya conocés dos pilares (encapsulamiento y herencia) y medio (polimorfismo). Acá cerramos el cuarto pilar, la <strong>abstracción</strong>, y sumamos dos herramientas muy usadas: la <strong>composición</strong> y los <strong>métodos especiales</strong>.</p>
+<section aria-labelledby="h-abstraccion"><h2 id="abstraccion"><span id="h-abstraccion">Abstracción: mostrar lo esencial</span></h2><div class="analogia"><span class="etq-analogia">Una analogía</span>Para manejar un auto usás el volante, los pedales y la palanca. No necesitás saber cómo funciona el motor por dentro. El auto <strong>abstrae</strong> la complejidad: te muestra solo lo esencial para usarlo. Una buena clase hace lo mismo: ofrece <em>qué</em> se puede hacer y esconde <em>cómo</em> se hace.</div><div class="definicion"><strong>Abstracción.</strong> Quedarse con las características <strong>esenciales</strong> de algo para el problema que estás resolviendo e ignorar el resto. Por ejemplo, para el juego un <code>Personaje</code> necesita vida y ataque, pero no su color de pelo ni su fecha de cumpleaños.</div><p>A veces queremos una clase que sea solo un <strong>contrato</strong>: que diga «toda habilidad tiene que poder <em>usarse</em>» sin decir cómo. Esas son las <strong>clases abstractas</strong>. En Python se crean con el módulo <code>abc</code> y el decorador <code>@abstractmethod</code>:</p><div class="ej" id="ej-abc_habilidad" data-id="abc_habilidad" data-codigo="from abc import ABC, abstractmethod
+
+class Habilidad(ABC):                      # clase abstracta: un contrato
+    def __init__(self, nombre, costo):
+        self.nombre = nombre
+        self.costo = costo
+
+    @abstractmethod
+    def usar(self, objetivo):              # método abstracto: sin código, obliga a las hijas
+        &quot;&quot;&quot;Cada habilidad define qué hace.&quot;&quot;&quot;
+
+class BolaDeFuego(Habilidad):
+    def __init__(self):
+        super().__init__(&quot;Bola de fuego&quot;, 10)
+
+    def usar(self, objetivo):
+        objetivo.vida = max(0, objetivo.vida - 30)
+        print(f&quot;{self.nombre}: -30 de vida a {objetivo.nombre}&quot;)
+
+class Curacion(Habilidad):
+    def __init__(self):
+        super().__init__(&quot;Curación&quot;, 5)
+
+    def usar(self, objetivo):
+        objetivo.vida += 20
+        print(f&quot;{self.nombre}: +20 de vida a {objetivo.nombre}&quot;)
+
+class Blanco:                              # un objetivo simple para probar
+    def __init__(self, nombre, vida):
+        self.nombre = nombre
+        self.vida = vida
+
+try:
+    h = Habilidad(&quot;genérica&quot;, 1)           # ¿se puede crear un objeto de la clase abstracta?
+except TypeError:
+    print(&quot;No se pueden crear objetos de una clase abstracta&quot;)
+
+muneco = Blanco(&quot;Muñeco&quot;, 100)
+for habilidad in [BolaDeFuego(), Curacion()]:
+    habilidad.usar(muneco)                 # polimorfismo otra vez
+print(&quot;Vida final:&quot;, muneco.vida)" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Una clase abstracta Habilidad</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-kn">from</span><span class="t-w"> </span><span class="t-nn">abc</span><span class="t-w"> </span><span class="t-kn">import</span> <span class="t-n">ABC</span><span class="t-p">,</span> <span class="t-n">abstractmethod</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Habilidad</span><span class="t-p">(</span><span class="t-n">ABC</span><span class="t-p">):</span>                      <span class="t-c1"># clase abstracta: un contrato</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">costo</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">costo</span> <span class="t-o">=</span> <span class="t-n">costo</span>
+
+    <span class="t-nd">@abstractmethod</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">usar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">objetivo</span><span class="t-p">):</span>              <span class="t-c1"># método abstracto: sin código, obliga a las hijas</span>
+<span class="t-w">        </span><span class="t-sd">"""Cada habilidad define qué hace."""</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">BolaDeFuego</span><span class="t-p">(</span><span class="t-n">Habilidad</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-s2">"Bola de fuego"</span><span class="t-p">,</span> <span class="t-mi">10</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">usar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">objetivo</span><span class="t-p">):</span>
+        <span class="t-n">objetivo</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-nb">max</span><span class="t-p">(</span><span class="t-mi">0</span><span class="t-p">,</span> <span class="t-n">objetivo</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">-</span> <span class="t-mi">30</span><span class="t-p">)</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2">: -30 de vida a </span><span class="t-si">{</span><span class="t-n">objetivo</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2">"</span><span class="t-p">)</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Curacion</span><span class="t-p">(</span><span class="t-n">Habilidad</span><span class="t-p">):</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-nb">super</span><span class="t-p">()</span><span class="t-o">.</span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-s2">"Curación"</span><span class="t-p">,</span> <span class="t-mi">5</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">usar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">objetivo</span><span class="t-p">):</span>
+        <span class="t-n">objetivo</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">+=</span> <span class="t-mi">20</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2">: +20 de vida a </span><span class="t-si">{</span><span class="t-n">objetivo</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2">"</span><span class="t-p">)</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Blanco</span><span class="t-p">:</span>                              <span class="t-c1"># un objetivo simple para probar</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+
+<span class="t-k">try</span><span class="t-p">:</span>
+    <span class="t-n">h</span> <span class="t-o">=</span> <span class="t-n">Habilidad</span><span class="t-p">(</span><span class="t-s2">"genérica"</span><span class="t-p">,</span> <span class="t-mi">1</span><span class="t-p">)</span>           <span class="t-c1"># ¿se puede crear un objeto de la clase abstracta?</span>
+<span class="t-k">except</span> <span class="t-ne">TypeError</span><span class="t-p">:</span>
+    <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"No se pueden crear objetos de una clase abstracta"</span><span class="t-p">)</span>
+
+<span class="t-n">muneco</span> <span class="t-o">=</span> <span class="t-n">Blanco</span><span class="t-p">(</span><span class="t-s2">"Muñeco"</span><span class="t-p">,</span> <span class="t-mi">100</span><span class="t-p">)</span>
+<span class="t-k">for</span> <span class="t-n">habilidad</span> <span class="t-ow">in</span> <span class="t-p">[</span><span class="t-n">BolaDeFuego</span><span class="t-p">(),</span> <span class="t-n">Curacion</span><span class="t-p">()]:</span>
+    <span class="t-n">habilidad</span><span class="t-o">.</span><span class="t-n">usar</span><span class="t-p">(</span><span class="t-n">muneco</span><span class="t-p">)</span>                 <span class="t-c1"># polimorfismo otra vez</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Vida final:"</span><span class="t-p">,</span> <span class="t-n">muneco</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><p>La clase abstracta <strong>obliga</strong> a que todas sus hijas implementen <code>usar</code>. Si una se olvida, Python lo detecta apenas intentás crear el objeto:</p><div class="ej" id="ej-abstracta_incompleta" data-id="abstracta_incompleta" data-codigo="class Hechizo(Habilidad):
+    pass                                   # ¡se olvidó de escribir usar()!
+
+h = Hechizo(&quot;Rayo&quot;, 8)" data-previos="[&quot;from abc import ABC, abstractmethod\n\nclass Habilidad(ABC):                      # clase abstracta: un contrato\n    def __init__(self, nombre, costo):\n        self.nombre = nombre\n        self.costo = costo\n\n    @abstractmethod\n    def usar(self, objetivo):              # método abstracto: sin código, obliga a las hijas\n        \&quot;\&quot;\&quot;Cada habilidad define qué hace.\&quot;\&quot;\&quot;\n\nclass BolaDeFuego(Habilidad):\n    def __init__(self):\n        super().__init__(\&quot;Bola de fuego\&quot;, 10)\n\n    def usar(self, objetivo):\n        objetivo.vida = max(0, objetivo.vida - 30)\n        print(f\&quot;{self.nombre}: -30 de vida a {objetivo.nombre}\&quot;)\n\nclass Curacion(Habilidad):\n    def __init__(self):\n        super().__init__(\&quot;Curación\&quot;, 5)\n\n    def usar(self, objetivo):\n        objetivo.vida += 20\n        print(f\&quot;{self.nombre}: +20 de vida a {objetivo.nombre}\&quot;)\n\nclass Blanco:                              # un objetivo simple para probar\n    def __init__(self, nombre, vida):\n        self.nombre = nombre\n        self.vida = vida\n\ntry:\n    h = Habilidad(\&quot;genérica\&quot;, 1)           # ¿se puede crear un objeto de la clase abstracta?\nexcept TypeError:\n    print(\&quot;No se pueden crear objetos de una clase abstracta\&quot;)\n\nmuneco = Blanco(\&quot;Muñeco\&quot;, 100)\nfor habilidad in [BolaDeFuego(), Curacion()]:\n    habilidad.usar(muneco)                 # polimorfismo otra vez\nprint(\&quot;Vida final:\&quot;, muneco.vida)&quot;]"><div class="ej-barra"><span class="ej-titulo">Una hija que no cumple el contrato</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Hechizo</span><span class="t-p">(</span><span class="t-n">Habilidad</span><span class="t-p">):</span>
+    <span class="t-k">pass</span>                                   <span class="t-c1"># ¡se olvidó de escribir usar()!</span>
+
+<span class="t-n">h</span> <span class="t-o">=</span> <span class="t-n">Hechizo</span><span class="t-p">(</span><span class="t-s2">"Rayo"</span><span class="t-p">,</span> <span class="t-mi">8</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="actividad act-ejecuta"><span class="etq-act">▶ Ejecutá</span>Ejecutá el ejemplo anterior y leé el error. Después agregale a <code>Hechizo</code> un método <code>usar</code> que imprima un mensaje y comprobá que ya se puede crear el objeto.<details class="resp"><summary>Ver respuesta</summary><div><p>El error es un <code>TypeError</code>: no se puede crear un objeto de la clase porque quedó un método abstracto sin implementar. Con <code>def usar(self, objetivo): print("¡Rayo!")</code> el error desaparece.</p></div></details></div><div class="nota"><strong>¿Para qué sirven?.</strong> Las clases abstractas sirven para <strong>diseñar</strong>: definen el «idioma común» que tienen que hablar todas las clases de una familia. Por eso aparecen siempre junto con la herencia y el polimorfismo.</div></section>
+<section aria-labelledby="h-composicion"><h2 id="composicion"><span id="h-composicion">Composición: objetos que tienen objetos</span></h2><p>En el tema anterior vimos que la herencia expresa «<strong>es un</strong>». La <strong>composición</strong> expresa «<strong>tiene un</strong>»: un objeto se arma <em>usando otros objetos</em> como atributos.</p><figure><div class="uml-fila"><div class="uml-clase"><div class="uml-nombre">Personaje</div><ul class="uml-attr"><li>nombre</li><li>inventario</li></ul><ul class="uml-met"><li class="vacio">&nbsp;</li></ul></div><div class="molde-flecha">tiene un ➜</div><div class="uml-clase"><div class="uml-nombre">Inventario</div><ul class="uml-attr"><li>capacidad</li><li>items</li></ul><ul class="uml-met"><li>agregar(item)</li><li>peso_total()</li></ul></div><div class="molde-flecha">tiene muchos ➜</div><div class="uml-clase"><div class="uml-nombre">Item</div><ul class="uml-attr"><li>nombre</li><li>peso</li><li>valor</li></ul><ul class="uml-met"><li class="vacio">&nbsp;</li></ul></div></div><figcaption>Un Personaje tiene un Inventario y el Inventario tiene Items. Ninguna de estas clases hereda de otra.</figcaption></figure><div class="ej" id="ej-composicion" data-id="composicion" data-codigo="class Item:
+    def __init__(self, nombre, peso, valor):
+        self.nombre = nombre
+        self.peso = peso
+        self.valor = valor
+
+class Inventario:
+    def __init__(self, capacidad):
+        self.capacidad = capacidad
+        self.items = []                      # una lista de objetos Item
+
+    def peso_total(self):
+        return sum(item.peso for item in self.items)
+
+    def agregar(self, item):
+        if self.peso_total() + item.peso &gt; self.capacidad:
+            print(f&quot;No entra {item.nombre}: la mochila está llena&quot;)
+            return False
+        self.items.append(item)
+        print(f&quot;Guardaste {item.nombre}&quot;)
+        return True
+
+class Personaje:
+    def __init__(self, nombre):
+        self.nombre = nombre
+        self.inventario = Inventario(10)     # composición: el personaje TIENE un inventario
+
+luna = Personaje(&quot;Luna&quot;)
+luna.inventario.agregar(Item(&quot;Espada&quot;, 6, 50))
+luna.inventario.agregar(Item(&quot;Escudo&quot;, 5, 40))      # 6 + 5 supera el límite de 10
+luna.inventario.agregar(Item(&quot;Poción&quot;, 1, 10))
+print(&quot;Peso total:&quot;, luna.inventario.peso_total())" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Un personaje con inventario</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Item</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">peso</span><span class="t-p">,</span> <span class="t-n">valor</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">peso</span> <span class="t-o">=</span> <span class="t-n">peso</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">valor</span> <span class="t-o">=</span> <span class="t-n">valor</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Inventario</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">capacidad</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">capacidad</span> <span class="t-o">=</span> <span class="t-n">capacidad</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">items</span> <span class="t-o">=</span> <span class="t-p">[]</span>                      <span class="t-c1"># una lista de objetos Item</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">peso_total</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-nb">sum</span><span class="t-p">(</span><span class="t-n">item</span><span class="t-o">.</span><span class="t-n">peso</span> <span class="t-k">for</span> <span class="t-n">item</span> <span class="t-ow">in</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">items</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">agregar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">item</span><span class="t-p">):</span>
+        <span class="t-k">if</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">peso_total</span><span class="t-p">()</span> <span class="t-o">+</span> <span class="t-n">item</span><span class="t-o">.</span><span class="t-n">peso</span> <span class="t-o">&gt;</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">capacidad</span><span class="t-p">:</span>
+            <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"No entra </span><span class="t-si">{</span><span class="t-n">item</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2">: la mochila está llena"</span><span class="t-p">)</span>
+            <span class="t-k">return</span> <span class="t-kc">False</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">items</span><span class="t-o">.</span><span class="t-n">append</span><span class="t-p">(</span><span class="t-n">item</span><span class="t-p">)</span>
+        <span class="t-nb">print</span><span class="t-p">(</span><span class="t-sa">f</span><span class="t-s2">"Guardaste </span><span class="t-si">{</span><span class="t-n">item</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2">"</span><span class="t-p">)</span>
+        <span class="t-k">return</span> <span class="t-kc">True</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">inventario</span> <span class="t-o">=</span> <span class="t-n">Inventario</span><span class="t-p">(</span><span class="t-mi">10</span><span class="t-p">)</span>     <span class="t-c1"># composición: el personaje TIENE un inventario</span>
+
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">)</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-o">.</span><span class="t-n">agregar</span><span class="t-p">(</span><span class="t-n">Item</span><span class="t-p">(</span><span class="t-s2">"Espada"</span><span class="t-p">,</span> <span class="t-mi">6</span><span class="t-p">,</span> <span class="t-mi">50</span><span class="t-p">))</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-o">.</span><span class="t-n">agregar</span><span class="t-p">(</span><span class="t-n">Item</span><span class="t-p">(</span><span class="t-s2">"Escudo"</span><span class="t-p">,</span> <span class="t-mi">5</span><span class="t-p">,</span> <span class="t-mi">40</span><span class="t-p">))</span>      <span class="t-c1"># 6 + 5 supera el límite de 10</span>
+<span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-o">.</span><span class="t-n">agregar</span><span class="t-p">(</span><span class="t-n">Item</span><span class="t-p">(</span><span class="t-s2">"Poción"</span><span class="t-p">,</span> <span class="t-mi">1</span><span class="t-p">,</span> <span class="t-mi">10</span><span class="t-p">))</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"Peso total:"</span><span class="t-p">,</span> <span class="t-n">luna</span><span class="t-o">.</span><span class="t-n">inventario</span><span class="t-o">.</span><span class="t-n">peso_total</span><span class="t-p">())</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><p>Cada clase se ocupa de <strong>una sola cosa</strong>: el <code>Inventario</code> sabe si algo entra o no; el <code>Personaje</code> solo lo usa. Esto hace el código más ordenado y fácil de cambiar.</p><div class="tabla-wrap"><table><thead><tr><th></th><th>Herencia</th><th>Composición</th></tr></thead><tbody><tr><td>Relación</td><td>«<strong>es un</strong>»</td><td>«<strong>tiene un</strong>»</td></tr><tr><td>Ejemplo</td><td>Un Guerrero <em>es un</em> Personaje</td><td>Un Personaje <em>tiene un</em> Inventario</td></tr><tr><td>Cómo se escribe</td><td><code>class Guerrero(Personaje)</code></td><td><code>self.inventario = Inventario(10)</code></td></tr><tr><td>Cuándo conviene</td><td>Cuando la hija es una versión especial de la clase padre</td><td>Cuando un objeto está formado por partes, o para reutilizar comportamiento sin una relación de familia</td></tr></tbody></table></div><div class="actividad act-pensa"><span class="etq-act">💭 Pensá</span>Para cada par, decidí si conviene <strong>herencia</strong> o <strong>composición</strong>: <br>(a) <code>Mago</code> y <code>Personaje</code>; (b) <code>Auto</code> y <code>Motor</code>; (c) <code>Curso</code> y <code>Alumno</code>; (d) <code>Perro</code> y <code>Animal</code>.<details class="resp"><summary>Ver respuesta</summary><div><ul><li>(a) <strong>Herencia</strong>: un mago <em>es un</em> personaje.</li><li>(b) <strong>Composición</strong>: un auto <em>tiene un</em> motor.</li><li>(c) <strong>Composición</strong>: un curso <em>tiene</em> alumnos (una lista de objetos Alumno).</li><li>(d) <strong>Herencia</strong>: un perro <em>es un</em> animal.</li></ul></div></details></div><div class="errores"><strong>Errores comunes</strong><ul><li>Usar herencia solo para «reutilizar código» aunque no se cumpla el «es un» (por ejemplo, <code>class Personaje(Inventario)</code>).</li><li>Crear el inventario como atributo de clase (se comparte entre todos los personajes): tiene que crearse en <code>__init__</code>.</li></ul></div></section>
+<section aria-labelledby="h-especiales"><h2 id="especiales"><span id="h-especiales">Métodos especiales: que tus clases se usen como las de Python</span></h2><p>Ya viste <code>__init__</code>, <code>__str__</code> y <code>__repr__</code>. Los nombres con doble guion bajo se llaman <strong>métodos especiales</strong> (o «mágicos»): Python los llama <em>solo</em> cuando usás ciertos operadores o funciones sobre tus objetos.</p><div class="tabla-wrap"><table><thead><tr><th>Escribís…</th><th>Python ejecuta…</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><code>a + b</code></td><td><code>a.__add__(b)</code></td><td>Sumar objetos</td></tr><tr><td><code>a == b</code></td><td><code>a.__eq__(b)</code></td><td>Decidir cuándo dos objetos son «iguales»</td></tr><tr><td><code>a &lt; b</code>, <code>sorted(lista)</code></td><td><code>a.__lt__(b)</code></td><td>Ordenar objetos</td></tr><tr><td><code>len(a)</code></td><td><code>a.__len__()</code></td><td>Saber el «tamaño»</td></tr><tr><td><code>x in a</code></td><td><code>a.__contains__(x)</code></td><td>Preguntar si contiene algo</td></tr><tr><td><code>for x in a</code></td><td><code>a.__iter__()</code></td><td>Recorrer el objeto</td></tr></tbody></table></div><div class="ej" id="ej-especiales_posicion" data-id="especiales_posicion" data-codigo="class Posicion:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __add__(self, otra):                 # permite usar +
+        return Posicion(self.x + otra.x, self.y + otra.y)
+
+    def __eq__(self, otra):                  # permite usar ==
+        return self.x == otra.x and self.y == otra.y
+
+    def __repr__(self):
+        return f&quot;Posicion({self.x}, {self.y})&quot;
+
+casa = Posicion(2, 3)
+paso = Posicion(1, -1)
+
+print(casa + paso)                           # Posicion(3, 2)
+print(casa == Posicion(2, 3))                # True: tienen las mismas coordenadas
+print(casa is Posicion(2, 3))                # False: son objetos distintos" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Sumar y comparar posiciones del mapa</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Posicion</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">x</span><span class="t-p">,</span> <span class="t-n">y</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">x</span> <span class="t-o">=</span> <span class="t-n">x</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">y</span> <span class="t-o">=</span> <span class="t-n">y</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__add__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otra</span><span class="t-p">):</span>                 <span class="t-c1"># permite usar +</span>
+        <span class="t-k">return</span> <span class="t-n">Posicion</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">x</span> <span class="t-o">+</span> <span class="t-n">otra</span><span class="t-o">.</span><span class="t-n">x</span><span class="t-p">,</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">y</span> <span class="t-o">+</span> <span class="t-n">otra</span><span class="t-o">.</span><span class="t-n">y</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__eq__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otra</span><span class="t-p">):</span>                  <span class="t-c1"># permite usar ==</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">x</span> <span class="t-o">==</span> <span class="t-n">otra</span><span class="t-o">.</span><span class="t-n">x</span> <span class="t-ow">and</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">y</span> <span class="t-o">==</span> <span class="t-n">otra</span><span class="t-o">.</span><span class="t-n">y</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__repr__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"Posicion(</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">x</span><span class="t-si">}</span><span class="t-s2">, </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">y</span><span class="t-si">}</span><span class="t-s2">)"</span>
+
+<span class="t-n">casa</span> <span class="t-o">=</span> <span class="t-n">Posicion</span><span class="t-p">(</span><span class="t-mi">2</span><span class="t-p">,</span> <span class="t-mi">3</span><span class="t-p">)</span>
+<span class="t-n">paso</span> <span class="t-o">=</span> <span class="t-n">Posicion</span><span class="t-p">(</span><span class="t-mi">1</span><span class="t-p">,</span> <span class="t-o">-</span><span class="t-mi">1</span><span class="t-p">)</span>
+
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">casa</span> <span class="t-o">+</span> <span class="t-n">paso</span><span class="t-p">)</span>                           <span class="t-c1"># Posicion(3, 2)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">casa</span> <span class="t-o">==</span> <span class="t-n">Posicion</span><span class="t-p">(</span><span class="t-mi">2</span><span class="t-p">,</span> <span class="t-mi">3</span><span class="t-p">))</span>                <span class="t-c1"># True: tienen las mismas coordenadas</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">casa</span> <span class="t-ow">is</span> <span class="t-n">Posicion</span><span class="t-p">(</span><span class="t-mi">2</span><span class="t-p">,</span> <span class="t-mi">3</span><span class="t-p">))</span>                <span class="t-c1"># False: son objetos distintos</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="ej" id="ej-especiales_orden" data-id="especiales_orden" data-codigo="class Item:
+    def __init__(self, nombre, valor):
+        self.nombre = nombre
+        self.valor = valor
+
+    def __lt__(self, otro):                  # &quot;menor que&quot;: compara por valor
+        return self.valor &lt; otro.valor
+
+    def __repr__(self):
+        return f&quot;{self.nombre}({self.valor})&quot;
+
+items = [Item(&quot;Espada&quot;, 50), Item(&quot;Poción&quot;, 10), Item(&quot;Escudo&quot;, 40)]
+print(sorted(items))                         # ¡Python sabe ordenarlos!
+print(max(items))                            # y también calcular el máximo" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Ordenar objetos con __lt__</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Item</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">valor</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">valor</span> <span class="t-o">=</span> <span class="t-n">valor</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__lt__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">otro</span><span class="t-p">):</span>                  <span class="t-c1"># "menor que": compara por valor</span>
+        <span class="t-k">return</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">valor</span> <span class="t-o">&lt;</span> <span class="t-n">otro</span><span class="t-o">.</span><span class="t-n">valor</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__repr__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">}</span><span class="t-s2">(</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">valor</span><span class="t-si">}</span><span class="t-s2">)"</span>
+
+<span class="t-n">items</span> <span class="t-o">=</span> <span class="t-p">[</span><span class="t-n">Item</span><span class="t-p">(</span><span class="t-s2">"Espada"</span><span class="t-p">,</span> <span class="t-mi">50</span><span class="t-p">),</span> <span class="t-n">Item</span><span class="t-p">(</span><span class="t-s2">"Poción"</span><span class="t-p">,</span> <span class="t-mi">10</span><span class="t-p">),</span> <span class="t-n">Item</span><span class="t-p">(</span><span class="t-s2">"Escudo"</span><span class="t-p">,</span> <span class="t-mi">40</span><span class="t-p">)]</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-nb">sorted</span><span class="t-p">(</span><span class="t-n">items</span><span class="t-p">))</span>                         <span class="t-c1"># ¡Python sabe ordenarlos!</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-nb">max</span><span class="t-p">(</span><span class="t-n">items</span><span class="t-p">))</span>                            <span class="t-c1"># y también calcular el máximo</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="ej" id="ej-especiales_mochila" data-id="especiales_mochila" data-codigo="class Mochila:
+    def __init__(self):
+        self._items = []
+
+    def agregar(self, cosa):
+        self._items.append(cosa)
+
+    def __len__(self):                       # len(mochila)
+        return len(self._items)
+
+    def __contains__(self, cosa):            # &quot;espada&quot; in mochila
+        return cosa in self._items
+
+    def __iter__(self):                      # for cosa in mochila
+        return iter(self._items)
+
+m = Mochila()
+m.agregar(&quot;espada&quot;)
+m.agregar(&quot;poción&quot;)
+
+print(len(m))
+print(&quot;espada&quot; in m, &quot;arco&quot; in m)
+for cosa in m:
+    print(&quot;-&quot;, cosa)" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Una mochila que se comporta como una lista</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Mochila</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_items</span> <span class="t-o">=</span> <span class="t-p">[]</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">agregar</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">cosa</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_items</span><span class="t-o">.</span><span class="t-n">append</span><span class="t-p">(</span><span class="t-n">cosa</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__len__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>                       <span class="t-c1"># len(mochila)</span>
+        <span class="t-k">return</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_items</span><span class="t-p">)</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__contains__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">cosa</span><span class="t-p">):</span>            <span class="t-c1"># "espada" in mochila</span>
+        <span class="t-k">return</span> <span class="t-n">cosa</span> <span class="t-ow">in</span> <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_items</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__iter__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>                      <span class="t-c1"># for cosa in mochila</span>
+        <span class="t-k">return</span> <span class="t-nb">iter</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">_items</span><span class="t-p">)</span>
+
+<span class="t-n">m</span> <span class="t-o">=</span> <span class="t-n">Mochila</span><span class="t-p">()</span>
+<span class="t-n">m</span><span class="t-o">.</span><span class="t-n">agregar</span><span class="t-p">(</span><span class="t-s2">"espada"</span><span class="t-p">)</span>
+<span class="t-n">m</span><span class="t-o">.</span><span class="t-n">agregar</span><span class="t-p">(</span><span class="t-s2">"poción"</span><span class="t-p">)</span>
+
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-nb">len</span><span class="t-p">(</span><span class="t-n">m</span><span class="t-p">))</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"espada"</span> <span class="t-ow">in</span> <span class="t-n">m</span><span class="t-p">,</span> <span class="t-s2">"arco"</span> <span class="t-ow">in</span> <span class="t-n">m</span><span class="t-p">)</span>
+<span class="t-k">for</span> <span class="t-n">cosa</span> <span class="t-ow">in</span> <span class="t-n">m</span><span class="t-p">:</span>
+    <span class="t-nb">print</span><span class="t-p">(</span><span class="t-s2">"-"</span><span class="t-p">,</span> <span class="t-n">cosa</span><span class="t-p">)</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="nota"><strong>Para tener en cuenta.</strong> Si definís <code>__eq__</code> sin tener cuidado, Python deja de saber poner tus objetos en un <code>set</code> o usarlos como clave de diccionario (los vuelve «no hasheables»). Es un tema de nivel más avanzado, por ahora alcanza con saberlo.</div><div class="actividad act-modifica"><span class="etq-act">✏️ Modificá</span>En la clase <code>Posicion</code>, agregá un método <code>__sub__</code> que reste coordenadas y probalo con <code>casa - paso</code>. ¿Qué <em>distancia</em> te quedaría si agregás un método <code>distancia_al_origen()</code> con <code>(x**2 + y**2) ** 0.5</code>?<details class="resp"><summary>Ver respuesta</summary><div><p><code>def __sub__(self, otra): return Posicion(self.x - otra.x, self.y - otra.y)</code> da <code>Posicion(1, 4)</code> para <code>casa - paso</code>. La distancia al origen de <code>Posicion(3, 4)</code> es <code>5.0</code>.</p></div></details></div></section>
+<section aria-labelledby="h-metodos-clase"><h2 id="metodos-clase"><span id="h-metodos-clase">Métodos de clase y estáticos</span></h2><p>Hasta ahora todos los métodos reciben <code>self</code> (el objeto). Existen otros dos tipos:</p><ul><li><code>@classmethod</code>: recibe <code>cls</code> (la <em>clase</em>) en lugar de <code>self</code>. Se usa mucho para crear objetos de formas alternativas.</li><li><code>@staticmethod</code>: no recibe ni <code>self</code> ni <code>cls</code>. Es una función común que vive dentro de la clase porque tiene que ver con ella.</li></ul><div class="ej" id="ej-metodos_clase" data-id="metodos_clase" data-codigo="class Personaje:
+    def __init__(self, nombre, vida, ataque):
+        self.nombre = nombre
+        self.vida = vida
+        self.ataque = ataque
+
+    @classmethod
+    def desde_texto(cls, texto):                 # un constructor alternativo
+        nombre, vida, ataque = texto.split(&quot;,&quot;)
+        return cls(nombre.strip(), int(vida), int(ataque))
+
+    @staticmethod
+    def nombre_valido(nombre):                   # no necesita ningún objeto
+        return len(nombre) &gt;= 3 and nombre.isalpha()
+
+    def __repr__(self):
+        return f&quot;{type(self).__name__}({self.nombre!r}, {self.vida}, {self.ataque})&quot;
+
+class Mago(Personaje):
+    pass
+
+luna = Personaje.desde_texto(&quot;Luna, 100, 12&quot;)    # crea un Personaje desde un texto
+merlina = Mago.desde_texto(&quot;Merlina, 90, 18&quot;)    # cls es Mago: crea un Mago
+print(luna)
+print(merlina)
+print(Personaje.nombre_valido(&quot;Lu&quot;), Personaje.nombre_valido(&quot;Luna&quot;))" data-previos="[]"><div class="ej-barra"><span class="ej-titulo">Crear personajes desde un texto</span><span class="ej-botones"><button type="button" class="b-run">▶ Ejecutar</button><button type="button" class="b-edit secundario">✎ Editar y probar</button><button type="button" class="b-reset secundario" hidden>↺ Volver al original</button></span></div><pre class="codigo"><code><span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Personaje</span><span class="t-p">:</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__init__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">,</span> <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">,</span> <span class="t-n">ataque</span><span class="t-p">):</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span> <span class="t-o">=</span> <span class="t-n">nombre</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span> <span class="t-o">=</span> <span class="t-n">vida</span>
+        <span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span> <span class="t-o">=</span> <span class="t-n">ataque</span>
+
+    <span class="t-nd">@classmethod</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">desde_texto</span><span class="t-p">(</span><span class="t-bp">cls</span><span class="t-p">,</span> <span class="t-n">texto</span><span class="t-p">):</span>                 <span class="t-c1"># un constructor alternativo</span>
+        <span class="t-n">nombre</span><span class="t-p">,</span> <span class="t-n">vida</span><span class="t-p">,</span> <span class="t-n">ataque</span> <span class="t-o">=</span> <span class="t-n">texto</span><span class="t-o">.</span><span class="t-n">split</span><span class="t-p">(</span><span class="t-s2">","</span><span class="t-p">)</span>
+        <span class="t-k">return</span> <span class="t-bp">cls</span><span class="t-p">(</span><span class="t-n">nombre</span><span class="t-o">.</span><span class="t-n">strip</span><span class="t-p">(),</span> <span class="t-nb">int</span><span class="t-p">(</span><span class="t-n">vida</span><span class="t-p">),</span> <span class="t-nb">int</span><span class="t-p">(</span><span class="t-n">ataque</span><span class="t-p">))</span>
+
+    <span class="t-nd">@staticmethod</span>
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-nf">nombre_valido</span><span class="t-p">(</span><span class="t-n">nombre</span><span class="t-p">):</span>                   <span class="t-c1"># no necesita ningún objeto</span>
+        <span class="t-k">return</span> <span class="t-nb">len</span><span class="t-p">(</span><span class="t-n">nombre</span><span class="t-p">)</span> <span class="t-o">&gt;=</span> <span class="t-mi">3</span> <span class="t-ow">and</span> <span class="t-n">nombre</span><span class="t-o">.</span><span class="t-n">isalpha</span><span class="t-p">()</span>
+
+    <span class="t-k">def</span><span class="t-w"> </span><span class="t-fm">__repr__</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">):</span>
+        <span class="t-k">return</span> <span class="t-sa">f</span><span class="t-s2">"</span><span class="t-si">{</span><span class="t-nb">type</span><span class="t-p">(</span><span class="t-bp">self</span><span class="t-p">)</span><span class="t-o">.</span><span class="t-vm">__name__</span><span class="t-si">}</span><span class="t-s2">(</span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">nombre</span><span class="t-si">!r}</span><span class="t-s2">, </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">vida</span><span class="t-si">}</span><span class="t-s2">, </span><span class="t-si">{</span><span class="t-bp">self</span><span class="t-o">.</span><span class="t-n">ataque</span><span class="t-si">}</span><span class="t-s2">)"</span>
+
+<span class="t-k">class</span><span class="t-w"> </span><span class="t-nc">Mago</span><span class="t-p">(</span><span class="t-n">Personaje</span><span class="t-p">):</span>
+    <span class="t-k">pass</span>
+
+<span class="t-n">luna</span> <span class="t-o">=</span> <span class="t-n">Personaje</span><span class="t-o">.</span><span class="t-n">desde_texto</span><span class="t-p">(</span><span class="t-s2">"Luna, 100, 12"</span><span class="t-p">)</span>    <span class="t-c1"># crea un Personaje desde un texto</span>
+<span class="t-n">merlina</span> <span class="t-o">=</span> <span class="t-n">Mago</span><span class="t-o">.</span><span class="t-n">desde_texto</span><span class="t-p">(</span><span class="t-s2">"Merlina, 90, 18"</span><span class="t-p">)</span>    <span class="t-c1"># cls es Mago: crea un Mago</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">luna</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">merlina</span><span class="t-p">)</span>
+<span class="t-nb">print</span><span class="t-p">(</span><span class="t-n">Personaje</span><span class="t-o">.</span><span class="t-n">nombre_valido</span><span class="t-p">(</span><span class="t-s2">"Lu"</span><span class="t-p">),</span> <span class="t-n">Personaje</span><span class="t-o">.</span><span class="t-n">nombre_valido</span><span class="t-p">(</span><span class="t-s2">"Luna"</span><span class="t-p">))</span></code></pre><textarea class="editor" hidden spellcheck="false" aria-label="Editor de código" autocapitalize="off" autocomplete="off"></textarea><div class="ej-salida" hidden aria-live="polite"></div></div><div class="tabla-wrap"><table><thead><tr><th>Decorador</th><th>Primer parámetro</th><th>Puede usar…</th><th>Típico uso</th></tr></thead><tbody><tr><td>(ninguno)</td><td><code>self</code></td><td>los datos del objeto</td><td>La mayoría de los métodos</td></tr><tr><td><code>@classmethod</code></td><td><code>cls</code></td><td>la clase y sus atributos de clase</td><td>Constructores alternativos, contadores</td></tr><tr><td><code>@staticmethod</code></td><td>(ninguno)</td><td>solo sus parámetros</td><td>Funciones auxiliares relacionadas con la clase</td></tr></tbody></table></div></section>
+<section aria-labelledby="h-pilares"><h2 id="pilares"><span id="h-pilares">Los cuatro pilares de la POO</span></h2><p>Ahora que conocés las herramientas, podés ver el panorama completo:</p><div class="tabla-wrap"><table><thead><tr><th>Pilar</th><th>Idea en una línea</th><th>En nuestro juego</th><th>Herramienta de Python</th></tr></thead><tbody><tr><td><strong>Abstracción</strong></td><td>Mostrar lo esencial, ocultar lo demás</td><td><code>Habilidad</code> solo dice que se puede <em>usar</em></td><td>Clases, <code>ABC</code> y <code>@abstractmethod</code></td></tr><tr><td><strong>Encapsulamiento</strong></td><td>Proteger los datos y controlar cómo se cambian</td><td>La vida siempre entre 0 y 100</td><td><code>_atributo</code>, <code>@property</code></td></tr><tr><td><strong>Herencia</strong></td><td>Crear clases a partir de otras («es un»)</td><td>Guerrero y Mago heredan de Personaje</td><td><code>class Hija(Padre)</code>, <code>super()</code></td></tr><tr><td><strong>Polimorfismo</strong></td><td>Misma orden, distinto resultado</td><td>Todos <code>atacar()</code>, cada uno a su manera</td><td>Sobrescribir métodos</td></tr></tbody></table></div><div class="chequeo"><strong>Chequeá lo que entendiste</strong><ol><li>¿Qué diferencia hay entre herencia y composición?<details class="resp"><summary>Ver respuesta</summary><div>La herencia expresa «es un» (el Guerrero es un Personaje). La composición expresa «tiene un» (el Personaje tiene un Inventario).</div></details></li><li>¿Se puede crear un objeto de una clase abstracta?<details class="resp"><summary>Ver respuesta</summary><div>No. Solo de sus subclases que implementen todos los métodos abstractos.</div></details></li><li>¿Qué método especial hace que <code>sorted(lista_de_objetos)</code> funcione?<details class="resp"><summary>Ver respuesta</summary><div><code>__lt__</code> (menor que).</div></details></li><li>¿Cuándo usarías <code>@classmethod</code> en lugar de un método normal?<details class="resp"><summary>Ver respuesta</summary><div>Cuando el método trabaja con la clase y no con un objeto concreto; por ejemplo, para crear objetos de una manera alternativa.</div></details></li></ol></div><div class="resumen-tema"><strong>En resumen</strong><ul><li><strong>Abstracción</strong>: quedarse con lo esencial. Las clases abstractas (<code>ABC</code>) definen contratos.</li><li><strong>Composición</strong>: «tiene un». Un objeto contiene a otros como atributos.</li><li><strong>Métodos especiales</strong> (<code>__add__</code>, <code>__eq__</code>, <code>__lt__</code>, <code>__len__</code>…) hacen que tus objetos funcionen con operadores y funciones de Python.</li><li><code>@classmethod</code> y <code>@staticmethod</code> son métodos que no trabajan con un objeto concreto.</li></ul></div><p><strong>Siguiente paso:</strong> en <a href="proyecto.html">5 · Proyecto</a> vas a usar <em>todo</em> para armar un juego de combate por turnos.</p></section>
+<p class="anterior-siguiente" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem"><a href="herencia.html">← 3 · Herencia</a> <a href="proyecto.html">5 · Proyecto →</a></p>
+</main>
+</div>
+<footer class="pie">Material de estudio · los ejemplos de la teoría se ejecutan de verdad al generar el sitio y también podés correrlos y modificarlos en cada página.</footer>
+<script src="assets/editor.js"></script>
+</body>
+</html>
