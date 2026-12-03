@@ -1,6 +1,6 @@
 # Programación Orientada a Objetos en Python
 
-Sitio web para estudiantes de secundaria (4.º a 6.º año): teoría con ejemplos que se ejecutan en la página, práctica dinámica (preguntas distintas en cada intento) y práctica estática (ejercicios con editor, pruebas automáticas, pistas y solución).
+Sitio web para estudiantes teoría con ejemplos que se ejecutan en la página, práctica dinámica (preguntas distintas en cada intento) y práctica estática (ejercicios con editor, pruebas automáticas, pistas y solución).
 
 ## Publicar en GitHub Pages
 1. En el repositorio: **Settings → Pages**.
