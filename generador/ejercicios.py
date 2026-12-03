@@ -15,11 +15,11 @@ def lanza(exc, f):
 '''
 
 
-def E(tema, nivel, titulo, consigna, inicial, pruebas, pistas, solucion, explicacion):
+def E(tema, nivel, titulo, consigna, inicial, pruebas, pistas, solucion, explicacion, tipo=None):
     d = textwrap.dedent
     LISTA.append(dict(tema=tema, nivel=nivel, titulo=titulo, consigna=consigna.strip(),
                       inicial=d(inicial).strip("\n") + "\n", pruebas=(_LANZA + d(pruebas)).strip("\n"),
-                      pistas=pistas, solucion=d(solucion).strip("\n") + "\n", explicacion=explicacion))
+                      pistas=pistas, solucion=d(solucion).strip("\n") + "\n", explicacion=explicacion, tipo=tipo))
 
 
 # ====================================================================== TEMA 1 · Clases, objetos y __init__
@@ -1271,6 +1271,424 @@ E(5, 3, "Ordenar alumnos con __lt__",
       return [a.nombre for a in sorted(alumnos, reverse=True)]
   """,
   "<code>sorted</code> compara con <code>&lt;</code>; si definís <code>__lt__</code>, tus objetos se pueden ordenar como números.")
+
+
+# ====================================================================== CAZAERRORES (código con un error para corregir)
+def BUG(tema, nivel, titulo, que, inicial, pruebas, pistas, solucion, explicacion):
+    E(tema, nivel, "🐞 " + titulo,
+      "<p><strong>Cazaerrores.</strong> " + que + " Ejecutá el código, leé el mensaje (si lo hay), encontrá el error y corregilo hasta que pasen todas las pruebas.</p>",
+      inicial, pruebas, pistas, solucion, explicacion, tipo="error")
+
+
+BUG(1, 1, "El nombre que desaparece", "Este programa crea una mascota, pero <code>m.nombre</code> da error.",
+    """
+    class Mascota:
+        def __init__(self, nombre):
+            nombre = nombre
+
+    m = Mascota("Rex")
+    """,
+    """
+    verificar("El objeto tiene nombre", lambda: Mascota("Rex").nombre == "Rex")
+    verificar("Cada mascota guarda el suyo", lambda: Mascota("A").nombre == "A" and Mascota("B").nombre == "B")
+    """,
+    ["Fijate en la línea de <code>__init__</code>: ¿el dato se guarda <em>en el objeto</em>?", "Falta el <code>self.</code> antes del nombre del atributo."],
+    """
+    class Mascota:
+        def __init__(self, nombre):
+            self.nombre = nombre
+
+    m = Mascota("Rex")
+    """,
+    "Sin <code>self.</code> la asignación crea una variable local que desaparece cuando termina <code>__init__</code>.")
+
+BUG(1, 2, "El método que no recibe self", "Al llamar <code>c.sumar(5)</code> aparece un <code>TypeError</code>.",
+    """
+    class Contador:
+        def __init__(self):
+            self.valor = 0
+
+        def sumar(n):
+            self.valor += n
+    """,
+    """
+    c = Contador()
+    c.sumar(5)
+    verificar("sumar(5) deja el valor en 5", lambda: c.valor == 5)
+    c.sumar(2)
+    verificar("sumar(2) lo deja en 7", lambda: c.valor == 7)
+    """,
+    ["Python pasa el objeto automáticamente como primer parámetro de todo método.", "A <code>def sumar(n)</code> le falta el parámetro <code>self</code>."],
+    """
+    class Contador:
+        def __init__(self):
+            self.valor = 0
+
+        def sumar(self, n):
+            self.valor += n
+    """,
+    "Todo método de instancia debe declarar <code>self</code> como primer parámetro, aunque al llamarlo no lo escribas.")
+
+BUG(1, 3, "Equipos que comparten miembros", "Se crean dos equipos, pero al agregar un jugador al primero <em>también aparece en el segundo</em>.",
+    """
+    class Equipo:
+        miembros = []
+
+        def __init__(self, nombre):
+            self.nombre = nombre
+
+        def agregar(self, jugador):
+            self.miembros.append(jugador)
+    """,
+    """
+    a, b = Equipo("Rojo"), Equipo("Azul")
+    a.agregar("Ana")
+    verificar("El equipo Rojo tiene a Ana", lambda: a.miembros == ["Ana"])
+    verificar("El equipo Azul sigue vacío", lambda: b.miembros == [])
+    """,
+    ["La lista está definida <em>dentro de la clase</em> pero fuera de los métodos: es un atributo de clase y lo comparten todos.", "Creá la lista dentro de <code>__init__</code> con <code>self.miembros = []</code>."],
+    """
+    class Equipo:
+        def __init__(self, nombre):
+            self.nombre = nombre
+            self.miembros = []
+
+        def agregar(self, jugador):
+            self.miembros.append(jugador)
+    """,
+    "Un dato <em>mutable</em> (como una lista) definido en la clase se comparte entre todos los objetos. Lo que debe ser propio de cada objeto va en <code>__init__</code> con <code>self</code>.")
+
+BUG(2, 2, "El setter que no termina", "Al crear una persona el programa falla con <code>RecursionError</code>.",
+    """
+    class Persona:
+        def __init__(self, edad):
+            self.edad = edad
+
+        @property
+        def edad(self):
+            return self._edad
+
+        @edad.setter
+        def edad(self, nueva):
+            if nueva >= 0:
+                self.edad = nueva
+    """,
+    """
+    p = Persona(15)
+    verificar("La edad se guarda", lambda: p.edad == 15)
+    p.edad = 20
+    verificar("Se puede cambiar", lambda: p.edad == 20)
+    p.edad = -5
+    verificar("Una edad negativa se ignora", lambda: p.edad == 20)
+    """,
+    ["Dentro del setter, <code>self.edad = nueva</code> vuelve a llamar al mismo setter, una y otra vez.", "El valor real se guarda en el atributo con guion bajo: <code>self._edad</code>."],
+    """
+    class Persona:
+        def __init__(self, edad):
+            self.edad = edad
+
+        @property
+        def edad(self):
+            return self._edad
+
+        @edad.setter
+        def edad(self, nueva):
+            if nueva >= 0:
+                self._edad = nueva
+    """,
+    "El setter debe guardar en el atributo interno (<code>_edad</code>), no en la propiedad, porque eso lo llamaría de nuevo.")
+
+BUG(2, 3, "Retiros que dejan saldo negativo", "Con un saldo de 100, retirar 150 <em>debería rechazarse</em>, pero hoy se acepta.",
+    """
+    class Cuenta:
+        def __init__(self, saldo):
+            self._saldo = saldo
+
+        @property
+        def saldo(self):
+            return self._saldo
+
+        def retirar(self, monto):
+            if monto < self._saldo:
+                self._saldo -= monto
+                return True
+            return False
+    """,
+    """
+    c = Cuenta(100)
+    verificar("Retirar 150 con 100 se rechaza", lambda: c.retirar(150) is False and c.saldo == 100)
+    verificar("Retirar 40 funciona", lambda: c.retirar(40) is True and c.saldo == 60)
+    verificar("Retirar todo el saldo (60) funciona", lambda: c.retirar(60) is True and c.saldo == 0)
+    verificar("Con saldo 0 no se puede retirar más", lambda: c.retirar(1) is False)
+    """,
+    ["Probá con casos límite: ¿qué pasa si el monto es <em>igual</em> al saldo?", "La condición correcta es <code>monto &lt;= self._saldo</code>."],
+    """
+    class Cuenta:
+        def __init__(self, saldo):
+            self._saldo = saldo
+
+        @property
+        def saldo(self):
+            return self._saldo
+
+        def retirar(self, monto):
+            if monto <= self._saldo:
+                self._saldo -= monto
+                return True
+            return False
+    """,
+    "Los errores de lógica no dan mensaje: hay que probar los <strong>casos límite</strong> (justo igual, cero, vacío). Los errores suelen esconderse ahí.")
+
+BUG(3, 1, "El perro que no ladra", "El perro debería decir <code>\"Guau\"</code>, pero dice <code>\"...\"</code>.",
+    """
+    class Animal:
+        def sonido(self):
+            return "..."
+
+    class Perro(Animal):
+        def sonid(self):
+            return "Guau"
+    """,
+    """
+    verificar("Perro dice Guau", lambda: Perro().sonido() == "Guau")
+    verificar("Animal dice ...", lambda: Animal().sonido() == "...")
+    """,
+    ["Para sobrescribir, el método de la subclase debe tener <em>exactamente</em> el mismo nombre.", "Leé con atención el nombre del método en <code>Perro</code>."],
+    """
+    class Animal:
+        def sonido(self):
+            return "..."
+
+    class Perro(Animal):
+        def sonido(self):
+            return "Guau"
+    """,
+    "Con un error de tipeo, Python crea un método nuevo en vez de sobrescribir; el perro sigue usando <code>sonido</code> heredado.")
+
+BUG(3, 2, "El guerrero sin vida", "Crear un <code>Guerrero</code> funciona, pero al pedir <code>g.vida</code> aparece un <code>AttributeError</code>.",
+    """
+    class Personaje:
+        def __init__(self, nombre, vida):
+            self.nombre = nombre
+            self.vida = vida
+
+    class Guerrero(Personaje):
+        def __init__(self, nombre):
+            self.armadura = 5
+    """,
+    """
+    g = Guerrero("Thor")
+    verificar("Tiene nombre", lambda: g.nombre == "Thor")
+    verificar("Tiene vida", lambda: g.vida == 120)
+    verificar("Tiene armadura", lambda: g.armadura == 5)
+    """,
+    ["Cuando la subclase define su propio <code>__init__</code>, Python ya no ejecuta el de la clase base.", "Agregá <code>super().__init__(nombre, 120)</code> (vida 120)."],
+    """
+    class Personaje:
+        def __init__(self, nombre, vida):
+            self.nombre = nombre
+            self.vida = vida
+
+    class Guerrero(Personaje):
+        def __init__(self, nombre):
+            super().__init__(nombre, 120)
+            self.armadura = 5
+    """,
+    "Si la subclase define <code>__init__</code>, tiene que llamar a <code>super().__init__(...)</code> para inicializar lo heredado.")
+
+BUG(3, 3, "El ataque que se llama a sí mismo", "El <code>Mago</code> tiene que atacar normal cuando se queda sin maná, pero el programa falla con <code>RecursionError</code>.",
+    """
+    class Personaje:
+        def __init__(self, ataque):
+            self.ataque = ataque
+
+        def atacar(self):
+            return self.ataque
+
+    class Mago(Personaje):
+        def __init__(self, ataque):
+            super().__init__(ataque)
+            self.mana = 10
+
+        def atacar(self):
+            if self.mana >= 10:
+                self.mana -= 10
+                return self.ataque * 3
+            return self.atacar()
+    """,
+    """
+    m = Mago(8)
+    verificar("Primer ataque: hechizo", lambda: m.atacar() == 24)
+    verificar("Sin maná: ataque normal", lambda: m.atacar() == 8)
+    """,
+    ["La última línea llama al método que se está ejecutando, sin fin.", "Para usar la versión de la clase base: <code>super().atacar()</code>."],
+    """
+    class Personaje:
+        def __init__(self, ataque):
+            self.ataque = ataque
+
+        def atacar(self):
+            return self.ataque
+
+    class Mago(Personaje):
+        def __init__(self, ataque):
+            super().__init__(ataque)
+            self.mana = 10
+
+        def atacar(self):
+            if self.mana >= 10:
+                self.mana -= 10
+                return self.ataque * 3
+            return super().atacar()
+    """,
+    "<code>self.atacar()</code> vuelve a entrar en el mismo método. Para llegar al de la clase base se usa <code>super()</code>.")
+
+BUG(4, 2, "El tambor que no se puede crear", "Al crear <code>Tambor()</code> aparece un <code>TypeError</code> aunque parece que está completo.",
+    """
+    from abc import ABC, abstractmethod
+
+    class Instrumento(ABC):
+        @abstractmethod
+        def tocar(self):
+            pass
+
+    class Tambor(Instrumento):
+        def toca(self):
+            return "Pum"
+    """,
+    """
+    verificar("Se puede crear un Tambor", lambda: Tambor() is not None)
+    verificar("Toca Pum", lambda: Tambor().tocar() == "Pum")
+    """,
+    ["Una clase abstracta exige que las subclases implementen sus métodos abstractos con <em>el mismo nombre</em>.", "Compará <code>tocar</code> con <code>toca</code>."],
+    """
+    from abc import ABC, abstractmethod
+
+    class Instrumento(ABC):
+        @abstractmethod
+        def tocar(self):
+            pass
+
+    class Tambor(Instrumento):
+        def tocar(self):
+            return "Pum"
+    """,
+    "Mientras quede un método abstracto sin implementar, la subclase sigue siendo abstracta y no se puede instanciar.")
+
+BUG(4, 3, "Dos autos, un solo motor", "Dos autos distintos comparten el mismo motor: al encender uno, <em>se enciende el otro</em>.",
+    """
+    class Motor:
+        def __init__(self):
+            self.encendido = False
+
+    class Auto:
+        def __init__(self, marca, motor=Motor()):
+            self.marca = marca
+            self.motor = motor
+
+        def arrancar(self):
+            self.motor.encendido = True
+    """,
+    """
+    a, b = Auto("Fiat"), Auto("Ford")
+    a.arrancar()
+    verificar("El auto a tiene el motor encendido", lambda: a.motor.encendido is True)
+    verificar("El auto b NO se encendió", lambda: b.motor.encendido is False)
+    verificar("Cada auto tiene su propio motor", lambda: a.motor is not b.motor)
+    """,
+    ["El valor por defecto <code>Motor()</code> se crea <em>una sola vez</em>, cuando se define la función.", "Usá <code>None</code> como valor por defecto y creá el motor dentro: <code>self.motor = motor if motor is not None else Motor()</code>."],
+    """
+    class Motor:
+        def __init__(self):
+            self.encendido = False
+
+    class Auto:
+        def __init__(self, marca, motor=None):
+            self.marca = marca
+            self.motor = motor if motor is not None else Motor()
+
+        def arrancar(self):
+            self.motor.encendido = True
+    """,
+    "Un objeto mutable como valor por defecto se comparte entre todas las llamadas. Es uno de los errores más clásicos de Python.")
+
+BUG(5, 1, "El __str__ que imprime pero no devuelve", "<code>print(libro)</code> da un <code>TypeError</code>.",
+    """
+    class Libro:
+        def __init__(self, titulo):
+            self.titulo = titulo
+
+        def __str__(self):
+            print(f"Libro: {self.titulo}")
+    """,
+    """
+    verificar("str(libro) devuelve el texto", lambda: str(Libro("Ficciones")) == "Libro: Ficciones")
+    """,
+    ["<code>__str__</code> tiene que <em>devolver</em> el texto; no es quien lo imprime.", "Cambiá <code>print(...)</code> por <code>return ...</code>."],
+    """
+    class Libro:
+        def __init__(self, titulo):
+            self.titulo = titulo
+
+        def __str__(self):
+            return f"Libro: {self.titulo}"
+    """,
+    "<code>print(objeto)</code> llama a <code>__str__</code> y luego imprime lo que este devolvió. Si no devuelve un texto, falla.")
+
+BUG(5, 2, "Contar objetos que siempre da 0", "Después de crear tres alumnos, <code>Alumno.cantidad</code> sigue valiendo 0.",
+    """
+    class Alumno:
+        cantidad = 0
+
+        def __init__(self, nombre):
+            self.nombre = nombre
+            self.cantidad += 1
+    """,
+    """
+    Alumno("Ana"); Alumno("Beto"); Alumno("Cris")
+    verificar("La clase cuenta 3 alumnos", lambda: Alumno.cantidad == 3)
+    """,
+    ["<code>self.cantidad += 1</code> crea un atributo nuevo <em>en el objeto</em> y no toca el de la clase.", "Para modificar el atributo de clase usá el nombre de la clase: <code>Alumno.cantidad += 1</code>."],
+    """
+    class Alumno:
+        cantidad = 0
+
+        def __init__(self, nombre):
+            self.nombre = nombre
+            Alumno.cantidad += 1
+    """,
+    "Leer <code>self.cantidad</code> encuentra el valor de la clase, pero asignar crea un atributo de instancia que lo «tapa». Para cambiar el compartido, nombrá la clase.")
+
+BUG(5, 2, "La suma que modifica el original", "Al hacer <code>c = a + b</code>, el vector <code>a</code> <em>cambia también</em>.",
+    """
+    class Vector:
+        def __init__(self, x, y):
+            self.x = x
+            self.y = y
+
+        def __add__(self, otro):
+            self.x += otro.x
+            self.y += otro.y
+            return self
+    """,
+    """
+    a, b = Vector(1, 2), Vector(10, 20)
+    c = a + b
+    verificar("El resultado es (11, 22)", lambda: (c.x, c.y) == (11, 22))
+    verificar("a no cambió", lambda: (a.x, a.y) == (1, 2))
+    verificar("El resultado es un objeto nuevo", lambda: c is not a)
+    """,
+    ["Sumar dos números no modifica ninguno de los dos; un <code>__add__</code> bien hecho tampoco.", "Devolvé un <code>Vector(...)</code> nuevo con las coordenadas sumadas."],
+    """
+    class Vector:
+        def __init__(self, x, y):
+            self.x = x
+            self.y = y
+
+        def __add__(self, otro):
+            return Vector(self.x + otro.x, self.y + otro.y)
+    """,
+    "Los operadores deben devolver un objeto nuevo y dejar intactos a los operandos, igual que hacen los números.")
 
 
 def construir():

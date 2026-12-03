@@ -349,3 +349,20 @@ nav.principal { flex-wrap: wrap; }
 .ejercicio, .ejercicio .solucion, .ejercicio details { min-width: 0; max-width: 100%; }
 pre.codigo, pre.out { max-width: 100%; overflow-x: auto; }
 :not(pre) > code { overflow-wrap: anywhere; }
+
+/* ---------- Botón y Modo clase (para proyectar) ---------- */
+.btn-clase { margin-left: auto; font-size: .85rem; padding: .35rem .8rem; background: var(--panel); color: var(--texto); border: 1px solid var(--borde); border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.btn-clase:hover { border-color: var(--acento); color: var(--acento); }
+.btn-clase[aria-pressed="true"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+kbd { font: inherit; font-size: .85em; border: 1px solid var(--borde); border-bottom-width: 2px; border-radius: 4px; padding: 0 .35rem; background: var(--panel); }
+html.modo-clase body { font-size: 24px; line-height: 1.6; }
+html.modo-clase .contenedor, html.modo-clase .contenedor.una-columna { grid-template-columns: minmax(0, 1fr); max-width: 1500px; }
+html.modo-clase aside.indice { display: none; }
+html.modo-clase pre, html.modo-clase pre.codigo { font-size: 1.05rem; line-height: 1.55; }
+html.modo-clase textarea.editor { font-size: 1.05rem; line-height: 1.55; }
+html.modo-clase .ej-botones button, html.modo-clase .acciones button { font-size: 1rem; padding: .55rem 1.1rem; }
+html.modo-clase main h1 { font-size: 2.6rem; }
+html.modo-clase main h2 { font-size: 1.9rem; }
+html.modo-clase table { font-size: 1rem; }
+html.modo-clase nav.principal a { font-size: .85rem; }
+@media print { .btn-clase { display: none; } }

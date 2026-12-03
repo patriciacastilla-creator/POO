@@ -19,7 +19,7 @@ sys.path.insert(0, AQUI)
 
 import plantilla  # noqa: E402
 import runner  # noqa: E402
-import t0_inicio, t1_clases, t2_encapsulamiento, t3_herencia, t4_abstraccion, t5_proyecto  # noqa: E402
+import t0_inicio, t1_clases, t2_encapsulamiento, t3_herencia, t4_abstraccion, t5_proyecto, t6_docente  # noqa: E402
 import banco  # noqa: E402
 import ejercicios  # noqa: E402
 
@@ -38,7 +38,8 @@ PRACTICA = [
     ("practica-dinamica.html", "Práctica dinámica"),
     ("practica-estatica.html", "Práctica estática"),
 ]
-ORDEN = [(a, n) for a, n, _ in TEORIA] + PRACTICA
+DOCENTE = ("docente.html", "Guía docente", t6_docente)
+ORDEN = [(a, n) for a, n, _ in TEORIA] + PRACTICA + [(DOCENTE[0], DOCENTE[1])]
 
 
 def nav(actual):
@@ -72,6 +73,7 @@ def pagina(archivo, titulo, cuerpo, indice_html="", scripts=""):
 <header class="cabecera"><div class="cabecera-interior">
 <a class="marca" href="index.html">{MARCA}</a>
 <nav class="principal" aria-label="Principal">{nav(archivo)}</nav>
+<button type="button" id="btn-clase" class="btn-clase" aria-pressed="false" title="Letra grande para proyectar (tecla C)">🖥 Modo clase</button>
 </div></header>
 <div class="{clase}">
 {aside}
@@ -82,6 +84,7 @@ def pagina(archivo, titulo, cuerpo, indice_html="", scripts=""):
 </div>
 <footer class="pie">Material de estudio · los ejemplos de la teoría se ejecutan de verdad al generar el sitio y también podés correrlos y modificarlos en cada página.</footer>
 {scripts}
+<script src="assets/clase.js"></script>
 </body>
 </html>
 """
@@ -128,7 +131,7 @@ def construir_estatica():
         salida = f'<div class="salida-fija"><div class="etq">Lo que imprime la solución</div><pre class="out">{escape(e["salida_solucion"])}</pre></div>' if e["salida_solucion"] else ""
         hint = f'<button type="button" class="b-hint secundario">💡 Pista (1/{len(e["pistas"])})</button>' if e["pistas"] else ""
         items.append(
-            f'<article class="ejercicio" data-nivel="{e["nivel"]}" data-tema="{e["tema"]}">'
+            f'<article class="ejercicio" data-nivel="{e["nivel"]}" data-tema="{e["tema"]}" data-tipo="{e.get("tipo") or ""}">'
             f'<h3>Ejercicio {e["num"]} · {escape(e["titulo"])} <span class="etiqueta nivel{e["nivel"]}">Nivel {e["nivel"]}</span> '
             f'<span class="etiqueta">Tema {e["tema"]}</span></h3>'
             f'<div class="consigna">{e["consigna"]}</div>'
@@ -150,23 +153,26 @@ def construir_estatica():
 <div class="bloque-intro">
 <p><strong>Cómo está organizada.</strong> {len(lista)} ejercicios en tres niveles que <em>repiten los mismos temas</em> con dificultad creciente:
 <strong>nivel 1</strong> (completar y leer código), <strong>nivel 2</strong> (escribir clases y métodos) y
-<strong>nivel 3</strong> (diseñar, combinar conceptos y encontrar errores). Primero intentalo vos; si te trabás, pedí una pista. La solución queda oculta hasta que la abras.</p>
+<strong>nivel 3</strong> (diseñar y combinar conceptos). Los ejercicios 🐞 <strong>cazaerrores</strong> traen código con un error para encontrar y corregir. Primero intentalo vos; si te trabás, pedí una pista. La solución queda oculta hasta que la abras.</p>
 <p>Tu código se guarda en este navegador mientras estudiás.</p>
 </div>
 <div class="panel"><div class="filtros" role="group" aria-label="Filtrar por nivel">
 <button type="button" data-filtro-nivel="0" aria-pressed="true">Todos los niveles</button>{filtros_nivel}
 </div><div class="filtros" style="margin-top:.6rem" role="group" aria-label="Filtrar por tema">
 <button type="button" data-filtro-tema="0" aria-pressed="true">Todos los temas</button>{filtros_tema}</div>
+<div class="filtros" style="margin-top:.6rem" role="group" aria-label="Filtrar por tipo">
+<button type="button" data-filtro-tipo="" aria-pressed="true">Todos los tipos</button>
+<button type="button" data-filtro-tipo="error" aria-pressed="false">🐞 Solo cazaerrores</button></div>
 <p class="progreso" id="contador" aria-live="polite"></p></div>
 {"".join(items)}
 """
     script = """<script src="assets/editor.js"></script><script>
 (function(){
-  var nivel=0, tema=0;
+  var nivel=0, tema=0, tipo='';
   function aplicar(){
     var n=0;
     document.querySelectorAll('.ejercicio').forEach(function(e){
-      var ok=(!nivel||e.dataset.nivel==nivel)&&(!tema||e.dataset.tema==tema);
+      var ok=(!nivel||e.dataset.nivel==nivel)&&(!tema||e.dataset.tema==tema)&&(!tipo||e.dataset.tipo==tipo);
       e.hidden=!ok; if(ok)n++;
     });
     document.getElementById('contador').textContent=n+' ejercicio'+(n===1?'':'s')+' visible'+(n===1?'':'s');
@@ -177,6 +183,7 @@ def construir_estatica():
   document.addEventListener('click',function(ev){
     var b=ev.target.closest('button'); if(!b)return;
     if(b.hasAttribute('data-filtro-nivel')){nivel=+b.getAttribute('data-filtro-nivel');marcar('data-filtro-nivel',nivel);aplicar();}
+    if(b.hasAttribute('data-filtro-tipo')){tipo=b.getAttribute('data-filtro-tipo');marcar('data-filtro-tipo',tipo);aplicar();}
     if(b.hasAttribute('data-filtro-tema')){tema=+b.getAttribute('data-filtro-tema');marcar('data-filtro-tema',tema);aplicar();}
   });
   aplicar();
@@ -200,6 +207,7 @@ def main():
         construir_teoria(archivo, nombre, mod)
     datos = exportar_banco()
     construir_dinamica()
+    construir_teoria(DOCENTE[0], DOCENTE[1], DOCENTE[2])
     n_ej = construir_estatica()
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
     # los ejemplos de la teoría se guardan también como datos para las pruebas en navegador

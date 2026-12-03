@@ -10,7 +10,7 @@ Sitio web para estudiantes teoría con ejemplos que se ejecutan en la página, p
 > Python corre en el navegador con Pyodide (incluido en `docs/pyodide`). Hay que abrir el sitio por `http(s)`; con doble clic al archivo (`file://`) el editor no funciona.
 
 ## Contenido
-Inicio · 1 Clases · 2 Encapsulamiento · 3 Herencia · 4 Abstracción · 5 Proyecto integrador · Práctica dinámica · Práctica estática.
+Inicio · 1 Clases · 2 Encapsulamiento · 3 Herencia · 4 Abstracción · 5 Proyecto integrador · Práctica dinámica · Práctica estática (con ejercicios cazaerrores) · Guía docente. Incluye Modo clase (tecla C) para proyectar.
 
 ## Regenerar el sitio
 ```

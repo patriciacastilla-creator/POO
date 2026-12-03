@@ -7,7 +7,7 @@ srv=socketserver.ThreadingTCPServer(("127.0.0.1",0),functools.partial(Q,director
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 URL=f"http://127.0.0.1:{srv.server_address[1]}/"
 OUT="/tmp/claude-0/shots"; os.makedirs(OUT,exist_ok=True)
-paginas=["index","clases","encapsulamiento","herencia","abstraccion","proyecto","practica-dinamica","practica-estatica"]
+paginas=["docente","index","clases","encapsulamiento","herencia","abstraccion","proyecto","practica-dinamica","practica-estatica"]
 fallos=[]
 with sync_playwright() as p:
     b=p.chromium.launch()

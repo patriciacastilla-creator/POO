@@ -7,6 +7,7 @@ Así lo que se ve en la página y lo que corre el alumno usan exactamente la mis
 import builtins
 import contextlib
 import io
+import sys
 import json
 import traceback
 
@@ -72,6 +73,8 @@ def correr(codigo, previos=(), pruebas=None):
 
     ns["verificar"] = verificar
     salida, error = io.StringIO(), None
+    limite_anterior = sys.getrecursionlimit()
+    sys.setrecursionlimit(min(limite_anterior, 200))   # una recursión infinita da RecursionError sin agotar la pila del navegador
     try:
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             for p in previos:
@@ -87,6 +90,8 @@ def correr(codigo, previos=(), pruebas=None):
                 exec(compile(pruebas, "<pruebas>", "exec"), ns)
         except BaseException as e:
             error = formatear_error(e)
+        finally:
+            sys.setrecursionlimit(limite_anterior)
     return {"salida": salida.getvalue(), "error": error, "pruebas": resultados}
 
 

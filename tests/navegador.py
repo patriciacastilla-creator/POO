@@ -24,7 +24,7 @@ with sync_playwright() as p:
     errores = []
     pg.on("pageerror", lambda e: errores.append(str(e)))
     # 1) cada ejemplo de teoría: la salida en Pyodide == salida del build
-    for pagina in ["index", "clases", "encapsulamiento", "herencia", "abstraccion", "proyecto"]:
+    for pagina in ["index", "clases", "encapsulamiento", "herencia", "abstraccion", "proyecto", "docente"]:
         pg.goto(URL + pagina + ".html")
         pg.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
         ids = pg.eval_on_selector_all(".ej", "els => els.map(e => e.dataset.id)")
@@ -44,13 +44,21 @@ with sync_playwright() as p:
     n = pg.eval_on_selector_all(".practica-ej", "els => els.length")
     print("ejercicios en página:", n)
     sol = pg.eval_on_selector_all(".ejercicio", "els => els.map(e => e.querySelector('details pre code').textContent)")
-    for k in range(min(n, 37)):
+    for k in range(min(n, 60)):
         ej = pg.locator(".practica-ej").nth(k)
         ej.locator("textarea.editor").fill(sol[k])
         ej.locator(".b-check").click()
         pg.wait_for_function("(k)=>{const e=document.querySelectorAll('.practica-ej')[k].querySelector('.ej-pruebas');return e&&!e.hidden&&!/Comprobando|Cargando/.test(e.innerText)}", arg=k, timeout=30000)
         t = ej.locator(".ej-pruebas").inner_text()
         chk("✗" not in t and "✘" not in t and "❌" not in t, f"ejercicio {k+1}: la solución no pasa en el navegador: {t[:200]}")
+    # 2b) el código inicial de cada ejercicio (con errores o recursión) no rompe el motor
+    for k in range(n):
+        ej = pg.locator(".practica-ej").nth(k)
+        ej.locator(".b-reset").click()
+        ej.locator(".b-check").click()
+        pg.wait_for_function("(k)=>{const e=document.querySelectorAll('.practica-ej')[k];const r=e.querySelector('.ej-pruebas');return r&&!r.hidden&&!/Comprobando|Cargando/.test(r.innerText)}", arg=k, timeout=30000)
+        t = ej.locator(".ej-salida").inner_text() + ej.locator(".ej-pruebas").inner_text()
+        chk("No se pudo iniciar" not in t and "Maximum call stack" not in t, f"ejercicio {k+1}: el código inicial rompió el motor: {t[:150]}")
     # 3) bucle infinito se corta
     pg.goto(URL + "clases.html")
     i = pg.eval_on_selector_all(".ej", "els => els[0].dataset.id")
